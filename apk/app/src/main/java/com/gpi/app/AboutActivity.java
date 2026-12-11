@@ -26,7 +26,7 @@ public class AboutActivity extends BaseActivity {
         ImageView logo = new ImageView(this);
         logo.setImageResource(R.drawable.ic_logo);
         h.addView(logo, Ui.lp(dp(72), dp(72)));
-        TextView t = Ui.text(this, "Global Pest Intelligence", 22, Ui.WHITE, true);
+        TextView t = Ui.text(this, "GPI — Green Protection Intelligence", 22, Ui.WHITE, true);
         t.setGravity(Gravity.CENTER);
         h.addView(t);
         TextView v = Ui.text(this, "Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ") · " + (BuildConfig.DEBUG ? "development build" : "release"), 13, 0xFFE8F5E9, false);

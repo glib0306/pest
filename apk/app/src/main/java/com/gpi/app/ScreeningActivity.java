@@ -16,7 +16,6 @@ import com.gpi.app.ai.ImageTools;
 import com.gpi.app.bt.GatewayLink;
 import com.gpi.app.core.BaseActivity;
 import com.gpi.app.core.Db;
-import com.gpi.app.core.Geo;
 import com.gpi.app.core.Photo;
 import com.gpi.app.core.Pickers;
 import com.gpi.app.core.Prefs;
@@ -43,7 +42,7 @@ public class ScreeningActivity extends BaseActivity {
     private int step = 0;
     private Row farm, field, crop, variety;
     private String stage;
-    private Double lat, lon, temp, rh, soil;
+    private Double temp, rh, soil;
     private String envSource = "manual";
     private double damage = 0;
     private String notes = "";
@@ -138,22 +137,6 @@ public class ScreeningActivity extends BaseActivity {
         c.addView(Ui.selector(this, "🌸", "Growth stage *", stage, v -> {
             if (crop == null) { Ui.toast(this, "Select a crop first."); return; }
             Pickers.stage(this, crop.l("id"), r -> { stage = r.s("name"); render(); });
-        }));
-
-        LinearLayout g = Ui.card(this, body);
-        g.addView(Ui.text(this, "📍 Location", 15, Ui.TEXT, true));
-        g.addView(Ui.muted(this, lat == null ? "Optional. Uses satellite GPS (no internet)." : String.format(Locale.US, "%.6f, %.6f", lat, lon)));
-        g.addView(Ui.button(this, lat == null ? "Capture GPS position" : "Update GPS position", false, v -> {
-            Ui.toast(this, "Waiting for GPS fix…");
-            Geo.fix(this, (loc, err) -> {
-                if (loc == null) { Ui.toast(this, err); return; }
-                lat = loc.getLatitude(); lon = loc.getLongitude();
-                if (field != null && !field.has("lat")) {
-                    Db.get(this).exec("UPDATE field_locations SET lat=?, lon=? WHERE id=?", lat, lon, field.l("id"));
-                    field = Db.get(this).row("SELECT * FROM field_locations WHERE id=?", field.l("id"));
-                }
-                render();
-            });
         }));
 
         body.addView(Ui.button(this, "Next: Observe pests  →", true, v -> {
@@ -408,8 +391,6 @@ public class ScreeningActivity extends BaseActivity {
             v.put("followup_date", System.currentTimeMillis() + followDays * 86400000L);
             v.put("notes", notes);
             v.put("recorded_by", Prefs.user(this));
-            if (lat != null) { v.put("lat", lat); v.put("lon", lon); }
-            else if (field.has("lat")) { v.put("lat", field.d("lat")); v.put("lon", field.d("lon")); }
             id = db.insert("screening_records", v);
             for (Obs o : obs) {
                 ContentValues ov = new ContentValues();

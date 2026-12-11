@@ -11,7 +11,6 @@ import android.widget.TextView;
 
 import com.gpi.app.core.BaseActivity;
 import com.gpi.app.core.Db;
-import com.gpi.app.core.Geo;
 import com.gpi.app.core.Pickers;
 import com.gpi.app.core.Row;
 import com.gpi.app.core.Ui;
@@ -262,7 +261,7 @@ public class TreatmentsActivity extends BaseActivity {
         c.addView(Ui.kv(this, "Dose", r.s("dose")));
         c.addView(Ui.kv(this, "Area", r.has("area_ha") ? Ui.fmt(r.d("area_ha"), 2) + " ha" : ""));
         c.addView(Ui.kv(this, "Planned", Ui.date(r.l("planned_date"))));
-        c.addView(Ui.kv(this, "Applied", Ui.time(r.l("applied_date")) + (r.has("lat") ? " · 📍 " + Ui.fmt(r.d("lat"), 5) + ", " + Ui.fmt(r.d("lon"), 5) : "")));
+        c.addView(Ui.kv(this, "Applied", Ui.time(r.l("applied_date"))));
         if (r.has("phi_days") && r.l("applied_date") > 0)
             c.addView(Ui.banner(this, "warn", "Pre-harvest interval " + r.s("phi_days") + " days: earliest harvest " + Ui.date(r.l("applied_date") + r.l("phi_days") * 86400000L) + "."));
         c.addView(Ui.kv(this, "Operator", r.s("operator")));
@@ -293,16 +292,9 @@ public class TreatmentsActivity extends BaseActivity {
         ContentValues v = new ContentValues();
         v.put("status", "applied");
         v.put("applied_date", System.currentTimeMillis());
-        Runnable store = () -> {
-            Db.get(this).w().update("treatments", v, "id=?", new String[]{String.valueOf(id)});
-            Db.get(this).audit("treatment.apply", "#" + id);
-            renderOne();
-        };
-        if (Geo.hasPermission(this)) Geo.fix(this, (loc, err) -> {
-            if (loc != null) { v.put("lat", loc.getLatitude()); v.put("lon", loc.getLongitude()); }
-            store.run();
-        });
-        else store.run();
+        Db.get(this).w().update("treatments", v, "id=?", new String[]{String.valueOf(id)});
+        Db.get(this).audit("treatment.apply", "#" + id);
+        renderOne();
     }
 
     /** Efficacy % = (pre − post) / pre × 100, limited to −100..100; null without a positive pre-treatment level. */

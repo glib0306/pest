@@ -48,7 +48,7 @@ public class ReportBuilder {
         cv = page.getCanvas();
         pFill.setColor(0xFF2E7D32);
         cv.drawRect(0, 0, W, 8, pFill);
-        cv.drawText("Global Pest Intelligence (GPI) · " + title + " · page " + pageNo, L, H - 20, pSmall);
+        cv.drawText("GPI — Green Protection Intelligence · " + title + " · page " + pageNo, L, H - 20, pSmall);
         y = TOP;
     }
 

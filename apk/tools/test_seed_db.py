@@ -21,6 +21,7 @@ APK = os.path.dirname(HERE)
 MAIN = os.path.join(APK, "app", "src", "main")
 DB_JAVA = os.path.join(MAIN, "java", "com", "gpi", "app", "core", "Db.java")
 SEED_DB = os.path.join(MAIN, "assets", "db", "gpi_seed.db")
+ASSETS = os.path.join(MAIN, "assets")
 MERGE_SQL = os.path.join(MAIN, "assets", "db", "seed_merge.sql")
 VERSION = os.path.join(MAIN, "assets", "db", "gpi_seed.version")
 
@@ -120,7 +121,7 @@ def merge(db, seed_path):
     before, after = parts
     db.execute("ATTACH DATABASE ? AS s", (seed_path,))
     try:
-        assert db.execute("PRAGMA s.user_version").fetchone()[0] == 1
+        assert db.execute("PRAGMA s.user_version").fetchone()[0] == 2
         db.execute("BEGIN")
         try:
             for st in statements(before):
@@ -180,6 +181,13 @@ def main():
         zh = n(db, "SELECT COUNT(*) FROM pest_fts WHERE pest_fts MATCH ?", "稻瘟病")
         check(zh >= 1, "FTS search finds Chinese name 稻瘟病")
         check(n(db, "SELECT COUNT(*) FROM crop_stages WHERE crop_id IS NULL") == 31, "31 generic development stages")
+        check(n(db, "SELECT COUNT(*) FROM media") == seed_count("media"), "media: %d photos" % n(db, "SELECT COUNT(*) FROM media"))
+        check(n(db, "SELECT COUNT(*) FROM media WHERE kind='crop' AND key NOT IN (SELECT code FROM crops)") == 0, "every crop photo belongs to a crop")
+        check(n(db, "SELECT COUNT(*) FROM media WHERE kind='variety' AND key NOT IN (SELECT CAST(catalog_id AS TEXT) FROM varieties)") == 0,
+              "every variety photo belongs to a variety")
+        missing = [f for (f,) in db.execute("SELECT file FROM media") if not os.path.isfile(os.path.join(ASSETS, f))]
+        check(not missing, "every photo file is bundled %s" % (missing[:3] if missing else ""))
+        check(n(db, "SELECT COUNT(*) FROM media WHERE IFNULL(license,'')='' OR IFNULL(source_url,'')=''") == 0, "every photo has a licence and source")
 
         # ------------------------------------------------------------ 2. repeated merge
         print("2. repeated merge (idempotent)")
@@ -193,6 +201,7 @@ def main():
             else:
                 check(before[t] == after[t], "%s: unchanged" % t)
         check(n(db, "SELECT COUNT(*) FROM pest_fts") == 400, "pest_fts still 400 rows")
+        check(n(db, "SELECT COUNT(*) FROM media") == seed_count("media"), "media: same count")
 
         # ------------------------------------------------------------ 3. app update with user data
         print("3. app update: reviewed records, user data, removed and new seed records")
@@ -228,6 +237,9 @@ def main():
                    "VALUES('new_one', 'Novus organismus', 'pest', 'P', 'draft', '2027-01-01')")
         s2.execute("INSERT INTO pest_names VALUES('new_one', 'New pest', 'en', 1)")
         s2.execute("INSERT INTO pest_search(pest_code, sci, names, category) VALUES('new_one', 'Novus organismus', 'New pest', 'pest')")
+        dropped_photo = s2.execute("SELECT kind, key FROM media ORDER BY kind, key LIMIT 1").fetchone()
+        if dropped_photo:
+            s2.execute("DELETE FROM media WHERE kind=? AND key=?", dropped_photo)
         s2.execute("UPDATE meta SET value='9.9.9 (2027-01-01)' WHERE key='seed_label'")
         s2.commit(); s2.close()
 
@@ -247,6 +259,8 @@ def main():
         check(n(db, "SELECT COUNT(*) FROM pests WHERE code='new_one'") == 1, "new seed organism added")
         check(n(db, "SELECT COUNT(*) FROM pest_fts WHERE pest_fts MATCH 'Novus*'") == 1, "new organism searchable")
         check(n(db, "SELECT value FROM app_settings WHERE key='seed_version'") == "9.9.9 (2027-01-01)", "seed_version updated")
+        if dropped_photo:
+            check(n(db, "SELECT COUNT(*) FROM media WHERE kind=? AND key=?", *dropped_photo) == 0, "photo dropped from seed is removed")
         check(db.execute("PRAGMA foreign_key_check").fetchall() == [], "no foreign key violations")
         # the test's user organism was inserted without an index row; every other organism is indexed exactly once
         check(n(db, "SELECT COUNT(DISTINCT docid) FROM pest_fts") == n(db, "SELECT COUNT(*) FROM pest_fts")

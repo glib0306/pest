@@ -11,6 +11,10 @@ import com.gpi.app.core.Db;
 import com.gpi.app.core.Pickers;
 import com.gpi.app.core.Row;
 import com.gpi.app.core.Ui;
+import com.gpi.app.data.CropRepo;
+import com.gpi.app.data.ReferencePhoto;
+import com.gpi.app.data.VarietyRepo;
+import com.gpi.app.media.PhotoViews;
 import com.gpi.app.license.LicenseManager;
 
 /** Varieties of one crop within a part. Each variety is unlocked by its own QR licence. */
@@ -24,7 +28,7 @@ public class VarietyActivity extends BaseActivity {
         super.onCreate(b);
         cropId = getIntent().getLongExtra("crop_id", 0);
         part = getIntent().getStringExtra("part");
-        crop = Db.get(this).row("SELECT * FROM crops WHERE id=?", cropId);
+        crop = CropRepo.get(this, cropId);
         if (crop == null) { finish(); return; }
         setupShell(crop.s("name") + " · " + Pickers.partLabel(part), navOf(part));
     }
@@ -40,12 +44,14 @@ public class VarietyActivity extends BaseActivity {
         Db db = Db.get(this);
         String in = part == null ? null : Pickers.catSql(part);
 
+        ReferencePhoto photo = CropRepo.photo(this, crop);
+        if (photo != null) body.addView(PhotoViews.banner(this, photo, 170));
         LinearLayout head = Ui.card(this, body);
         LinearLayout hr = Ui.h(this);
         hr.setGravity(Gravity.CENTER_VERTICAL);
-        hr.addView(Ui.badge(this, crop.s("emoji"), Ui.GREEN_LIGHT, 56));
+        if (photo == null) hr.addView(Ui.badge(this, crop.s("emoji"), Ui.GREEN_LIGHT, 56));
         LinearLayout ht = Ui.v(this);
-        ht.setPadding(dp(12), 0, 0, 0);
+        ht.setPadding(photo == null ? dp(12) : 0, 0, 0, 0);
         ht.addView(Ui.text(this, crop.s("name") + (crop.has("name_zh") ? " · " + crop.s("name_zh") : ""), 20, Ui.TEXT, true));
         ht.addView(Ui.italic(this, crop.s("scientific_name"), 13.5f, Ui.MUTED, false));
         LinearLayout chips = Ui.h(this);
@@ -65,16 +71,18 @@ public class VarietyActivity extends BaseActivity {
         list.addView(Ui.muted(this, "Information is organised by variety: resistance, risk and control advice depend on it. A variety opens after its GPI QR licence is scanned."));
         int count = 0;
         java.util.Set<Long> licensedIds = LicenseManager.licensedVarietyIds(this, part);
-        for (Row v : db.rows("SELECT * FROM varieties WHERE crop_id=? ORDER BY name", cropId)) {
+        for (Row v : VarietyRepo.ofCrop(this, cropId, part)) {
             count++;
             final long vid = v.l("id");
             boolean lic = licensedIds.contains(vid);
-            long nr = db.num("SELECT COUNT(*) FROM variety_reactions r JOIN pests p ON p.id=r.pest_id WHERE r.variety_id=?" + (in == null ? "" : " AND p.category IN " + in), vid);
+            long nr = v.l("nr");
             list.addView(Ui.divider(this));
             LinearLayout r = Ui.h(this);
             r.setGravity(Gravity.CENTER_VERTICAL);
             r.setPadding(0, dp(6), 0, dp(6));
+            r.addView(PhotoViews.thumb(this, VarietyRepo.photo(this, v, crop), crop.s("emoji"), 56));
             LinearLayout mid = Ui.v(this);
+            mid.setPadding(dp(12), 0, dp(6), 0);
             mid.addView(Ui.text(this, v.s("name"), 16, Ui.TEXT, true));
             mid.addView(Ui.muted(this, v.s("origin") + (v.has("notes") ? " · " + v.s("notes") : "")));
             LinearLayout ch = Ui.h(this);

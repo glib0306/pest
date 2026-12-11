@@ -1,4 +1,4 @@
-# GPI License Generator (QR licences bound to a Machine ID)
+# GPI (Green Protection Intelligence) License Generator (QR licences bound to a Machine ID)
 
 This is a Windows desktop app (Electron) that issues **signed QR licences** for the GPI Android app. Each licence works only on the phone whose **Machine ID** it carries. The generator saves the licence as a **`.bmp`** image that the app opens directly. Everything runs offline.
 

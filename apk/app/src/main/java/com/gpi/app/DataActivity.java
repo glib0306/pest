@@ -86,7 +86,7 @@ public class DataActivity extends BaseActivity {
         LinearLayout pk = Ui.card(this, body);
         pk.addView(Ui.text(this, "📦 Offline packages", 16, Ui.TEXT, true));
         List<Row> pkgs = db.rows("SELECT * FROM offline_packages ORDER BY installed_at DESC");
-        if (pkgs.isEmpty()) pk.addView(Ui.muted(this, "No packages installed. Signed packages (.gpipkg: knowledge, AI models, maps, varieties, licenses, revocations) are installed from " + Paths.packages(this).getAbsolutePath() + ". Package installation is scheduled for Phase 22."));
+        if (pkgs.isEmpty()) pk.addView(Ui.muted(this, "No packages installed. Signed packages (.gpipkg: knowledge, AI models, varieties, licenses, revocations) are installed from " + Paths.packages(this).getAbsolutePath() + ". Package installation is scheduled for Phase 22."));
         for (Row p : pkgs) pk.addView(Ui.kv(this, p.s("package_id"), p.s("type") + " v" + p.s("version") + " · " + p.s("status")));
 
         LinearLayout au = Ui.card(this, body);
@@ -114,6 +114,8 @@ public class DataActivity extends BaseActivity {
                         Db.get(this).num("PRAGMA wal_checkpoint(FULL)");
                         IO.copy(dbFile, new File(Paths.backups(this), "before_restore_" + System.currentTimeMillis() + ".db"));
                         Db.reset();
+                        com.gpi.app.data.MediaRepo.invalidate();
+                        com.gpi.app.media.ImageLoader.get(this).clearMemory();
                         new File(dbFile.getPath() + "-wal").delete();
                         new File(dbFile.getPath() + "-shm").delete();
                         new File(dbFile.getPath() + "-journal").delete();
@@ -134,7 +136,7 @@ public class DataActivity extends BaseActivity {
             Db db = Db.get(this);
             long ts = System.currentTimeMillis();
             int a = Csv.write(db, new File(Paths.exports(this), "screening_" + ts + ".csv"),
-                    "SELECT s.id, datetime(s.started_at/1000,'unixepoch') utc_time, f.name field, c.name crop, v.name variety, s.stage, s.temp_c, s.rh, s.soil_pct, s.damage_percent, s.infestation_level, s.risk_level, s.assessment, s.lat, s.lon, s.recorded_by FROM screening_records s LEFT JOIN field_locations f ON f.id=s.field_id LEFT JOIN crops c ON c.id=s.crop_id LEFT JOIN varieties v ON v.id=s.variety_id ORDER BY s.started_at");
+                    "SELECT s.id, datetime(s.started_at/1000,'unixepoch') utc_time, f.name field, c.name crop, v.name variety, s.stage, s.temp_c, s.rh, s.soil_pct, s.damage_percent, s.infestation_level, s.risk_level, s.assessment, s.recorded_by FROM screening_records s LEFT JOIN field_locations f ON f.id=s.field_id LEFT JOIN crops c ON c.id=s.crop_id LEFT JOIN varieties v ON v.id=s.variety_id ORDER BY s.started_at");
             int b2 = Csv.write(db, new File(Paths.exports(this), "pest_counts_" + ts + ".csv"),
                     "SELECT pc.screening_id, p.scientific_name, pc.count, pc.unit, pc.sample_size, pc.threshold, pc.above_threshold FROM pest_counts pc LEFT JOIN pests p ON p.id=pc.pest_id");
             int c = Csv.write(db, new File(Paths.exports(this), "predictions_" + ts + ".csv"),

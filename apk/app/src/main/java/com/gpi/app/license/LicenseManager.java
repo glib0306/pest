@@ -23,9 +23,9 @@ public final class LicenseManager {
     private LicenseManager() {}
 
     // DEC-30 licensed modules (bitmask in the license payload)
-    public static final int M_VARIETY = 1, M_SCREENING = 2, M_PREDICTION = 4, M_SENSORS = 8, M_REPORTS = 16, M_MAPS = 32;
-    public static final int[] MODULE_BITS = {M_VARIETY, M_SCREENING, M_PREDICTION, M_SENSORS, M_REPORTS, M_MAPS};
-    public static final String[] MODULE_NAMES = {"Variety intelligence", "Pest screening", "Pest prediction", "Sensor monitoring", "Reports & analytics", "Geographic maps"};
+    public static final int M_VARIETY = 1, M_SCREENING = 2, M_PREDICTION = 4, M_SENSORS = 8, M_REPORTS = 16;   // bit 32 (maps) is retired: GPI collects no location data
+    public static final int[] MODULE_BITS = {M_VARIETY, M_SCREENING, M_PREDICTION, M_SENSORS, M_REPORTS};
+    public static final String[] MODULE_NAMES = {"Variety intelligence", "Pest screening", "Pest prediction", "Sensor monitoring", "Reports & analytics"};
 
     /** Part bits inside the modules int. None set = all parts (older licenses). */
     public static final int P_PEST = 1 << 8, P_DISEASE = 1 << 9, P_WEED = 1 << 10, P_ALL = P_PEST | P_DISEASE | P_WEED;

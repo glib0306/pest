@@ -15,7 +15,7 @@ import java.util.List;
  */
 public class Db extends SQLiteOpenHelper {
     public static final String NAME = "gpi.db";
-    public static final int VERSION = 5;
+    public static final int VERSION = 6;
 
     private static Db inst;
     private final Context ctx;
@@ -83,8 +83,22 @@ public class Db extends SQLiteOpenHelper {
             db.execSQL("CREATE INDEX IF NOT EXISTS idx_review_status ON expert_reviews(status, created_at)");
         }
         // v5: Northeast Asia data (seed 4.1.0); no schema change.
+        if (oldV < 6) {
+            // v6: reference photos of crops and varieties; GPI no longer records location, so stored coordinates are erased.
+            db.execSQL(MEDIA);
+            for (String t : new String[]{"screening_records", "field_measurements", "treatments", "field_locations"})
+                db.execSQL("UPDATE " + t + " SET lat=NULL, lon=NULL WHERE lat IS NOT NULL OR lon IS NOT NULL");
+            db.execSQL("UPDATE field_locations SET boundary_json=NULL WHERE boundary_json IS NOT NULL");
+        }
         // Reference data is versioned separately (assets/db/gpi_seed.version) and merged in onOpen.
     }
+
+    /**
+     * Bundled reference photos (assets/img/...) with their attribution. kind: crop (key = crops.code) or
+     * variety (key = varieties.catalog_id). Replaced as a whole by each reference-data merge.
+     */
+    static final String MEDIA = "CREATE TABLE IF NOT EXISTS media(kind TEXT NOT NULL, key TEXT NOT NULL, file TEXT NOT NULL, title TEXT, " +
+            "author TEXT, license TEXT, license_url TEXT, source_url TEXT, PRIMARY KEY(kind, key))";
 
     static final String VARIETY_REACTIONS = "CREATE TABLE IF NOT EXISTS variety_reactions(id INTEGER PRIMARY KEY AUTOINCREMENT, " +
             "variety_id INTEGER NOT NULL REFERENCES varieties(id) ON DELETE CASCADE, pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, " +
@@ -125,6 +139,7 @@ public class Db extends SQLiteOpenHelper {
         "CREATE INDEX idx_pests_cat ON pests(category)",
         "CREATE INDEX idx_pests_regions ON pests(regions)",
         VARIETY_REACTIONS,
+        MEDIA,
         EXPERT_REVIEWS,
         MEASUREMENTS,
         TREATMENTS,

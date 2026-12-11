@@ -74,7 +74,6 @@ public class ScreeningDetailActivity extends BaseActivity {
                 d.addView(Ui.kv(this, "Crop & variety", s.s("cname") + " / " + (s.has("vname") ? s.s("vname") : "not specified")));
                 d.addView(Ui.kv(this, "Growth stage", s.s("stage")));
                 d.addView(Ui.kv(this, "Environment", Ui.fmt(s.d("temp_c"), 1) + " °C · " + Ui.fmt(s.d("rh"), 0) + " % RH · " + Ui.fmt(s.d("soil_pct"), 0) + " % soil (" + s.s("env_source") + ")"));
-                d.addView(Ui.kv(this, "GPS", s.has("lat") ? String.format(Locale.US, "%.6f, %.6f", s.d("lat"), s.d("lon")) : "—"));
                 d.addView(Ui.kv(this, "Follow-up", Ui.date(s.l("followup_date"))));
                 d.addView(Ui.kv(this, "Recorded by", s.s("recorded_by")));
                 if (s.has("notes")) d.addView(Ui.kv(this, "Notes", s.s("notes")));

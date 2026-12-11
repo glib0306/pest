@@ -13,6 +13,10 @@ import com.gpi.app.core.Db;
 import com.gpi.app.core.Pickers;
 import com.gpi.app.core.Row;
 import com.gpi.app.core.Ui;
+import com.gpi.app.data.CropRepo;
+import com.gpi.app.data.ReferencePhoto;
+import com.gpi.app.data.VarietyRepo;
+import com.gpi.app.media.PhotoViews;
 import com.gpi.app.license.LicenseManager;
 
 import java.util.List;
@@ -29,22 +33,26 @@ public class CropDetailActivity extends BaseActivity {
         super.onCreate(b);
         id = getIntent().getLongExtra("id", 0);
         setupShell("Crop details", NAV_CROPS);
-        crop = Db.get(this).row("SELECT * FROM crops WHERE id=?", id);
+        crop = CropRepo.get(this, id);
         if (crop == null) { finish(); return; }
         LinearLayout body = scrollBody();
 
-        TextView art = Ui.text(this, crop.s("emoji"), 70, Ui.TEXT, false);
-        art.setGravity(Gravity.CENTER);
-        art.setBackground(Ui.round(Ui.GREEN_LIGHT, dp(18)));
-        art.setPadding(0, dp(16), 0, dp(16));
-        body.addView(art, Ui.match());
+        ReferencePhoto photo = CropRepo.photo(this, crop);
+        if (photo != null) body.addView(PhotoViews.banner(this, photo, 200));
+        else {
+            TextView art = Ui.text(this, crop.s("emoji"), 70, Ui.TEXT, false);
+            art.setGravity(Gravity.CENTER);
+            art.setBackground(Ui.round(Ui.GREEN_LIGHT, dp(18)));
+            art.setPadding(0, dp(16), 0, dp(16));
+            body.addView(art, Ui.match());
+        }
 
         LinearLayout head = Ui.card(this, body);
         head.addView(Ui.text(this, crop.s("name") + (crop.has("name_zh") ? " · " + crop.s("name_zh") : ""), 24, Ui.TEXT, true));
         head.addView(Ui.italic(this, "(" + crop.s("scientific_name") + ")", 15, Ui.MUTED, false));
         LinearLayout chips = Ui.h(this);
         chips.addView(Ui.chip(this, Pickers.cropCatLabel(crop.s("category")), Ui.GREEN, Ui.WHITE));
-        chips.addView(Ui.chip(this, "Varieties: " + Db.get(this).num("SELECT COUNT(*) FROM varieties WHERE crop_id=?", id), Ui.GREEN_LIGHT, Ui.GREEN));
+        chips.addView(Ui.chip(this, "Varieties: " + VarietyRepo.count(this, id), Ui.GREEN_LIGHT, Ui.GREEN));
         head.addView(chips);
 
         boolean seri = "sericulture".equals(crop.s("category"));
@@ -76,10 +84,14 @@ public class CropDetailActivity extends BaseActivity {
                 c.addView(Ui.muted(this, "Species, cultivars, hybrids, inbred lines, strains and races are kept distinct. Catalog IDs are shared with GPI License Studio."));
                 boolean gateOk = LicenseManager.effectiveAllowed(this, LicenseManager.M_VARIETY);
                 java.util.Set<Long> licensedIds = LicenseManager.licensedVarietyIds(this, null);
-                for (Row v : db.rows("SELECT * FROM varieties WHERE crop_id=? ORDER BY name", id)) {
+                for (Row v : VarietyRepo.ofCrop(this, id, null)) {
                     c.addView(Ui.divider(this));
                     LinearLayout r = Ui.h(this);
+                    r.setGravity(Gravity.CENTER_VERTICAL);
+                    r.setPadding(0, dp(6), 0, dp(6));
+                    r.addView(PhotoViews.thumb(this, VarietyRepo.photo(this, v, crop), crop.s("emoji"), 52));
                     LinearLayout mid = Ui.v(this);
+                    mid.setPadding(dp(12), 0, dp(6), 0);
                     mid.addView(Ui.text(this, v.s("name"), 16, Ui.TEXT, true));
                     mid.addView(Ui.muted(this, v.s("origin") + (v.has("notes") ? " · " + v.s("notes") : "")));
                     LinearLayout ch = Ui.h(this);
@@ -96,16 +108,7 @@ public class CropDetailActivity extends BaseActivity {
                     if (name.isEmpty()) return;
                     Ui.pick(this, "Type", new String[]{"cultivar", "hybrid", "inbred line", "landrace", "strain", "race"}, ti -> {
                         String[] types = {"cultivar", "hybrid", "inbred line", "landrace", "strain", "race"};
-                        ContentValues cv = new ContentValues();
-                        cv.put("crop_id", id);
-                        cv.put("name", name);
-                        cv.put("variety_type", types[ti]);
-                        cv.put("origin", "Local record");
-                        cv.put("source", "Added by " + com.gpi.app.core.Prefs.user(this));
-                        cv.put("verification_status", "user");
-                        long vid = db.insert("varieties", cv);
-                        db.audit("variety.add", name);
-                        db.queue("varieties", vid, "insert");
+                        VarietyRepo.addLocal(this, id, name, types[ti], com.gpi.app.core.Prefs.user(this));
                         showTab(1);
                     });
                 })));

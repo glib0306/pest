@@ -19,12 +19,6 @@ ClassGenNCAutoScope=None
 DItemRevisionGUID=
 GenerateClassCluster=0
 
-[Document2]
-DocumentPath=GPI_Node_BOM.csv
-
-[Document3]
-DocumentPath=GPI_Node_Pins.md
-
 [Parameter1]
 Name=ProjectTitle
 Value=GPI Node

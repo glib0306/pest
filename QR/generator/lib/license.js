@@ -21,7 +21,8 @@ const LICENSE_TYPE = 0;
 const CATEGORIES = ['Field crops', 'Vegetables', 'Fruits', 'Sericulture', 'All categories', 'Trees', 'Flowers'];
 const CATEGORY_CODES = ['crop', 'vegetable', 'fruit', 'sericulture', '*', 'tree', 'flower'];
 const CATEGORY_ALL = 4;
-const MODULES = ['Variety intelligence', 'Pest screening', 'Pest prediction', 'Sensor monitoring', 'Reports & analytics', 'Geographic maps'];
+const MODULES = ['Variety intelligence', 'Pest screening', 'Pest prediction', 'Sensor monitoring', 'Reports & analytics'];
+// Bit 5 (32) was 'Geographic maps'; it is retired because GPI no longer uses GPS. Do not reuse it.
 const PART_PEST = 1 << 8, PART_DISEASE = 1 << 9, PART_WEED = 1 << 10;
 
 /** Public keys built into the app (LicenseCodec.KEYS); a private key is checked against them before signing. */

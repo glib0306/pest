@@ -13,6 +13,6 @@ public class GpiApp extends Application {
         inst = this;
         Prefs.touchClock(this);
         Paths.ensureAll(this);
-        Db.get(this).getWritableDatabase();
+        // The database is opened by SplashActivity on a background thread (first run merges reference data).
     }
 }

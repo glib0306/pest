@@ -28,7 +28,7 @@ final class Seed {
     static final String ASSET_VERSION = "db/gpi_seed.version";
     static final String ASSET_MERGE = "db/seed_merge.sql";
     /** Seed table layout this code understands (PRAGMA user_version of gpi_seed.db). */
-    static final int SEED_FORMAT = 1;
+    static final int SEED_FORMAT = 2;
     private static final String PRUNE_MARK = "-- #PRUNE";
 
     /** Merges the bundled reference data if it is newer than (or different from) what the database holds. */

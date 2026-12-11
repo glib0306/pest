@@ -222,12 +222,15 @@ public final class Ui {
 
     /** A tappable list row: emoji badge, title, subtitle and an optional right-hand text. */
     public static LinearLayout row(Context c, String emoji, CharSequence title, CharSequence sub, String right, View.OnClickListener l) {
+        return rowWith(c, emoji == null ? null : badge(c, emoji, GREEN_LIGHT, 46), title, sub, right, l);
+    }
+
+    /** A tappable list row with any leading view (for example a photo thumbnail). */
+    public static LinearLayout rowWith(Context c, View lead, CharSequence title, CharSequence sub, String right, View.OnClickListener l) {
         LinearLayout r = h(c);
         r.setPadding(dp(c, 4), dp(c, 9), dp(c, 4), dp(c, 9));
-        if (emoji != null) {
-            TextView b = badge(c, emoji, GREEN_LIGHT, 46);
-            r.addView(b);
-        }
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        if (lead != null) r.addView(lead);
         LinearLayout mid = v(c);
         mid.setPadding(dp(c, 12), 0, dp(c, 6), 0);
         mid.addView(text(c, title, 15.5f, TEXT, true));

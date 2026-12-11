@@ -5,7 +5,7 @@ Build toolchain	full	AboutActivity.java
 Bundled pest, crop and variety records are draft summaries with citations and must be reviewed by qualified experts before operational use. Risk rules are draft heuristics. GPI does not invent pesticide recommendations: use only products registered in your country and follow the label. Always confirm critical identifications with your national plant protection or extension service.	full	AboutActivity.java
 Capture → Identify → Screen → Monitor → Analyze → Predict → Prevent → Control → Evaluate.	full	AboutActivity.java
 Database	full	AboutActivity.java
-Global Pest Intelligence	full	AboutActivity.java
+GPI — Green Protection Intelligence	full	AboutActivity.java
 Gradle 5.4.1 · AGP 3.4.0 · SDK 28 · Java 8	full	AboutActivity.java
 Licensing	full	AboutActivity.java
 Local runtime	frag	AboutActivity.java
@@ -28,6 +28,7 @@ No alerts.	full	AlertsActivity.java
 Open	full	AlertsActivity.java
 They stay in the history.	full	AlertsActivity.java
 High (4)	full	Assessment.java
+Low	full	Assessment.java
 Low (2)	full	Assessment.java
 Moderate (3)	full	Assessment.java
 None / trace	full	Assessment.java
@@ -111,7 +112,6 @@ no resistance record	frag	ControlActivity.java
 📋  Your situation	full	ControlActivity.java
 🧴  Plan a treatment	full	ControlActivity.java
  ORDER BY h.host_status, p.scientific_name	frag	CropDetailActivity.java
-Added by 	frag	CropDetailActivity.java
 Catalog no.	full	CropDetailActivity.java
 Category	full	CropDetailActivity.java
 Cocoon yield (kg or count)	full	CropDetailActivity.java
@@ -121,7 +121,6 @@ Egg batches, rearing and cocoon production records, stored locally.	full	CropDet
 Family	full	CropDetailActivity.java
 Growing season	full	CropDetailActivity.java
 Info	full	CropDetailActivity.java
-Local record	full	CropDetailActivity.java
 No records yet.	full	CropDetailActivity.java
 Not licensed	frag	CropDetailActivity.java
 Origin	full	CropDetailActivity.java
@@ -149,6 +148,7 @@ user record	frag	CropDetailActivity.java
 No match.	full	CropListActivity.java
 Search crop, tree, flower or variety (e.g. rice, IR64, rose)	full	CropListActivity.java
 Search results	frag	CropListActivity.java
+(c.name LIKE ? OR c.scientific_name LIKE ? OR c.name_zh LIKE ? 	frag	CropRepo.java
 AES/GCM/NoPadding	full	Crypto.java
 Not a GPI backup file	full	Crypto.java
 PBKDF2WithHmacSHA1	full	Crypto.java
@@ -175,7 +175,7 @@ Export failed: 	frag	DataActivity.java
 Export pending records to exchange file	full	DataActivity.java
 Export screening, counts, predictions and sensors	full	DataActivity.java
 Integrity check	full	DataActivity.java
-No packages installed. Signed packages (.gpipkg: knowledge, AI models, maps, varieties, licenses, revocations) are installed from 	frag	DataActivity.java
+No packages installed. Signed packages (.gpipkg: knowledge, AI models, varieties, licenses, revocations) are installed from 	frag	DataActivity.java
 Nothing to export.	full	DataActivity.java
 Password	full	DataActivity.java
 Records waiting to be exported to another GPI device by file (DEC-17): 	frag	DataActivity.java
@@ -279,7 +279,6 @@ e.g. Dr. Li Wei, Plant Protection Station	full	ExpertReviewActivity.java
 Add farm	full	FarmsActivity.java
 Add monitoring record	full	FarmsActivity.java
 Area (hectares)	full	FarmsActivity.java
-Capture GPS position	full	FarmsActivity.java
 Control action	full	FarmsActivity.java
 Delete	full	FarmsActivity.java
 Delete 	frag	FarmsActivity.java
@@ -291,17 +290,14 @@ Fields inside a farm and their monitoring records are deleted too. Screening rec
 Greenhouse	full	FarmsActivity.java
 Irrigation	full	FarmsActivity.java
 Name	full	FarmsActivity.java
-No GPS position	frag	FarmsActivity.java
 No farms yet.	full	FarmsActivity.java
 Rename	full	FarmsActivity.java
-Saved %.6f, %.6f (±%.0f m)	full	FarmsActivity.java
 Set area (ha)	full	FarmsActivity.java
 Set crop	full	FarmsActivity.java
 Trap count	full	FarmsActivity.java
 Value / description	full	FarmsActivity.java
 View monitoring records	full	FarmsActivity.java
 Visual observation	full	FarmsActivity.java
-Waiting for GPS fix…	full	FarmsActivity.java
 Weather note	full	FarmsActivity.java
 last screening 	frag	FarmsActivity.java
 ＋ Add farm	full	FarmsActivity.java
@@ -322,7 +318,7 @@ Little plant tissue found: fill the frame with the leaf on a plain background.	f
 Moderate damage (5–15%)	frag	FieldAnalysisActivity.java
 Organism (optional)	frag	FieldAnalysisActivity.java
 Recent measurements	full	FieldAnalysisActivity.java
-Saved	frag	FieldAnalysisActivity.java
+Saved.	full	FieldAnalysisActivity.java
 Sensitivity: adjust until the overlay matches what you see	full	FieldAnalysisActivity.java
 Severe damage (15–30%)	frag	FieldAnalysisActivity.java
 Slight damage (0–5%)	frag	FieldAnalysisActivity.java
@@ -339,7 +335,6 @@ colour analysis v1 (offline)	full	FieldAnalysisActivity.java
 📷  Camera	full	FieldAnalysisActivity.java
 🖼  Gallery	full	FieldAnalysisActivity.java
 🪤 Trap count	full	FieldAnalysisActivity.java
-No located farms or observations yet	full	FieldMapView.java
  is not responding.	frag	GatewayLink.java
  stopped answering on the RS485 bus. Check cable, power and address switch.	frag	GatewayLink.java
 Dry soil	full	GatewayLink.java
@@ -349,16 +344,13 @@ Gateway error	full	GatewayLink.java
 High humidity	full	GatewayLink.java
 High temperature	full	GatewayLink.java
 Low temperature	full	GatewayLink.java
+Moderate	full	GatewayLink.java
 Sensor node offline	full	GatewayLink.java
 Sensors: 	frag	GatewayLink.java
 Temperature/humidity sensor fault	full	GatewayLink.java
 Warning	full	GatewayLink.java
 createRfcommSocket	full	GatewayLink.java
 gateway sensors	frag	GatewayLink.java
-GPS is switched off. Enable Location (GPS) in system settings.	full	Geo.java
-Location permission needed. Allow it and try again.	full	Geo.java
-MissingPermission	full	Geo.java
-No GPS fix within 90 s. Move to open sky and try again.	full	Geo.java
 , JPEG saved locally)	frag	IdentifyActivity.java
 Analysis steps	full	IdentifyActivity.java
 Apply	full	IdentifyActivity.java
@@ -520,7 +512,6 @@ GPI license request	full	LicenseActivity.java
 Import	full	LicenseActivity.java
 Import a GPI license	full	LicenseActivity.java
 Import a license	full	LicenseActivity.java
-Jurisdiction	full	LicenseActivity.java
 Key 	frag	LicenseActivity.java
 Key 1 (current), key 2 (next) · RSA-2048	full	LicenseActivity.java
 License 	frag	LicenseActivity.java
@@ -581,29 +572,21 @@ All categories	full	LicenseCodec.java
 Category 	frag	LicenseCodec.java
 Data too short to be a signed GPI record.	full	LicenseCodec.java
 Empty	full	LicenseCodec.java
-Enterprise	full	LicenseCodec.java
-Farm	full	LicenseCodec.java
-Individual	full	LicenseCodec.java
 License data is malformed.	full	LicenseCodec.java
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2nfbm4jcSL/a99ntsAZA/89KvCdKQwAiaePrP7m59u0nLLQk0AbZOtWgWBzyS1UwAQ+Y8tBy+QuyR9Qv9GFUNdKDO75KD54oMSkTPZlKDpkLI7TvfElbHSZX2Tt/xVSr6wf8itkoeCqp8LmbikTZzc2YGrGfCnMXaADZvSrS8d7lONn4NfZECKxPNZDQw12nrLO9bSon+rhTwHRyfADhHGQHar1wl3uQoOvHlPJEkWCcidaN/mkAyRLduzlCcrXIYF602tZrUg5bdP+UIlk/R8P2ANMOSKn5McQbOdk1mfJJeNhmeK51cEPzCkJ6xZZXIXWlM65SHIwub+BxukfWfwIDAQAB	full	LicenseCodec.java
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw4yBodKSHqDY0KYqsi0VtFNjBt4pHv7dvre5zSOFlOAagPtbYqjhAi02A7zgHDuAL40K2Hav+x+eAVwkhh2Xfqe/nmy5KzyXFGd62p3omOBn5/Bq+HYHjweuA26k8Rz4vuvHPqxTRG0OwWn8VrPVQSQhJPwkGTdpsNxCLQkKIFm/JAevTZcICF7iSPpM2pKSnPdaPChRARxOj9Q3QFRkhrfGkurPtMSkUaTDWIfwXlkKdgH+oL95rz3zdyDDKxVGyFdJ2cNyHxwdkcG76lTm9IZof5AxMrTSAM53+kRj59HW0fQ/J5Rz6TnBZFglXhGTQX37GaIh6GPtiDLyqhFBTQIDAQAB	full	LicenseCodec.java
-Multi-variety	full	LicenseCodec.java
 Not valid Base64 data.	full	LicenseCodec.java
 Public key error: 	frag	LicenseCodec.java
-Research	full	LicenseCodec.java
 Signature check failed: 	frag	LicenseCodec.java
 Signature check failed: the record was modified or not issued by GPI License Studio.	full	LicenseCodec.java
 Signed with an unknown key (key 	frag	LicenseCodec.java
 This is not a GPI activation code (expected prefix GPI1R:).	full	LicenseCodec.java
 This is not a GPI license (expected prefix GPI1:).	full	LicenseCodec.java
-Trial	full	LicenseCodec.java
-Type 	frag	LicenseCodec.java
 Unsupported format version 	frag	LicenseCodec.java
  is not on this device. Import the license first.	frag	LicenseManager.java
 , but this phone's Machine ID is 	frag	LicenseManager.java
 . Ask your license provider for a license made for this phone.	frag	LicenseManager.java
 Clock error	full	LicenseManager.java
-Geographic maps	full	LicenseManager.java
 Module	full	LicenseManager.java
 None	frag	LicenseManager.java
 Not activated	full	LicenseManager.java
@@ -621,32 +604,37 @@ No data in this period	full	LineChartView.java
 AI results are preliminary · uncertain cases go to expert review	full	MainActivity.java
 Air	full	MainActivity.java
 All ›	full	MainActivity.java
-Crop protection for Northeast Asia	full	MainActivity.java
 Damage %	full	MainActivity.java
 Diagnose a plant	full	MainActivity.java
 Expert review	full	MainActivity.java
 Explore	full	MainActivity.java
-Farm map	full	MainActivity.java
+Follow-ups due	full	MainActivity.java
 Good afternoon	frag	MainActivity.java
 Good evening	frag	MainActivity.java
 Good morning	frag	MainActivity.java
 Good night	frag	MainActivity.java
+Green Protection Intelligence	full	MainActivity.java
 History ›	full	MainActivity.java
 Humidity	full	MainActivity.java
 Light	full	MainActivity.java
 More ›	full	MainActivity.java
-No forecasts yet. Run Predict for a crop and variety: it combines sensor conditions, variety resistance and the organism's biology.	full	MainActivity.java
+Nothing is due today.	full	MainActivity.java
 Photo + host + sensors → ranked pests, diseases and weeds	full	MainActivity.java
+Planning today…	full	MainActivity.java
 Predict	full	MainActivity.java
-Predict ›	full	MainActivity.java
 Preliminary	full	MainActivity.java
 Recent diagnoses	full	MainActivity.java
-Risk now	full	MainActivity.java
+Reports	full	MainActivity.java
 Scouting	full	MainActivity.java
 Search	full	MainActivity.java
+See all 	frag	MainActivity.java
+See all ›	full	MainActivity.java
 Soil	full	MainActivity.java
+Today	full	MainActivity.java
 Tools	full	MainActivity.java
 Treatments	full	MainActivity.java
+Treatments due	full	MainActivity.java
+Unread alerts	full	MainActivity.java
 Workflow	full	MainActivity.java
 Your diagnoses appear here with their verification status.	full	MainActivity.java
 sensors connected	frag	MainActivity.java
@@ -655,40 +643,6 @@ sensors offline	frag	MainActivity.java
 📡  Connect the field sensors for live conditions  ›	full	MainActivity.java
 📷  Take photo	full	MainActivity.java
 🔍  Search	full	MainActivity.java
- AND m.pest_id=	frag	MapActivity.java
- AND t.pest_id=	frag	MapActivity.java
- features saved to:\n	frag	MapActivity.java
- measurements located. Larger circles = higher risk, damage, trap catch or weed cover. Tap a point for details.	frag	MapActivity.java
- screenings and 	frag	MapActivity.java
-% leaf damage	frag	MapActivity.java
-% weed cover	frag	MapActivity.java
-All pests	full	MapActivity.java
-All pests ▾	frag	MapActivity.java
-Choose pest…	full	MapActivity.java
-Farm: 	frag	MapActivity.java
-Feature	full	MapActivity.java
-FeatureCollection	full	MapActivity.java
-Field: 	frag	MapActivity.java
-GPI field data	full	MapActivity.java
-GeoJSON exported	full	MapActivity.java
-Geographic Pest Map	full	MapActivity.java
-Last 	frag	MapActivity.java
-Low	full	MapActivity.java
-Moderate	full	MapActivity.java
-Offline map packages	full	MapActivity.java
-Period	full	MapActivity.java
-Pest	full	MapActivity.java
-Point	full	MapActivity.java
-Screening #	frag	MapActivity.java
-This view plots GPS coordinates without a background map. Base maps will be installed manually as offline packages (MBTiles) in a later phase; no online tile service is used.	full	MapActivity.java
-Treatment #	frag	MapActivity.java
-\n\nCopy it by USB or share it to open in QGIS, Leaflet or the GPI desktop application.	frag	MapActivity.java
-● Damage	full	MapActivity.java
-● Farm	full	MapActivity.java
-● Trap	full	MapActivity.java
-● Treatment	full	MapActivity.java
-● Weeds	full	MapActivity.java
-🗺  Export GeoJSON (fields, screenings, measurements, treatments)	full	MapActivity.java
 : metadata.json missing	frag	ModelRegistry.java
 Checksum mismatch: file is damaged or was modified	full	ModelRegistry.java
 Checksum verified (SHA-256)	full	ModelRegistry.java
@@ -736,7 +690,6 @@ Detect (AI + sensors)	full	MoreActivity.java
 Detection history	full	MoreActivity.java
 Devices	full	MoreActivity.java
 Diseases	full	MoreActivity.java
-Farm map · GeoJSON	full	MoreActivity.java
 Farms & fields	full	MoreActivity.java
 Field scouting	full	MoreActivity.java
 Knowledge	full	MoreActivity.java
@@ -744,7 +697,6 @@ Library	full	MoreActivity.java
 Monitoring & forecast	full	MoreActivity.java
 Pests	full	MoreActivity.java
 Recognition	full	MoreActivity.java
-Reports	full	MoreActivity.java
 Risk forecast	full	MoreActivity.java
 Scouting history	full	MoreActivity.java
 Search all	full	MoreActivity.java
@@ -852,6 +804,15 @@ Status: all ▾	full	PestListActivity.java
 Image error: 	frag	Photo.java
 No camera app found on this device.	full	Photo.java
 This file could not be read as an image.	full	Photo.java
+), not of this variety.	frag	PhotoViews.java
+Author	full	PhotoViews.java
+Licence	full	PhotoViews.java
+Licence text	full	PhotoViews.java
+Photo credit	full	PhotoViews.java
+Representative	full	PhotoViews.java
+Representative photo	full	PhotoViews.java
+This is a photo of the crop (	frag	PhotoViews.java
+Title	full	PhotoViews.java
   ✓ Licensed	frag	Pickers.java
  (★ = recorded on this crop)	frag	Pickers.java
 Aquatic weeds	full	Pickers.java
@@ -910,6 +871,8 @@ Next 	frag	PredictionActivity.java
 No sensor readings stored.	full	PredictionActivity.java
 Nothing recorded on this crop has prediction rules yet.	full	PredictionActivity.java
 Outbreak period	full	PredictionActivity.java
+Period	full	PredictionActivity.java
+Pest	full	PredictionActivity.java
 Pest Prediction	full	PredictionActivity.java
 Pest Prediction Report	full	PredictionActivity.java
 Predicted risks (	frag	PredictionActivity.java
@@ -940,8 +903,10 @@ pests, diseases and weeds	frag	PredictionActivity.java
 🧠 Offline model	full	PredictionActivity.java
 🧪 Control plan	full	PredictionActivity.java
 Local user	full	Prefs.java
+Photo: 	frag	ReferencePhoto.java
+unknown author	frag	ReferencePhoto.java
   ·  Generated offline 	frag	ReportBuilder.java
-Global Pest Intelligence (GPI) · 	frag	ReportBuilder.java
+GPI — Green Protection Intelligence · 	frag	ReportBuilder.java
 No records.	full	ReportBuilder.java
  (no viewer app installed)	frag	ReportsActivity.java
 Action	full	ReportsActivity.java
@@ -994,14 +959,13 @@ all records	frag	ReportsActivity.java
  in this field.	frag	RiskEngine.java
  inputs (temperature, humidity, soil, recent counts, fresh sensor data).	frag	RiskEngine.java
 : no data	frag	RiskEngine.java
-AND s.field_id=	frag	RiskEngine.java
 Decreasing	frag	RiskEngine.java
 Increase scouting to every 2–3 days, check traps and economic thresholds before acting.	full	RiskEngine.java
 Increasing	full	RiskEngine.java
 Inspect fields now. Action threshold is exceeded: choose control options under IPM, non-chemical first, then registered products only.	full	RiskEngine.java
 Medium	frag	RiskEngine.java
 Not indicated by current data	frag	RiskEngine.java
-ORDER BY s.started_at DESC LIMIT 3	full	RiskEngine.java
+ORDER BY s.started_at DESC, pc.id DESC LIMIT 2	frag	RiskEngine.java
 Possible within the next 	frag	RiskEngine.java
 Record a screening or connect sensors to obtain an estimate.	full	RiskEngine.java
 Routine monitoring. Conditions are not favourable at present.	full	RiskEngine.java
@@ -1053,7 +1017,6 @@ No pests recorded yet. If none are found, continue: a clean result is also a val
 Notes	full	ScreeningActivity.java
 Observations (	frag	ScreeningActivity.java
 Observe	full	ScreeningActivity.java
-Optional. Uses satellite GPS (no internet).	frag	ScreeningActivity.java
 Pest Screening	full	ScreeningActivity.java
 Photo added: what did you find?	full	ScreeningActivity.java
 Record	full	ScreeningActivity.java
@@ -1072,7 +1035,6 @@ Unidentified (expert review needed)	full	ScreeningActivity.java
 Unidentified (tap to choose)	frag	ScreeningActivity.java
 Unidentified pest	frag	ScreeningActivity.java
 Unit: 	frag	ScreeningActivity.java
-Update GPS position	frag	ScreeningActivity.java
 not specified	frag	ScreeningActivity.java
 per fruit	full	ScreeningActivity.java
 per hill	full	ScreeningActivity.java
@@ -1086,7 +1048,6 @@ sensor reading 	frag	ScreeningActivity.java
 ←  Back	full	ScreeningActivity.java
 🌡️ Environmental observations	full	ScreeningActivity.java
 💾  Save record	full	ScreeningActivity.java
-📍 Location	full	ScreeningActivity.java
 📡 Use latest sensor reading	full	ScreeningActivity.java
 🤖 Identify with AI screen	full	ScreeningActivity.java
 Count	full	ScreeningDetailActivity.java
@@ -1103,6 +1064,7 @@ No pests observed in this screening.	full	ScreeningDetailActivity.java
 Pest Screening Report	full	ScreeningDetailActivity.java
 Pests (	frag	ScreeningDetailActivity.java
 Recorded by	full	ScreeningDetailActivity.java
+Screening #	frag	ScreeningDetailActivity.java
 Screening Result	full	ScreeningDetailActivity.java
 Severity classes: <5% trace · 5–15% light · 15–30% moderate · 30–50% severe · >50% very severe.	full	ScreeningDetailActivity.java
 Summary	full	ScreeningDetailActivity.java
@@ -1115,62 +1077,10 @@ No screenings yet. Tap ＋ to start one.	full	ScreeningHistoryActivity.java
 ORDER BY s.started_at DESC LIMIT 300	full	ScreeningHistoryActivity.java
 Repeat screening in these fields to track the population trend.	full	ScreeningHistoryActivity.java
 Screening history	full	ScreeningHistoryActivity.java
-1st instar	full	Seed.java
-2nd instar	full	Seed.java
-3rd instar	full	Seed.java
-4th instar	full	Seed.java
-5th instar	full	Seed.java
-Bud break	full	Seed.java
-Bud formation	full	Seed.java
-Class	full	Seed.java
-Depends on product. Check the national label.	full	Seed.java
-Dormancy	full	Seed.java
-Draft environmental rule	full	Seed.java
-Egg (incubation)	full	Seed.java
-Flowering	full	Seed.java
-Flowering / heading	full	Seed.java
-Follow the registered label: PPE, re-entry interval and pre-harvest interval.	full	Seed.java
-Fruit development	full	Seed.java
-Fruit set	full	Seed.java
-Fruiting / head or bulb formation	full	Seed.java
-GPI seed catalog 	frag	Seed.java
-General. Check applicability for your region.	full	Seed.java
-Genus	full	Seed.java
-Grain or boll filling	full	Seed.java
-Harvest	full	Seed.java
-Harvest (cut flowers)	full	Seed.java
-Harvest / rotation	full	Seed.java
-Kingdom	full	Seed.java
-Leaf harvest	full	Seed.java
-Low risk.	full	Seed.java
-Low.	full	Seed.java
-Low. Conserves natural enemies.	full	Seed.java
-Mature stand	full	Seed.java
-Maturity / harvest	full	Seed.java
-Moth	full	Seed.java
-Nursery / seedling	full	Seed.java
-Phylum	full	Seed.java
-Planting / establishment	full	Seed.java
-Pole stage	full	Seed.java
-Post-harvest	full	Seed.java
-Propagation (seed, cutting, bulb)	full	Seed.java
-Pruning	full	Seed.java
-Pupa	full	Seed.java
-Qualitative summary of general literature. DRAFT, not validated.	full	Seed.java
-Rotate IRAC/FRAC mode-of-action groups; do not repeat a group on consecutive generations.	full	Seed.java
-Sapling	full	Seed.java
-Seed / nursery	full	Seed.java
-Seed data failed: 	frag	Seed.java
-Seedling / emergence	full	Seed.java
-Shoot growth	full	Seed.java
-Spinning	full	Seed.java
-Sprouting	full	Seed.java
-Stem elongation	full	Seed.java
-Transplanting / establishment	full	Seed.java
-Use only products registered in your country for this crop and pest (DEC-34).	full	Seed.java
-Varies with conditions; record your field results in GPI.	full	Seed.java
-Vegetative (tillering / leaf growth)	full	Seed.java
-Vegetative growth	full	Seed.java
+Reference data failed: 	frag	Seed.java
+Reference data missing: 	frag	Seed.java
+merge script needs exactly one 	frag	Seed.java
+seed format 	frag	Seed.java
  rows exported to 	frag	SensorActivity.java
 1. Hold the sensor in dry air → capture DRY.\n2. Put it in water up to the line → capture WET.\nRelative moisture % = (dry − raw) / (dry − wet) × 100.	full	SensorActivity.java
 1. Power the GPI gateway.\n2. Pair it in Android Bluetooth settings (default name HC-05 or GPI-GW-xxxx).\n3. Tap Connect gateway and choose it.\nReadings are stored on this phone and work fully offline.	full	SensorActivity.java
@@ -1278,6 +1188,51 @@ Your name	full	SettingsActivity.java
 📡 Gateway	full	SettingsActivity.java
 🔔 Sensor alert thresholds	full	SettingsActivity.java
 🧠 AI confidence rules (DEC-20)	full	SettingsActivity.java
+Connect the sensors or record a pest count to estimate today's risk.	frag	TodayActivity.java
+Current risk	full	TodayActivity.java
+No organism of your crops matches the current conditions.	frag	TodayActivity.java
+Not enough data	full	TodayActivity.java
+Nothing is due. Keep scouting on your usual schedule.	full	TodayActivity.java
+Suggestions come from your records, the sensor data and draft risk rules on this phone. They are preliminary: confirm in the field before acting.	full	TodayActivity.java
+To do (	frag	TodayActivity.java
+ day ago	frag	TodayPlanner.java
+ days ago	frag	TodayPlanner.java
+ diagnoses wait	frag	TodayPlanner.java
+ diagnosis waits	frag	TodayPlanner.java
+ for expert verification	frag	TodayPlanner.java
+ h ago	frag	TodayPlanner.java
+ in use	frag	TodayPlanner.java
+ min ago	frag	TodayPlanner.java
+ unread alerts · 	frag	TodayPlanner.java
+ · all hosts	frag	TodayPlanner.java
+ · last risk 	frag	TodayPlanner.java
+. Connect the gateway for live conditions.	frag	TodayPlanner.java
+: record the pest level after treatment	frag	TodayPlanner.java
+Applied 	frag	TodayPlanner.java
+Apply 	frag	TodayPlanner.java
+Connect the gateway for live conditions.	frag	TodayPlanner.java
+Evaluate 	frag	TodayPlanner.java
+Follow-up was due 	frag	TodayPlanner.java
+Last data 	frag	TodayPlanner.java
+No date planned	frag	TodayPlanner.java
+No harvest before 	frag	TodayPlanner.java
+Planned for 	frag	TodayPlanner.java
+Planned for today · 	frag	TodayPlanner.java
+Pre-harvest interval of 	frag	TodayPlanner.java
+Preliminary results must be confirmed before acting on them	full	TodayPlanner.java
+Re-scout 	frag	TodayPlanner.java
+Record a field, its crop and what you see: GPI then plans your day from it.	full	TodayPlanner.java
+Sensors are offline	full	TodayPlanner.java
+Start a scouting round	full	TodayPlanner.java
+a field	frag	TodayPlanner.java
+just now	full	TodayPlanner.java
+recent counts	frag	TodayPlanner.java
+AND ((s.field_id IS NULL AND n.field_id IS NULL AND n.crop_id IS s.crop_id) OR n.field_id=s.field_id)) 	frag	TodayRepo.java
+LEFT JOIN crops c ON c.id=s.crop_id LEFT JOIN field_locations f ON f.id=s.field_id 	frag	TodayRepo.java
+LEFT JOIN crops c ON c.id=t.crop_id LEFT JOIN field_locations f ON f.id=t.field_id 	frag	TodayRepo.java
+LEFT JOIN pests p ON p.id=t.pest_id LEFT JOIN crops c ON c.id=t.crop_id 	frag	TodayRepo.java
+ORDER BY s.followup_date	full	TodayRepo.java
+ORDER BY t.applied_date + t.phi_days*86400000 DESC	full	TodayRepo.java
  days: earliest harvest 	frag	TreatmentsActivity.java
 #%d post=%.1f	full	TreatmentsActivity.java
 . Without an untreated check plot this includes natural changes; use Henderson–Tilton with a check plot for trials.	frag	TreatmentsActivity.java
@@ -1323,6 +1278,7 @@ Reduction of the infestation level (pre − post) / pre, evaluated 	frag	Treatme
 Registration	full	TreatmentsActivity.java
 Registration number (from the label)	full	TreatmentsActivity.java
 Same unit as before	frag	TreatmentsActivity.java
+Treatment #	frag	TreatmentsActivity.java
 Treatment not found.	full	TreatmentsActivity.java
 Unit (e.g. insects/trap, % leaf area, larvae/plant)	full	TreatmentsActivity.java
 Use last measurement: 	frag	TreatmentsActivity.java
@@ -1347,3 +1303,5 @@ How licences work	full	VarietyActivity.java
 Information is organised by variety: resistance, risk and control advice depend on it. A variety opens after its GPI QR licence is scanned.	full	VarietyActivity.java
 No varieties are recorded for this crop yet. Add a local variety from the crop page (ℹ️).	full	VarietyActivity.java
 • Names of 	frag	VarietyActivity.java
+Added by 	frag	VarietyRepo.java
+Local record	full	VarietyRepo.java

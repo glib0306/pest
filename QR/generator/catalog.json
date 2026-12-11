@@ -1,5 +1,5 @@
 {
- "source": "apk assets/db/gpi_seed.db 4.2.0 (2026-12-11)",
+ "source": "apk assets/db/gpi_seed.db 4.3.0 (2026-12-11)",
  "crops": [
   {
    "code": "barley",

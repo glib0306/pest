@@ -30,7 +30,7 @@ public final class Paths {
     public static File models(Context c) { return dir(c, "AI/Models"); }
 
     public static void ensureAll(Context c) {
-        String[] subs = {"Images", "Reports", "Backups", "Exports", "Packages", "Licenses", "Maps",
+        String[] subs = {"Images", "Reports", "Backups", "Exports", "Packages", "Licenses",
                 "AI/Models/PestClassifier", "AI/Models/PestDetector", "AI/Models/LeafSymptom",
                 "AI/Models/SpeciesComparison", "AI/Models/PestRisk", "AI/Models/KnowledgeAssistant",
                 "AI/Labels", "AI/Metadata", "AI/Validation", "AI/ModelReports"};

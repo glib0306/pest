@@ -20,8 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 APK = os.path.dirname(HERE)
 SRC = os.path.join(APK, "data", "seed")
 OUT_DIR = os.path.join(APK, "app", "src", "main", "assets", "db")
+ASSETS = os.path.join(APK, "app", "src", "main", "assets")
+IMAGES = os.path.join(APK, "data", "images", "images.json")   # written by tools/fetch_images.py
 
-SEED_FORMAT = 1   # PRAGMA user_version of the seed file; bump when its table layout changes
+SEED_FORMAT = 2   # PRAGMA user_version of the seed file; bump when its table layout changes
 
 SCHEMA = """
 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT);
@@ -49,6 +51,8 @@ CREATE TABLE knowledge_docs(title TEXT PRIMARY KEY, category TEXT, body TEXT, so
 CREATE TABLE data_sources(code TEXT PRIMARY KEY, name TEXT, url TEXT, license TEXT, notes TEXT);
 CREATE TABLE variety_reactions(catalog_id INTEGER NOT NULL REFERENCES varieties(catalog_id), pest_code TEXT NOT NULL REFERENCES pests(code),
   reaction TEXT NOT NULL, note TEXT, source TEXT);
+CREATE TABLE media(kind TEXT NOT NULL, key TEXT NOT NULL, file TEXT NOT NULL, title TEXT, author TEXT, license TEXT,
+  license_url TEXT, source_url TEXT, PRIMARY KEY(kind, key));
 CREATE INDEX idx_s_var_crop ON varieties(crop_code);
 CREATE INDEX idx_s_tax ON pest_taxonomy(pest_code);
 CREATE INDEX idx_s_names ON pest_names(pest_code);
@@ -74,6 +78,9 @@ STAGES_BY_CROP = [
 
 CONTROL_TYPES = [("Biological", "bio"), ("Cultural", "cult"), ("Physical", "phys"), ("Mechanical", "mech"), ("Chemical", "chem"), ("IPM", "ipm")]
 RANKS = ["Kingdom", "Phylum", "Class", "Order", "Family", "Genus"]
+
+
+ACCEPTED_LICENCES = {"Public domain", "CC0", "CC0 1.0", "CC BY", "CC BY-SA"}
 
 
 def jsplit(s, sep):
@@ -211,10 +218,25 @@ def build(out_path, version, date):
         g = lambda i: str(x[i]) if len(x) > i and x[i] is not None else ""
         ins("variety_reactions", (cid, x[2], str(x[3]), g(4), g(5)))
 
+    # ---- reference photos (only files that are bundled, and only for crops/varieties in this seed)
+    crop_codes = {r[0] for r in db.execute("SELECT code FROM crops")}
+    var_ids = {str(r[0]) for r in db.execute("SELECT catalog_id FROM varieties")}
+    if os.path.exists(IMAGES):
+        with open(IMAGES, encoding="utf-8") as f:
+            for e in json.load(f)["images"]:
+                key = str(e["key"])
+                known = key in crop_codes if e["kind"] == "crop" else key in var_ids if e["kind"] == "variety" else False
+                if not known or not os.path.isfile(os.path.join(ASSETS, e["file"].replace("/", os.sep))):
+                    continue
+                if e["license"] not in ACCEPTED_LICENCES and not e["license"].startswith(("CC BY ", "CC BY-SA ")):
+                    sys.exit("photo %s has a licence GPI cannot ship: %s" % (e["file"], e["license"]))
+                ins("media", (e["kind"], key, e["file"], e.get("title", ""), e.get("author", ""), e["license"],
+                              e.get("license_url", ""), e.get("source_url", "")))
+
     label = "%s (%s)" % (version, date)
     counts = {t: db.execute("SELECT COUNT(*) FROM " + t).fetchone()[0]
               for t in ("crops", "varieties", "crop_stages", "pests", "pest_names", "pest_hosts", "prediction_models",
-                        "control_methods", "knowledge_docs", "data_sources", "variety_reactions")}
+                        "control_methods", "knowledge_docs", "data_sources", "variety_reactions", "media")}
     meta = {"seed_version": version, "seed_date": date, "seed_label": label, "seed_format": str(SEED_FORMAT),
             "reactions_skipped": str(skipped)}
     meta.update({"count_" + k: str(v) for k, v in counts.items()})
@@ -231,7 +253,7 @@ def build(out_path, version, date):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--version", default="4.2.0", help="reference data version")
+    ap.add_argument("--version", default="4.3.0", help="reference data version")
     ap.add_argument("--date", default="2026-12-11", help="date stamped on seeded records (YYYY-MM-DD)")
     ap.add_argument("--out", default=os.path.join(OUT_DIR, "gpi_seed.db"))
     a = ap.parse_args()

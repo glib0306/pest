@@ -4,7 +4,7 @@
  * Command-line license generator (same format as the window app), for scripts and batch issuing.
  *
  *   node cli.js --machine GPI1M:XXXX-... --owner "Jilin Rice Coop" [--crop rice] [--category 0]
- *               [--varieties 1001,1002] [--parts pdw] [--modules 63] [--until 2027-12-31] [--from 2026-12-11]
+ *               [--varieties 1001,1002] [--parts pdw] [--modules 31] [--until 2027-12-31] [--from 2026-12-11]
  *               [--id GPI-...] [--key 1] [--keyfile path] [--out file.bmp]
  *   node cli.js --activate "GPI1A:<license id>:<device id>" [--key 1] [--keyfile path] [--out file.bmp]
  */
@@ -50,7 +50,7 @@ function main() {
     console.log(`activation ${r.licenseId} for ${L.groupMachineId(r.machineId)} -> ${w.file} (QR v${w.version})`);
     return;
   }
-  const modules = (a.modules !== undefined ? Number(need(a, 'modules')) : 63) | L.partsMask(a.parts === undefined ? 'pdw' : need(a, 'parts'));
+  const modules = (a.modules !== undefined ? Number(need(a, 'modules')) : 31) | L.partsMask(a.parts === undefined ? 'pdw' : need(a, 'parts'));
   const machine = L.normalizeMachineId(need(a, 'machine'));
   const from = a.from ? need(a, 'from') : L.todayYmd();
   const spec = L.normalizeSpec({

@@ -1,13 +1,20 @@
-# GPI sensor network: Proteus simulation
+# GPI — Green Protection Intelligence: Proteus simulation of the sensor network
 
 This folder simulates **one gateway and two sensor nodes** on an RS485 bus in Proteus 8 (8.9 or later recommended). The simulation runs the **real firmware** from `arduino/`, compiled with `-DGPI_SIM`, which removes the SD card and polls every 10 s instead of 60 s.
 
-> **Limitation:** Proteus is not installed on the machine that generated this package, and `.pdsprj` files are a closed binary format. This folder therefore contains the following, but **no ready-made `.pdsprj`**:
-> - the firmware,
-> - an exact parts list and wiring table (`GPI_Sim_Wiring.csv`),
-> - the build steps and a test procedure.
->
-> Drawing the schematic once takes about 30 minutes. Save it as `proteus/GPI_Sensor_Network.pdsprj`.
+> **This is a drawing kit.** A `.pdsprj` can only be created in Proteus (it is a closed format), so this folder holds everything needed to draw the project once, in about 30 minutes: the firmware, the parts list, the wiring table and a test procedure. Save the result as `proteus/GPI_Senser_Network.pdsprj`; from then on that file is the editable project.
+
+## Drawing it, step by step
+
+1. **New project.** Proteus 8 → *New Project* → name `GPI_Senser_Network`, folder `proteus/`. Schematic: *Create from template, DEFAULT*, A3 landscape. *Do not create a PCB layout*. Firmware: *No firmware project* (the firmware is loaded as a program file).
+2. **Pick the parts** (P key, search by the library names in [Parts](#parts-proteus-library-names)). Place them in three groups from left to right: **Gateway** (U1, U2, U3, U4, RV1, LDR1, D1, P1, VT1, optional VT2; resistors R1 120R, R3/R4 680R, R5 10k, R6 10k, R9/R10 4k7, R11 1k), **Node 1** (U11, U12, U13, RV11, LDR11, SW11, D11; R15 10k, R16 10k, R111 1k) and **Node 2** (U21, U22, U23, RV21, LDR21, SW21, D21; R21 120R, R25 10k, R26 10k, R211 1k). Set each designator and value as listed; the wiring table uses the same names.
+3. **Power.** Add `POWER` (+5 V) and `GROUND` terminals from the *Terminals Mode* toolbar to every VCC/GND pin used in the wiring table. The ATmega328P power pins are hidden and already connected.
+4. **Wire it** following `GPI_Senser_Network.pdf`, or `GPI_Sim_Wiring.csv` one row at a time. Each row is one net: *From* pin to *To* pin. To keep the sheet tidy, give long nets a wire label with the **Net** name (for example `BUS_A`, `BUS_B`) instead of drawing the wire across the sheet; equal labels are connected.
+5. **Set the MCUs** (double-click each ATMEGA328P) as in [MCU properties](#mcu-properties-each-atmega328p): Program File, 16 MHz, CKDIV8 unprogrammed.
+6. **Set the node addresses** with SW11 (all OFF → address 1) and SW21 (switch 1 ON → address 2).
+7. **Set the RS485 ends:** 120 Ω (R1, R21) at the gateway and at node 2; bias resistors R3/R4 on the gateway only.
+8. **Check:** *Tools → Electrical Rule Check* should report no unconnected inputs on the MCUs or transceivers.
+9. **Save** as `proteus/GPI_Senser_Network.pdsprj`, then run the [test procedure](#test-procedure-and-expected-results).
 
 ## Files
 
@@ -15,10 +22,11 @@ This folder simulates **one gateway and two sensor nodes** on an RS485 bus in Pr
 |---|---|
 | `firmware/gpi_gateway_sim.hex` / `.elf` | Gateway firmware built for simulation: SD disabled, 10 s poll. Use the `.elf` for source-level debugging. |
 | `firmware/gpi_node.hex` / `.elf` | Node firmware. The same image is used on real hardware. |
+| `GPI_Senser_Network.pdf` | The complete schematic on one A3 sheet (gateway, node 1, node 2, RS485 bus): draw the Proteus project to match it. It is a reference drawing, not a Proteus export. |
 | `GPI_Sim_Wiring.csv` | Every net in the simulation, listed part by part and pin by pin. |
-| `../arduino/tools/gpi_console.py` | A PC console that speaks the phone app's protocol. Connect it through COMPIM and a virtual COM pair. |
+| `tools/gpi_console.py` | A PC console that speaks the phone app's protocol. Connect it through COMPIM and a virtual COM pair. `python tools/gpi_console.py --selftest` checks the protocol code without Proteus. |
 
-Rebuild the firmware with `arduino-cli`; see `arduino/README.md`:
+The firmware is built from the Arduino sketches in `../arduino/`. To rebuild it with `arduino-cli` (from the repository root):
 
 ```
 arduino-cli compile -b arduino:avr:nano --build-property "compiler.cpp.extra_flags=-DGPI_SIM" --output-dir proteus/firmware arduino/gpi_gateway
@@ -94,7 +102,7 @@ The nodes keep TX high (idle) unless they are answering, so the shared line work
 2. Set **COMPIM P1** to Physical port `COM10`, 9600 baud, 8 data bits, no parity, 1 stop bit (8N1). Set the virtual baud to 9600.
    - Wiring: COMPIM `TXD` → U1 D8 (PB0). U1 D9 (PB1) → COMPIM `RXD`.
 3. Start the simulation, then on the PC run:
-   `python arduino/tools/gpi_console.py COM11`
+   `python proteus/tools/gpi_console.py COM11`
    - The console needs `pip install pyserial`.
    - Each line received is prefixed `OK` if its CRC-16 is valid, or `CRC` if it is not.
 

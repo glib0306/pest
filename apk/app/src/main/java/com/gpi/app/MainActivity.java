@@ -19,6 +19,7 @@ import com.gpi.app.core.Prefs;
 import com.gpi.app.core.Row;
 import com.gpi.app.core.Ui;
 import com.gpi.app.license.LicenseManager;
+import com.gpi.app.logic.TodayPlanner;
 
 import java.util.List;
 
@@ -78,7 +79,7 @@ public class MainActivity extends BaseActivity {
         hi.setTypeface(Ui.BLACK);
         hi.setPadding(0, dp(18), 0, 0);
         hero.addView(hi);
-        hero.addView(Ui.text(this, "Crop protection for Northeast Asia", 14.5f, 0xFFCFEBDD, false));
+        hero.addView(Ui.text(this, "Green Protection Intelligence", 14.5f, 0xFFCFEBDD, false));
 
         // live field conditions
         LinearLayout cond = Ui.h(this);
@@ -132,6 +133,12 @@ public class MainActivity extends BaseActivity {
         cp.setMargins(dp(4), 0, dp(4), dp(6));
         inner.addView(cta, cp);
 
+        // ---------- today: current risk and the most urgent things to do ----------
+        inner.addView(Ui.sectionHeader(this, "Today", "See all ›", v -> open(TodayActivity.class)));
+        LinearLayout today = Ui.card(this, inner);
+        today.addView(Ui.muted(this, "Planning today…"));
+        TodayActivity.plan(this, p -> fillToday(today, p));
+
         // ---------- the three parts ----------
         inner.addView(Ui.sectionHeader(this, "Explore", "All ›", v -> { android.content.Intent in = new android.content.Intent(this, PestListActivity.class); startActivity(in); }));
         LinearLayout parts = Ui.h(this);
@@ -163,7 +170,7 @@ public class MainActivity extends BaseActivity {
             {"🧑‍🔬", "Expert review", pending, ExpertReviewActivity.class},
             {"📋", "Scouting", 0L, ScreeningActivity.class},
             {"🧴", "Treatments", planned, TreatmentsActivity.class},
-            {"🗺️", "Farm map", 0L, MapActivity.class},
+            {"📊", "Reports", 0L, ReportsActivity.class},
             {"📡", "Sensors", 0L, SensorActivity.class},
             {"🔔", "Alerts", alerts, AlertsActivity.class},
             {"🧬", "Varieties", 0L, CropListActivity.class},
@@ -173,20 +180,6 @@ public class MainActivity extends BaseActivity {
             for (int j = i; j < i + 3; j++) row.addView(tool(tools[j]));
             inner.addView(row);
         }
-
-        // ---------- risk now ----------
-        List<Row> preds = db.rows("SELECT pr.*, p.scientific_name FROM prediction_records pr LEFT JOIN pests p ON p.id=pr.pest_id ORDER BY created_at DESC LIMIT 3");
-        inner.addView(Ui.sectionHeader(this, "Risk now", "Predict ›", v -> open(PredictionActivity.class)));
-        LinearLayout pc = Ui.card(this, inner);
-        if (preds.isEmpty()) pc.addView(Ui.muted(this, "No forecasts yet. Run Predict for a crop and variety: it combines sensor conditions, variety resistance and the organism's biology."));
-        for (Row p : preds) {
-            LinearLayout r = Ui.h(this);
-            r.setPadding(0, dp(5), 0, dp(5));
-            r.addView(Ui.italic(this, p.s("scientific_name"), 14.5f, Ui.TEXT, true), Ui.weight(1));
-            r.addView(Ui.levelChip(this, p.s("risk_level")));
-            pc.addView(r);
-        }
-        ((View) pc.getParent()).setOnClickListener(v -> open(PredictionActivity.class));
 
         // ---------- recent diagnoses ----------
         List<Row> recent = db.rows("SELECT h.*, (SELECT status FROM expert_reviews r WHERE r.inference_id=h.id ORDER BY r.id DESC LIMIT 1) review FROM ai_inference_history h ORDER BY h.created_at DESC LIMIT 3");
@@ -214,6 +207,49 @@ public class MainActivity extends BaseActivity {
         foot.setGravity(Gravity.CENTER);
         foot.setPadding(dp(8), dp(18), dp(8), dp(4));
         inner.addView(foot);
+    }
+
+    /** Fills the Today card: current risk, three counters and the top three actions. */
+    private void fillToday(LinearLayout card, TodayPlanner.Plan p) {
+        card.removeAllViews();
+        card.addView(TodayActivity.riskLine(this, p));
+        LinearLayout stats = Ui.h(this);
+        stats.setPadding(0, dp(10), 0, dp(4));
+        stat(stats, p.followupsOverdue, "Follow-ups due", ScreeningHistoryActivity.class);
+        stat(stats, p.treatmentsDue, "Treatments due", TreatmentsActivity.class);
+        stat(stats, p.openAlerts, "Unread alerts", AlertsActivity.class);
+        card.addView(stats);
+        int n = Math.min(3, p.actions.size());
+        for (int i = 0; i < n; i++) {
+            card.addView(Ui.divider(this));
+            card.addView(TodayActivity.actionRow(this, p.actions.get(i)));
+        }
+        if (p.actions.isEmpty()) card.addView(Ui.muted(this, "Nothing is due today."));
+        if (p.actions.size() > 3) {
+            TextView more = Ui.text(this, "See all " + p.actions.size() + " ›", 13.5f, Ui.GREEN, true);
+            more.setGravity(Gravity.CENTER);
+            more.setPadding(0, dp(10), 0, 0);
+            more.setOnClickListener(v -> open(TodayActivity.class));
+            card.addView(more);
+        }
+    }
+
+    private void stat(LinearLayout row, int n, String label, Class<?> target) {
+        LinearLayout box = Ui.v(this);
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(4), dp(8), dp(4), dp(8));
+        int[] col = n > 0 ? Ui.levelColors("High") : new int[]{Ui.GREEN_LIGHT, Ui.GREEN};
+        box.setBackground(Ui.ripple(Ui.round(col[0], dp(14)), 0x2013795B));
+        TextView v = Ui.text(this, String.valueOf(n), 20, col[1], true);
+        v.setTypeface(Ui.BLACK);
+        box.addView(v);
+        TextView l = Ui.text(this, label, 11.5f, Ui.TEXT, false);
+        l.setGravity(Gravity.CENTER);
+        box.addView(l);
+        box.setOnClickListener(x -> open(target));
+        LinearLayout.LayoutParams lp = Ui.weight(1);
+        lp.setMargins(dp(3), 0, dp(3), 0);
+        row.addView(box, lp);
     }
 
     private void glass(LinearLayout row, String icon, String value, String label) {

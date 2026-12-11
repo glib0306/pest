@@ -182,6 +182,11 @@ UPDATE main.pest_hosts SET crop_id = NULL WHERE crop_id IS NOT NULL AND crop_id 
 UPDATE main.pest_hosts SET crop_id = (SELECT c.id FROM main.crops c WHERE c.code = pest_hosts.host_name)
 WHERE crop_id IS NULL AND host_name IN (SELECT code FROM main.crops WHERE code IS NOT NULL);
 
+-- ---------------------------------------------------------------- reference photos (replaced as a whole)
+DELETE FROM main.media;
+INSERT INTO main.media(kind, key, file, title, author, license, license_url, source_url)
+SELECT kind, key, file, title, author, license, license_url, source_url FROM s.media ORDER BY kind, key;
+
 INSERT OR REPLACE INTO main.app_settings(key, value) SELECT 'seed_version', value FROM s.meta WHERE key = 'seed_label';
 
 DROP TABLE IF EXISTS temp.seed_redo;

@@ -16,7 +16,6 @@ import com.gpi.app.ai.ImageAnalysis;
 import com.gpi.app.ai.ImageTools;
 import com.gpi.app.core.BaseActivity;
 import com.gpi.app.core.Db;
-import com.gpi.app.core.Geo;
 import com.gpi.app.core.Photo;
 import com.gpi.app.core.Pickers;
 import com.gpi.app.core.Row;
@@ -27,7 +26,7 @@ import java.util.Locale;
 /**
  * Field analysis (PDW-IMS modules 4–6): damaged leaf area %, insect counting on sticky traps, and weed cover /
  * density. Measured offline from a photo; the overlay shows what was counted and a sensitivity slider corrects it.
- * Results are saved with GPS for the farm map, reports and treatment evaluation.
+ * Results are saved per field for reports and treatment evaluation.
  */
 public class FieldAnalysisActivity extends BaseActivity {
     static final String[] MODES = {"damage", "trap", "weed"};
@@ -171,17 +170,10 @@ public class FieldAnalysisActivity extends BaseActivity {
         double x = num(extra);
         v.put("detail", result.detail.replace("}", ",\"extra\":" + x + "}"));
         v.put("notes", interpret(result));
-        Runnable store = () -> {
-            long id = Db.get(this).insert("field_measurements", v);
-            Db.get(this).audit("measure." + MODES[mode], String.valueOf(result.value));
-            Ui.toast(this, "Saved" + (v.containsKey("lat") ? " with GPS" : " (no GPS fix)") + ".");
-            render();
-        };
-        if (Geo.hasPermission(this)) Geo.fix(this, (loc, err) -> {
-            if (loc != null) { v.put("lat", loc.getLatitude()); v.put("lon", loc.getLongitude()); }
-            store.run();
-        });
-        else { Geo.request(this); store.run(); }
+        Db.get(this).insert("field_measurements", v);
+        Db.get(this).audit("measure." + MODES[mode], String.valueOf(result.value));
+        Ui.toast(this, "Saved.");
+        render();
     }
 
     private void recent(LinearLayout body) {
@@ -192,7 +184,7 @@ public class FieldAnalysisActivity extends BaseActivity {
         for (Row r : rows) {
             String val = "trap".equals(r.s("kind")) ? (int) r.d("value") + " insects" : Ui.fmt(r.d("value"), 1) + "%";
             c.addView(Ui.row(this, mode == 0 ? "🍂" : mode == 1 ? "🪤" : "🌿", val + (r.has("pest") ? " · " + r.s("pest") : ""),
-                    Ui.time(r.l("created_at")) + (r.has("crop") ? " · " + r.s("crop") : "") + (r.has("lat") ? " · 📍" : ""), null, null));
+                    Ui.time(r.l("created_at")) + (r.has("crop") ? " · " + r.s("crop") : ""), null, null));
         }
     }
 

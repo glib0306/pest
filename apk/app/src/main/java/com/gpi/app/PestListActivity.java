@@ -73,8 +73,16 @@ public class PestListActivity extends BaseActivity {
             LinearLayout vc = Ui.card(this, top);
             LinearLayout vr = Ui.h(this);
             vr.setGravity(Gravity.CENTER_VERTICAL);
+            Row vcrop = com.gpi.app.data.CropRepo.get(this, variety.l("crop_id"));
+            String cropName = vcrop == null ? "" : vcrop.s("name");
+            if (vcrop != null) {
+                com.gpi.app.data.ReferencePhoto ph = com.gpi.app.data.VarietyRepo.photo(this, variety, vcrop);
+                android.view.View th = com.gpi.app.media.PhotoViews.thumb(this, ph, vcrop.s("emoji"), 60);
+                if (ph != null) th.setOnClickListener(v -> com.gpi.app.media.PhotoViews.credit(this, ph));
+                vr.addView(th);
+            }
             LinearLayout vt = Ui.v(this);
-            String cropName = db.str("SELECT name FROM crops WHERE id=?", variety.l("crop_id"));
+            vt.setPadding(dp(12), 0, dp(6), 0);
             vt.addView(Ui.text(this, cropName + " · " + variety.s("name"), 16, Ui.TEXT, true));
             vt.addView(Ui.muted(this, variety.s("variety_type") + " · " + variety.s("origin")));
             vr.addView(vt, Ui.weight(1));
