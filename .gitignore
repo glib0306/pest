@@ -1,0 +1,30 @@
+# secrets: licence signing private keys must never be published
+QR/dev-keys/*private*
+*.pem
+*.jks
+*.keystore
+
+# local / IDE
+.claude/
+local.properties
+.idea/
+*.iml
+.vscode/
+
+# Android / Gradle build output
+.gradle/
+**/build/
+captures/
+
+# Python
+__pycache__/
+*.pyc
+
+# Altium / Proteus generated output
+**/Project Outputs*/
+**/History/
+*.PrjPcbStructure
+*.SchDocPreview
+*.PcbDocPreview
+*.pdsbak
+*.workspace

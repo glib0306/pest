@@ -1,0 +1,10 @@
+<resources>
+    <color name="gpi_green_dark">#0B3D2E</color>
+    <color name="gpi_green">#13795B</color>
+    <color name="gpi_green_mid">#22A06B</color>
+    <color name="gpi_green_light">#E4F3EC</color>
+    <color name="gpi_bg">#F4F6F2</color>
+    <color name="gpi_text">#14211B</color>
+    <color name="gpi_white">#FFFFFF</color>
+    <color name="gpi_lime">#C5F26A</color>
+</resources>

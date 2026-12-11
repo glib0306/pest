@@ -1,0 +1,11 @@
+[
+{"code":"FAO","name":"FAO (Food and Agriculture Organization)","url":"https://www.fao.org","license":"Citation","notes":"IPM, post-harvest and pesticide management guidance"},
+{"code":"CABI","name":"CABI Compendium","url":"https://www.cabidigitallibrary.org","license":"Citation only (content is copyrighted)","notes":"Species datasheets"},
+{"code":"EPPO","name":"EPPO Global Database","url":"https://gd.eppo.int","license":"Citation","notes":"Distribution and regulatory status"},
+{"code":"GBIF","name":"GBIF","url":"https://www.gbif.org","license":"CC0 / CC BY per dataset (attribution kept)","notes":"Occurrence data for future map packages"},
+{"code":"USDA","name":"USDA","url":"https://www.usda.gov","license":"Citation","notes":"Pest and crop references"},
+{"code":"IRAC","name":"IRAC (Insecticide Resistance Action Committee)","url":"https://irac-online.org","license":"Citation","notes":"Mode-of-action classification and resistance management"},
+{"code":"IRRI","name":"IRRI Rice Knowledge Bank","url":"https://www.knowledgebank.irri.org","license":"Citation","notes":"Rice pests"},
+{"code":"CSB","name":"Central Silk Board / CSR&TI","url":"https://csb.gov.in","license":"Citation","notes":"Sericulture pests and diseases"},
+{"code":"OSM","name":"OpenStreetMap","url":"https://www.openstreetmap.org","license":"ODbL (attribution required)","notes":"For future offline map packages"}
+]

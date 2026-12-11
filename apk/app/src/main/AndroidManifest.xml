@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  GPI is 100% offline (SRS OFF-001..010). The INTERNET permission is deliberately NOT declared,
+  so the operating system blocks every network connection from this app.
+  allowBackup=false prevents Android cloud backup of local data (OFF-002, OFF-008).
+  CAMERA is not declared: photos are taken through the system camera app (ACTION_IMAGE_CAPTURE).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.gpi.app">
+
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <application
+        android:name=".core.GpiApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/AppTheme">
+
+        <activity android:name=".MainActivity" android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".MoreActivity" android:screenOrientation="portrait" />
+        <activity android:name=".PestListActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".PestsActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".DiseasesActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".WeedsActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".VarietyActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ExpertReviewActivity" android:screenOrientation="portrait" />
+        <activity android:name=".FieldAnalysisActivity" android:screenOrientation="portrait" />
+        <activity android:name=".TreatmentsActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".PestDetailActivity" android:screenOrientation="portrait" />
+        <activity android:name=".CropListActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".CropDetailActivity" android:screenOrientation="portrait" />
+        <activity android:name=".IdentifyActivity" android:screenOrientation="portrait" />
+        <activity android:name=".IdentifyResultActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".InferenceHistoryActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ScreeningActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ScreeningHistoryActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ScreeningDetailActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ControlActivity" android:screenOrientation="portrait" />
+        <activity android:name=".PredictionActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".SensorActivity" android:screenOrientation="portrait" />
+        <activity android:name=".FarmsActivity" android:screenOrientation="portrait" />
+        <activity android:name=".MapActivity" android:screenOrientation="portrait" />
+        <activity android:name=".AlertsActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ReportsActivity" android:screenOrientation="portrait" />
+        <activity android:name=".KnowledgeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".LicenseActivity" android:screenOrientation="portrait" />
+        <activity android:name=".ModelsActivity" android:screenOrientation="portrait" />
+        <activity android:name=".DataActivity" android:screenOrientation="portrait" />
+        <activity android:name=".SettingsActivity" android:screenOrientation="portrait" />
+        <activity android:name=".AboutActivity" android:screenOrientation="portrait" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.gpi.app.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

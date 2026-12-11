@@ -1,0 +1,35 @@
+Line,Designators,Qty,Value,Footprint,Description,MPN
+1,C1,1,100uF 25V,GPI_CP_RAD_D6.3_P2.5,"Electrolytic capacitor, input",
+2,C2,1,330nF,GPI_C_RAD_0.2,Ceramic capacitor 50 V X7R,
+3,C3 C5 C6,3,100nF,GPI_C_RAD_0.2,Ceramic capacitor 50 V X7R,
+4,C4,1,47uF 16V,GPI_CP_RAD_D5_P2.0,"Electrolytic capacitor, output",
+5,C7 C8,2,100nF,GPI_C_RAD_0.2,ADC filter,
+6,D1,1,SS34,GPI_DO-214AC_SMA,Schottky 3 A 40 V: reverse-polarity protection,SS34
+7,D2,1,SMBJ15A,GPI_DO-214AA_SMB,TVS 15 V unidirectional on the 12 V input (DEC-08),SMBJ15A
+8,D3,1,SM712,GPI_SOT-23,"TVS array for RS485 A/B (-7/+12 V), SOT-23 (DEC-08)",SM712-02HTG
+9,D4,1,LED green,GPI_LED_D3.0,Status LED 3 mm,
+10,F1,1,0.5A PTC,GPI_PTC_RAD_5.0,Resettable fuse 500 mA hold (DEC-08),RXEF050
+11,J1,1,BUS,GPI_TB_1x4_5.08,Bus terminal: RS485 A/B + 12 V + GND (5.08 mm pluggable screw terminal),
+12,J2,1,DC 12V,GPI_DCJACK_PJ002,DC barrel jack 5.5/2.1 mm (bench / standalone power),PJ-002A
+13,J3,1,DHT22,GPI_HDR_1x3_2.54,DHT22 / AM2302 cable connector (sensor in vented shield),
+14,J4,1,SOIL,GPI_HDR_1x3_2.54,Capacitive soil moisture sensor v1.2 connector,
+15,J5,1,LDR,GPI_HDR_1x2_2.54,LDR (GL5528) connector,
+16,J6,1,HC-05,GPI_HDR_1x6_2.54,"HC-05 Bluetooth module socket (ZS-040 board, 3.3 V logic, 5 V supply)",
+17,J7,1,RTC,GPI_HDR_1x4_2.54,DS3231 RTC module (ZS-042) I2C connector,
+18,J8,1,BH1750,GPI_HDR_1x5_2.54,"BH1750 light sensor (optional, real lux)",
+19,J9,1,MICROSD,GPI_HDR_1x6_2.54,microSD module (with 3.3 V regulator and level shifter),
+20,JP1,1,PROG,GPI_HDR_1x2_2.54,PROG jumper: closed = RS485 to D0; open to upload firmware over USB,
+21,JP2,1,TERM,GPI_HDR_1x2_2.54,Bus termination 120 ohm: close at both ends of the bus only,
+22,R1,1,120R,GPI_R_AXIAL_0.4,Termination resistor 1/4 W,
+23,R10 R9,2,4k7,GPI_R_AXIAL_0.4,I2C pull-up (DNP if the modules have pull-ups),
+24,R11,1,1k,GPI_R_AXIAL_0.4,LED series resistor,
+25,R2,1,10k,GPI_R_AXIAL_0.4,Pull-up on RO (idle high while receiver is disabled),
+26,R3,1,680R,GPI_R_AXIAL_0.4,Bus bias: A to +5 V (gateway only),
+27,R4,1,680R,GPI_R_AXIAL_0.4,Bus bias: B to GND (gateway only),
+28,R5,1,10k,GPI_R_AXIAL_0.4,DHT22 data pull-up,
+29,R6,1,10k,GPI_R_AXIAL_0.4,LDR divider lower resistor,
+30,R7,1,1k,GPI_R_AXIAL_0.4,HC-05 RXD level shift: series (DEC-01),
+31,R8,1,2k2,GPI_R_AXIAL_0.4,HC-05 RXD level shift: to GND (5 V -> 3.4 V),
+32,U1,1,Arduino Nano V3,GPI_NANO_DIP30_600,"Arduino Nano (ATmega328P, 5 V, 16 MHz) on 2x15 sockets",A000005 or compatible
+33,U2,1,MAX485,GPI_SOIC-8,"RS485 transceiver 5 V, half duplex (MAX485ESA / SP485EEN)",MAX485ESA+
+34,U3,1,LM7805,GPI_TO-220-3_V,"5 V 1.5 A linear regulator, TO-220 with small heatsink",L7805CV

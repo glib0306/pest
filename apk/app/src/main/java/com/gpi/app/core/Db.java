@@ -1,0 +1,264 @@
+package com.gpi.app.core;
+
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Local SQLite database (SRS 24). All tables listed in the SRS, plus FTS4 search tables,
+ * audit_log and license_revocations. Foreign keys are enforced.
+ */
+public class Db extends SQLiteOpenHelper {
+    public static final String NAME = "gpi.db";
+    public static final int VERSION = 5;
+
+    private static Db inst;
+    private final Context ctx;
+
+    public static synchronized Db get(Context c) {
+        if (inst == null) inst = new Db(c.getApplicationContext());
+        return inst;
+    }
+
+    /** Closes the shared instance (used before restoring a backup). */
+    public static synchronized void reset() {
+        if (inst != null) { inst.close(); inst = null; }
+    }
+
+    private Db(Context c) {
+        super(c, NAME, null, VERSION);
+        ctx = c;
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        db.setForeignKeyConstraintsEnabled(true);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        for (String s : SCHEMA) db.execSQL(s);
+        Seed.run(ctx, db);
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
+        // One step per version, never dropping user tables (SRS 14).
+        if (oldV < 2) {
+            // v2: pests, diseases and weeds worldwide; trees and flowers; variety reactions
+            db.execSQL("ALTER TABLE pests ADD COLUMN regions TEXT");
+            db.execSQL(VARIETY_REACTIONS);
+            db.execSQL("CREATE INDEX IF NOT EXISTS idx_pests_regions ON pests(regions)");
+        }
+        if (oldV < 3) {
+            // v3: professional edition: EPPO codes, action thresholds, reviewed content
+            db.execSQL("ALTER TABLE pests ADD COLUMN eppo_code TEXT");
+            db.execSQL("ALTER TABLE pests ADD COLUMN action_threshold TEXT");
+        }
+        if (oldV < 4) {
+            // v4: Northeast Asia edition: presence in the region, quarantine status, Chinese names
+            db.execSQL("ALTER TABLE pests ADD COLUMN countries TEXT");
+            db.execSQL("ALTER TABLE pests ADD COLUMN quarantine TEXT");
+            db.execSQL("ALTER TABLE crops ADD COLUMN name_zh TEXT");
+            db.execSQL(EXPERT_REVIEWS);
+            db.execSQL(MEASUREMENTS);
+            db.execSQL(TREATMENTS);
+            db.execSQL("CREATE INDEX IF NOT EXISTS idx_review_status ON expert_reviews(status, created_at)");
+        }
+        // v5: Northeast Asia data (seed 4.1.0); no schema change
+        Seed.run(ctx, db);   // idempotent: adds only what is new
+    }
+
+    static final String VARIETY_REACTIONS = "CREATE TABLE IF NOT EXISTS variety_reactions(id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "variety_id INTEGER NOT NULL REFERENCES varieties(id) ON DELETE CASCADE, pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, " +
+            "reaction TEXT NOT NULL, note TEXT, source TEXT, UNIQUE(variety_id, pest_id))";
+
+    /**
+     * Expert verification of preliminary diagnoses (AI and field evidence are never final).
+     * status: pending, confirmed, corrected, inconclusive.
+     */
+    static final String EXPERT_REVIEWS = "CREATE TABLE IF NOT EXISTS expert_reviews(id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+            "created_at INTEGER, inference_id INTEGER REFERENCES ai_inference_history(id) ON DELETE SET NULL, image_path TEXT, " +
+            "crop_id INTEGER REFERENCES crops(id), variety_id INTEGER REFERENCES varieties(id), part TEXT, plant_part TEXT, description TEXT, " +
+            "suggested_pest_id INTEGER REFERENCES pests(id), suggested_name TEXT, score REAL, reason TEXT, candidates TEXT, conditions TEXT, " +
+            "status TEXT NOT NULL DEFAULT 'pending', expert_name TEXT, expert_org TEXT, verified_pest_id INTEGER REFERENCES pests(id), " +
+            "verified_name TEXT, expert_note TEXT, reviewed_at INTEGER)";
+
+    /** Image-based field measurements: kind = damage (% leaf area), trap (insects counted), weed (cover % / plants per m²). */
+    static final String MEASUREMENTS = "CREATE TABLE IF NOT EXISTS field_measurements(id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER, kind TEXT NOT NULL, " +
+            "image_path TEXT, field_id INTEGER REFERENCES field_locations(id) ON DELETE SET NULL, crop_id INTEGER REFERENCES crops(id), pest_id INTEGER REFERENCES pests(id), " +
+            "value REAL, unit TEXT, method TEXT, detail TEXT, lat REAL, lon REAL, notes TEXT)";
+
+    /** Treatment management: plan → applied → evaluated (efficacy from pre/post infestation levels). */
+    static final String TREATMENTS = "CREATE TABLE IF NOT EXISTS treatments(id INTEGER PRIMARY KEY AUTOINCREMENT, created_at INTEGER, " +
+            "field_id INTEGER REFERENCES field_locations(id) ON DELETE SET NULL, crop_id INTEGER REFERENCES crops(id), variety_id INTEGER REFERENCES varieties(id), " +
+            "pest_id INTEGER REFERENCES pests(id), method_type TEXT, product TEXT, active_ingredient TEXT, moa_group TEXT, registration_no TEXT, dose TEXT, area_ha REAL, " +
+            "planned_date INTEGER, applied_date INTEGER, phi_days INTEGER, status TEXT NOT NULL DEFAULT 'planned', pre_level REAL, post_level REAL, level_unit TEXT, " +
+            "efficacy REAL, evaluated_date INTEGER, operator TEXT, notes TEXT, lat REAL, lon REAL)";
+
+    static final String PK = "id INTEGER PRIMARY KEY AUTOINCREMENT, ";
+
+    static final String[] SCHEMA = {
+        "CREATE TABLE crops(" + PK + "code TEXT UNIQUE NOT NULL, catalog_no INTEGER, name TEXT NOT NULL, scientific_name TEXT, family TEXT, category TEXT NOT NULL, subcategory TEXT, origin TEXT, season TEXT, overview TEXT, emoji TEXT, name_zh TEXT)",
+        "CREATE TABLE varieties(" + PK + "crop_id INTEGER NOT NULL REFERENCES crops(id) ON DELETE CASCADE, catalog_id INTEGER UNIQUE, name TEXT NOT NULL, variety_type TEXT, origin TEXT, notes TEXT, source TEXT, verification_status TEXT DEFAULT 'draft')",
+        "CREATE INDEX idx_var_crop ON varieties(crop_id)",
+        "CREATE TABLE crop_stages(" + PK + "crop_id INTEGER REFERENCES crops(id) ON DELETE CASCADE, category TEXT, stage_order INTEGER, name TEXT NOT NULL)",
+
+        "CREATE TABLE pests(" + PK + "code TEXT UNIQUE NOT NULL, scientific_name TEXT NOT NULL, authority TEXT, category TEXT NOT NULL, order_name TEXT, family TEXT, tags TEXT, overview TEXT, identification TEXT, lifecycle_summary TEXT, distribution TEXT, seasonal TEXT, environment TEXT, damage TEXT, monitoring TEXT, prevention TEXT, sources TEXT, verification_status TEXT DEFAULT 'draft', last_updated TEXT, regions TEXT, eppo_code TEXT, action_threshold TEXT, countries TEXT, quarantine TEXT)",
+        "CREATE INDEX idx_pests_cat ON pests(category)",
+        "CREATE INDEX idx_pests_regions ON pests(regions)",
+        VARIETY_REACTIONS,
+        EXPERT_REVIEWS,
+        MEASUREMENTS,
+        TREATMENTS,
+        "CREATE INDEX idx_review_status ON expert_reviews(status, created_at)",
+        "CREATE TABLE pest_taxonomy(" + PK + "pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, rank TEXT NOT NULL, name TEXT NOT NULL, rank_order INTEGER)",
+        "CREATE TABLE pest_names(" + PK + "pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, name TEXT NOT NULL, language TEXT DEFAULT 'en', is_primary INTEGER DEFAULT 0)",
+        "CREATE INDEX idx_pest_names ON pest_names(pest_id)",
+        "CREATE TABLE pest_images(" + PK + "pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, path TEXT NOT NULL, caption TEXT, source TEXT, license TEXT)",
+        "CREATE TABLE pest_symptoms(" + PK + "pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, crop_id INTEGER REFERENCES crops(id), plant_part TEXT, symptom TEXT NOT NULL)",
+        "CREATE TABLE pest_hosts(" + PK + "pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, crop_id INTEGER REFERENCES crops(id), host_name TEXT NOT NULL, host_status TEXT)",
+        "CREATE INDEX idx_hosts_pest ON pest_hosts(pest_id)",
+        "CREATE INDEX idx_hosts_crop ON pest_hosts(crop_id)",
+        "CREATE TABLE pest_lifecycle(" + PK + "pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, stage_order INTEGER, stage TEXT NOT NULL, description TEXT)",
+
+        "CREATE TABLE control_methods(" + PK + "pest_id INTEGER REFERENCES pests(id) ON DELETE CASCADE, crop_id INTEGER REFERENCES crops(id), method_type TEXT NOT NULL, title TEXT, description TEXT NOT NULL, region TEXT, evidence_source TEXT, effectiveness TEXT, environmental_impact TEXT, human_safety TEXT, resistance_mgmt TEXT, restrictions TEXT, verification_status TEXT DEFAULT 'draft')",
+        "CREATE INDEX idx_ctrl_pest ON control_methods(pest_id)",
+        "CREATE TABLE pesticide_products(" + PK + "country TEXT NOT NULL, product_name TEXT NOT NULL, active_ingredient TEXT, moa_group TEXT, registration_no TEXT, target_pests TEXT, crops TEXT, phi_days INTEGER, rei_hours INTEGER, source TEXT, valid_until TEXT)",
+
+        "CREATE TABLE field_locations(" + PK + "parent_id INTEGER REFERENCES field_locations(id) ON DELETE CASCADE, type TEXT NOT NULL, name TEXT NOT NULL, lat REAL, lon REAL, area_ha REAL, boundary_json TEXT, crop_id INTEGER REFERENCES crops(id), notes TEXT, created_at INTEGER)",
+
+        "CREATE TABLE screening_records(" + PK + "uuid TEXT, field_id INTEGER REFERENCES field_locations(id) ON DELETE SET NULL, crop_id INTEGER REFERENCES crops(id), variety_id INTEGER REFERENCES varieties(id), stage TEXT, started_at INTEGER, completed_at INTEGER, temp_c REAL, rh REAL, soil_pct REAL, env_source TEXT, damage_percent REAL, infestation_level INTEGER, risk_level TEXT, assessment TEXT, followup_date INTEGER, notes TEXT, recorded_by TEXT, lat REAL, lon REAL)",
+        "CREATE INDEX idx_scr_field ON screening_records(field_id, started_at)",
+        "CREATE TABLE screening_observations(" + PK + "screening_id INTEGER NOT NULL REFERENCES screening_records(id) ON DELETE CASCADE, pest_id INTEGER REFERENCES pests(id), pest_name TEXT, method TEXT, confidence REAL, image_path TEXT, notes TEXT, inference_id INTEGER)",
+        "CREATE TABLE pest_counts(" + PK + "screening_id INTEGER NOT NULL REFERENCES screening_records(id) ON DELETE CASCADE, pest_id INTEGER REFERENCES pests(id), count REAL, unit TEXT, sample_size INTEGER, threshold REAL, above_threshold INTEGER)",
+        "CREATE INDEX idx_counts_pest ON pest_counts(pest_id)",
+        "CREATE TABLE monitoring_records(" + PK + "field_id INTEGER REFERENCES field_locations(id) ON DELETE CASCADE, crop_id INTEGER REFERENCES crops(id), recorded_at INTEGER, type TEXT NOT NULL, value TEXT, notes TEXT, recorded_by TEXT)",
+
+        "CREATE TABLE sensor_gateways(" + PK + "serial TEXT, bt_name TEXT, bt_address TEXT UNIQUE, firmware TEXT, registered_at INTEGER, last_seen INTEGER, field_id INTEGER REFERENCES field_locations(id) ON DELETE SET NULL)",
+        "CREATE TABLE sensor_nodes(" + PK + "gateway_id INTEGER NOT NULL REFERENCES sensor_gateways(id) ON DELETE CASCADE, node_address INTEGER NOT NULL, name TEXT, status TEXT, last_seen INTEGER, field_id INTEGER REFERENCES field_locations(id) ON DELETE SET NULL, UNIQUE(gateway_id, node_address))",
+        "CREATE TABLE sensor_readings(" + PK + "gateway_id INTEGER NOT NULL REFERENCES sensor_gateways(id) ON DELETE CASCADE, node_address INTEGER NOT NULL, ts INTEGER NOT NULL, temp_c REAL, rh REAL, soil_raw INTEGER, light_raw INTEGER, soil_pct REAL, light_idx REAL, status_bits INTEGER, received_at INTEGER, UNIQUE(gateway_id, node_address, ts))",
+        "CREATE INDEX idx_read_ts ON sensor_readings(ts)",
+        "CREATE TABLE sensor_calibrations(" + PK + "gateway_id INTEGER NOT NULL REFERENCES sensor_gateways(id) ON DELETE CASCADE, node_address INTEGER NOT NULL, soil_dry INTEGER, soil_wet INTEGER, temp_offset REAL DEFAULT 0, rh_offset REAL DEFAULT 0, updated_at INTEGER, UNIQUE(gateway_id, node_address))",
+
+        "CREATE TABLE prediction_models(" + PK + "pest_id INTEGER NOT NULL REFERENCES pests(id) ON DELETE CASCADE, name TEXT, param TEXT NOT NULL, min_v REAL, max_v REAL, weight REAL DEFAULT 1, description TEXT, source TEXT, verification_status TEXT DEFAULT 'draft')",
+        "CREATE TABLE prediction_records(" + PK + "created_at INTEGER, field_id INTEGER REFERENCES field_locations(id) ON DELETE SET NULL, crop_id INTEGER REFERENCES crops(id), variety_id INTEGER REFERENCES varieties(id), pest_id INTEGER REFERENCES pests(id), risk_level TEXT, score REAL, confidence TEXT, trend TEXT, outbreak_period TEXT, inputs_json TEXT, evidence TEXT, period_days INTEGER)",
+
+        "CREATE TABLE ai_models(" + PK + "model_key TEXT UNIQUE NOT NULL, type TEXT NOT NULL, name TEXT, status TEXT DEFAULT 'disabled', active_version_id INTEGER)",
+        "CREATE TABLE ai_model_versions(" + PK + "model_id INTEGER NOT NULL REFERENCES ai_models(id) ON DELETE CASCADE, version TEXT, path TEXT, checksum TEXT, metadata_json TEXT, installed_at INTEGER, verified INTEGER DEFAULT 0, verify_message TEXT, UNIQUE(model_id, version))",
+        "CREATE TABLE ai_inference_history(" + PK + "created_at INTEGER, image_path TEXT, model_version TEXT, method TEXT, result_pest_id INTEGER REFERENCES pests(id), result_name TEXT, confidence REAL, confidence_level TEXT, quality_json TEXT, warnings TEXT, screening_id INTEGER REFERENCES screening_records(id) ON DELETE SET NULL)",
+        "CREATE TABLE ai_datasets(" + PK + "name TEXT, source TEXT, license TEXT, image_count INTEGER, notes TEXT)",
+
+        "CREATE TABLE alert_records(" + PK + "created_at INTEGER, level TEXT, source TEXT, title TEXT, message TEXT, acknowledged INTEGER DEFAULT 0)",
+        "CREATE INDEX idx_alert_time ON alert_records(created_at)",
+
+        "CREATE TABLE licenses(" + PK + "license_id TEXT UNIQUE NOT NULL, type INTEGER, owner TEXT, category INTEGER, crop TEXT, modules INTEGER, jurisdiction TEXT, issue_day INTEGER, expiry_day INTEGER, device_limit INTEGER, key_id INTEGER, raw TEXT, imported_at INTEGER, activated INTEGER DEFAULT 0, activation_raw TEXT)",
+        "CREATE TABLE license_varieties(" + PK + "license_row_id INTEGER NOT NULL REFERENCES licenses(id) ON DELETE CASCADE, catalog_id INTEGER NOT NULL)",
+        "CREATE TABLE license_devices(" + PK + "license_row_id INTEGER NOT NULL REFERENCES licenses(id) ON DELETE CASCADE, device_hash TEXT, activated_at INTEGER)",
+        "CREATE TABLE license_revocations(" + PK + "license_id TEXT UNIQUE NOT NULL, revoked_day INTEGER, source TEXT)",
+
+        "CREATE TABLE data_sources(" + PK + "code TEXT UNIQUE, name TEXT, url TEXT, license TEXT, notes TEXT)",
+        "CREATE TABLE offline_packages(" + PK + "package_id TEXT, type TEXT, version TEXT, created TEXT, installed_at INTEGER, status TEXT, manifest_json TEXT)",
+        "CREATE TABLE sync_queue(" + PK + "created_at INTEGER, entity TEXT, entity_id INTEGER, action TEXT, payload TEXT, exported_at INTEGER)",
+        "CREATE TABLE app_settings(key TEXT PRIMARY KEY, value TEXT)",
+        "CREATE TABLE audit_log(" + PK + "ts INTEGER, user TEXT, action TEXT, detail TEXT)",
+        "CREATE TABLE knowledge_docs(" + PK + "title TEXT, category TEXT, body TEXT, source TEXT)",
+
+        "CREATE VIRTUAL TABLE pest_fts USING fts4(sci, names, category, taxonomy, hosts, symptoms, damage, distribution, seasonal)",
+        "CREATE VIRTUAL TABLE knowledge_fts USING fts4(title, body)"
+    };
+
+    // ---------- query helpers ----------
+
+    public SQLiteDatabase w() { return getWritableDatabase(); }
+
+    public static String[] args(Object[] a) {
+        if (a == null || a.length == 0) return null;
+        String[] r = new String[a.length];
+        for (int i = 0; i < a.length; i++) r[i] = a[i] == null ? null : String.valueOf(a[i]);
+        return r;
+    }
+
+    public Cursor q(String sql, Object... a) { return getReadableDatabase().rawQuery(sql, args(a)); }
+
+    public List<Row> rows(String sql, Object... a) {
+        List<Row> out = new ArrayList<>();
+        Cursor c = q(sql, a);
+        try {
+            String[] cols = c.getColumnNames();
+            while (c.moveToNext()) {
+                Row r = new Row();
+                for (int i = 0; i < cols.length; i++) r.put(cols[i], c.isNull(i) ? null : c.getString(i));
+                out.add(r);
+            }
+        } finally { c.close(); }
+        return out;
+    }
+
+    public Row row(String sql, Object... a) {
+        List<Row> r = rows(sql, a);
+        return r.isEmpty() ? null : r.get(0);
+    }
+
+    public String str(String sql, Object... a) {
+        Cursor c = q(sql, a);
+        try { return c.moveToFirst() && !c.isNull(0) ? c.getString(0) : null; } finally { c.close(); }
+    }
+
+    public long num(String sql, Object... a) {
+        Cursor c = q(sql, a);
+        try { return c.moveToFirst() && !c.isNull(0) ? c.getLong(0) : 0; } finally { c.close(); }
+    }
+
+    public long insert(String table, ContentValues v) { return w().insertOrThrow(table, null, v); }
+
+    public void exec(String sql, Object... a) {
+        if (a == null || a.length == 0) w().execSQL(sql); else w().execSQL(sql, a);
+    }
+
+    public void audit(String action, String detail) {
+        ContentValues v = new ContentValues();
+        v.put("ts", System.currentTimeMillis());
+        v.put("user", Prefs.user(ctx) + " (" + Prefs.role(ctx) + ")");
+        v.put("action", action);
+        v.put("detail", detail);
+        w().insert("audit_log", null, v);
+    }
+
+    public void alert(String level, String source, String title, String message) {
+        ContentValues v = new ContentValues();
+        v.put("created_at", System.currentTimeMillis());
+        v.put("level", level);
+        v.put("source", source);
+        v.put("title", title);
+        v.put("message", message);
+        w().insert("alert_records", null, v);
+    }
+
+    public void queue(String entity, long id, String action) {
+        ContentValues v = new ContentValues();
+        v.put("created_at", System.currentTimeMillis());
+        v.put("entity", entity);
+        v.put("entity_id", id);
+        v.put("action", action);
+        w().insert("sync_queue", null, v);
+    }
+
+    /** Builds a safe FTS4 MATCH expression: every word becomes a prefix term. Returns null if empty. */
+    public static String ftsQuery(String input) {
+        if (input == null) return null;
+        String clean = input.replaceAll("[^\\p{L}\\p{N} ]", " ").trim();
+        if (clean.isEmpty()) return null;
+        StringBuilder sb = new StringBuilder();
+        for (String w : clean.split("\\s+")) {
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(w).append('*');
+        }
+        return sb.toString();
+    }
+}

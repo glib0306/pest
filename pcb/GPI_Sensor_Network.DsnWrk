@@ -1,0 +1,8 @@
+[Design Workspace]
+Version=1.0
+
+[Project1]
+ProjectPath=Gateway\GPI_Gateway.PrjPcb
+
+[Project2]
+ProjectPath=Node\GPI_Node.PrjPcb
