@@ -159,7 +159,12 @@ public class IdentifyResultActivity extends BaseActivity {
         describe.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b2, int x) {}
             public void onTextChanged(CharSequence s, int a, int b2, int x) {}
-            public void afterTextChanged(Editable s) { describeText = s.toString(); fill(); }
+            public void afterTextChanged(Editable s) {
+                describeText = s.toString();
+                // re-rank once typing pauses instead of on every keystroke
+                debounce.removeCallbacks(refill);
+                debounce.postDelayed(refill, 300);
+            }
         });
         c.addView(describe);
 
@@ -176,6 +181,14 @@ public class IdentifyResultActivity extends BaseActivity {
     }
 
     private String describeText = "";
+    private final Runnable refill = this::fill;
+    private final android.os.Handler debounce = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    @Override
+    protected void onDestroy() {
+        debounce.removeCallbacks(refill);
+        super.onDestroy();
+    }
 
     private List<ModelRegistry.Prediction> parsePreds(String s) {
         List<ModelRegistry.Prediction> out = new ArrayList<>();
@@ -248,7 +261,6 @@ public class IdentifyResultActivity extends BaseActivity {
         if (top.score < 0.5) return String.format(Locale.US, "weak evidence (top score %.0f%%)", top.score * 100);
         if (list.size() > 1 && top.score - list.get(1).score < 0.12) return "top candidates are too close to separate";
         if (!aiList.isEmpty() && !Confidence.LIKELY.equals(confLevel)) return "AI image confidence is not high (" + confLevel + ")";
-        if (aiList.isEmpty() && path != null) return null;
         return null;
     }
 

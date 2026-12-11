@@ -13,6 +13,7 @@ import com.gpi.app.ai.ModelRegistry;
 import com.gpi.app.bt.GatewayLink;
 import com.gpi.app.core.BaseActivity;
 import com.gpi.app.core.Db;
+import com.gpi.app.core.I18n;
 import com.gpi.app.core.Pickers;
 import com.gpi.app.core.Prefs;
 import com.gpi.app.core.Row;
@@ -60,6 +61,17 @@ public class MainActivity extends BaseActivity {
         off.setBackground(Ui.round(0x26FFFFFF, dp(40)));
         off.setPadding(dp(12), dp(5), dp(12), dp(5));
         top.addView(off);
+        TextView lang = new TextView(this);                       // not translated: always shows the other language
+        lang.setText(I18n.zh(this) ? "EN" : "中文");
+        lang.setTextColor(Ui.WHITE);
+        lang.setTextSize(12);
+        lang.setTypeface(Ui.MEDIUM);
+        lang.setBackground(Ui.round(0x26FFFFFF, dp(40)));
+        lang.setPadding(dp(12), dp(5), dp(12), dp(5));
+        lang.setOnClickListener(v -> switchLanguage(I18n.zh(this) ? I18n.EN : I18n.ZH));
+        LinearLayout.LayoutParams lp = Ui.wrap();
+        lp.setMargins(dp(8), 0, 0, 0);
+        top.addView(lang, lp);
         hero.addView(top);
         int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
         TextView hi = Ui.text(this, hour < 5 ? "Good night" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening", 27, Ui.WHITE, true);
@@ -193,8 +205,7 @@ public class MainActivity extends BaseActivity {
         }
 
         // ---------- status footer ----------
-        long licensed = 0;
-        for (Row v : db.rows("SELECT id FROM varieties")) if (LicenseManager.varietyLicensed(this, v.l("id"))) licensed++;
+        long licensed = LicenseManager.licensedVarietyIds(this, null).size();
         long models = db.num("SELECT COUNT(*) FROM ai_models WHERE status='active'");
         String state = link.state() == GatewayLink.CONNECTED ? "sensors connected" : "sensors offline";
         TextView foot = Ui.text(this, db.num("SELECT COUNT(*) FROM crops") + " hosts · " + db.num("SELECT COUNT(*) FROM varieties") + " varieties · " + licensed + " licensed\n"

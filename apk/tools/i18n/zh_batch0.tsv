@@ -1,0 +1,321 @@
+100% local operation	100% 本地运行
+Bluetooth Classic SPP to Arduino Nano + HC-05; RS485 nodes	蓝牙经典 SPP 连接 Arduino Nano + HC-05；RS485 节点
+Build toolchain	构建工具链
+Bundled pest, crop and variety records are draft summaries with citations and must be reviewed by qualified experts before operational use. Risk rules are draft heuristics. GPI does not invent pesticide recommendations: use only products registered in your country and follow the label. Always confirm critical identifications with your national plant protection or extension service.	内置的害虫、作物和品种记录为附有引用来源的草稿摘要，正式使用前须经合格专家审核。风险规则为草拟的经验规则。GPI 不会自行编造农药推荐：仅使用在您所在国家登记的产品，并遵守标签说明。关键鉴定结果请务必向本国植保或农技推广部门确认。
+Capture → Identify → Screen → Monitor → Analyze → Predict → Prevent → Control → Evaluate.	采集 → 识别 → 调查 → 监测 → 分析 → 预测 → 预防 → 防治 → 评估。
+Database	数据库
+Global Pest Intelligence	全球有害生物智能
+Gradle 5.4.1 · AGP 3.4.0 · SDK 28 · Java 8	Gradle 5.4.1 · AGP 3.4.0 · SDK 28 · Java 8
+Licensing	许可
+Local runtime	本地运行时
+Model management ready; runtime planned (manual identification active)	模型管理已就绪；运行时计划中（当前为人工识别）
+Network	网络
+No internet permission. No cloud, no external accounts, no analytics.	无联网权限。无云端、无外部账户、无数据分析。
+Offline RSA-2048 / SHA-256 QR verification	离线 RSA-2048 / SHA-256 二维码验证
+Reference sources	参考来源
+SQLite on this device · schema v	本设备上的 SQLite · 架构版本 v
+Scientific responsibility	科学责任
+Sensors	传感器
+Version 	版本 
+development build	开发版
+Acknowledge	确认
+Acknowledge all	全部确认
+Acknowledge all alerts?	确认所有预警？
+All	全部
+No alerts.	无预警。
+Open	打开
+They stay in the history.	它们将保留在历史记录中。
+High (4)	高 (4)
+Low (2)	低 (2)
+Moderate (3)	中 (3)
+None / trace	无 / 微量
+Severe	严重
+Very high (5)	很高 (5)
+Very low (1)	很低 (1)
+Very severe	极严重
+ is locked. Each variety is unlocked with its own GPI QR licence. Open QR Licence now?	 已锁定。每个品种需使用其专属的 GPI 二维码许可证解锁。现在打开二维码许可证？
+ requires a license	 需要许可证
+Home	首页
+More	更多
+Open QR License	打开二维码许可证
+Scan or import a GPI QR license that includes this module. Everything is verified offline.	扫描或导入包含此模块的 GPI 二维码许可证。所有验证均离线完成。
+🔒 Licence needed	🔒 需要许可证
+🔓 Development build: licence check bypassed for 	🔓 开发版：已跳过许可证检查： 
+🔓 Development build: license check bypassed for 	🔓 开发版：已跳过许可证检查： 
+All sensors OK	所有传感器正常
+Likely	较可能
+Possible, please verify	可能，请核实
+Unknown	未知
+ (set your country in Settings)	 （请在设置中选择您的国家）
+ are installed from the national registration package.	 通过国家登记数据包安装。
+ methods of unlicensed entries are hidden. Scan a variety QR licence to open them.	 种未获许可条目的防治方法已隐藏。扫描品种二维码许可证即可查看。
+ registered products for 	 个已登记产品，适用于 
+ risk: act now with the IPM steps below, non-chemical methods first.	 风险：请立即按以下综合防治(IPM)步骤行动，优先采用非化学方法。
+. GPI shows only general mode-of-action guidance and never invents product names or doses.	。GPI 仅提供一般性作用机理指导，绝不编造产品名称或剂量。
+: monitoring is usually enough. Act only if action thresholds are exceeded.	: 通常只需监测即可。仅在超过防治阈值时采取行动。
+: scout more often and use preventive measures early.	: 增加巡查频次，并及早采取预防措施。
+Action threshold	防治阈值
+All 	全部 
+Always follow the label: dose, PPE, re-entry interval, pre-harvest interval. Rotate IRAC/FRAC mode-of-action groups.	务必遵守标签说明：剂量、个人防护装备、再进入间隔期、安全间隔期。轮换使用 IRAC/FRAC 作用机理组别。
+Biological	生物防治
+Chemical	化学防治
+Choose pest, disease or weed…	选择害虫、病害或杂草…
+Conditions	条件
+Control plan locked	防治方案已锁定
+Critical	危急
+Cultural	农业防治
+Effectiveness	防效
+Environment	环境
+Evidence	证据
+High	高
+Human safety	人员安全
+Integrated Pest Management	综合防治(IPM)
+Latest risk	最新风险
+Mechanical	机械防治
+No national pesticide registration package is installed	未安装国家农药登记数据包
+No sensor data	无传感器数据
+Not predicted yet	尚未预测
+Physical	物理防治
+Prevent → monitor → act at thresholds → prefer biological, cultural and physical methods → chemical control as a last resort with registered products → evaluate.	预防 → 监测 → 达到阈值时行动 → 优先采用生物、农业和物理防治 → 化学防治作为最后手段，仅使用已登记产品 → 评估。
+Region	地区
+Resistance	抗药性
+Restrictions	限制
+Scan the QR licence of a variety of a host crop to open the control plan.	扫描寄主作物某一品种的二维码许可证以打开防治方案。
+Status: 	状态: 
+Target	防治对象
+Target pest	目标害虫
+Variety	品种
+no resistance record	无抗药性记录
+⚠ Chemical control references	⚠ 化学防治参考
+📈  Update prediction	📈  更新预测
+📋  Your situation	📋  您的情况
+🧴  Plan a treatment	🧴  制定施药方案
+ ORDER BY h.host_status, p.scientific_name	 ORDER BY h.host_status, p.scientific_name
+Added by 	添加者 
+Catalog no.	目录编号
+Category	类别
+Cocoon yield (kg or count)	蚕茧产量（千克或粒数）
+Egg batch (batch code / quantity)	蚕种批次（批次编号 / 数量）
+Egg batches, rearing and cocoon production records, stored locally.	蚕种批次、饲养及蚕茧生产记录，保存在本地。
+Family	科
+Growing season	生长季
+Info	信息
+Local record	本地记录
+No records yet.	暂无记录。
+Not licensed	未获许可
+Origin	原产地
+Overview	概览
+Pests · Diseases · Weeds	病害 · 虫害 · 杂草
+Rearing note	饲养备注
+Record type	记录类型
+Records	记录
+Scientific name	学名
+Sericulture records	蚕桑记录
+Species, cultivars, hybrids, inbred lines, strains and races are kept distinct. Catalog IDs are shared with GPI License Studio.	物种、栽培品种、杂交种、自交系、品系和品种群均分别记录。目录ID与 GPI License Studio 共用。
+Stages	生育期
+Type	类型
+Value	数值
+Varieties	品种
+Varieties: 	品种: 
+Variety name	品种名称
+e.g. local landrace name	例如：地方农家品种名
+inbred line	自交系
+user record	用户记录
+✓ Licensed	✓ 已获许可
+＋ Add local variety record	＋ 添加本地品种记录
+＋ Add record	＋ 添加记录
+🔒 Variety-specific intelligence requires a license.	🔒 品种专属情报需要许可证。
+No match.	无匹配结果。
+Search crop, tree, flower or variety (e.g. rice, IR64, rose)	搜索作物、树木、花卉或品种（如 水稻、IR64、月季）
+Search results	搜索结果
+AES/GCM/NoPadding	AES/GCM/NoPadding
+Not a GPI backup file	不是 GPI 备份文件
+PBKDF2WithHmacSHA1	PBKDF2WithHmacSHA1
+Wrong password or damaged backup file	密码错误或备份文件已损坏
+ · foreign key issues: 	 · 外键问题: 
+, fk issues 	，外键问题 
+, sensor readings 	，传感器读数 
+. Copy them to USB or SD card.	。请将其复制到 U 盘或 SD 卡。
+. Package installation is scheduled for Phase 22.	。数据包安装计划在第 22 阶段实现。
+.\n\nFolder: 	。\n\n文件夹: 
+Backup failed: 	备份失败: 
+Backup password	备份密码
+Backup saved: 	备份已保存: 
+Backups are encrypted with your password (AES-256-GCM) and saved to 	备份使用您的密码加密（AES-256-GCM），保存至 
+Create encrypted backup	创建加密备份
+Database restored.	数据库已恢复。
+Decrypted file is not a SQLite database	解密后的文件不是 SQLite 数据库
+Exchange export failed: 	交换文件导出失败: 
+Exchange file created	已创建交换文件
+Export complete	导出完成
+Export failed: 	导出失败: 
+Export pending records to exchange file	将待导出记录导出到交换文件
+Export screening, counts, predictions and sensors	导出调查、计数、预测和传感器数据
+Integrity check	完整性检查
+No packages installed. Signed packages (.gpipkg: knowledge, AI models, maps, varieties, licenses, revocations) are installed from 	未安装数据包。已签名的数据包（.gpipkg：知识库、AI 模型、地图、品种、许可证、吊销列表）从以下位置安装 
+Nothing to export.	无可导出内容。
+Password	密码
+Records waiting to be exported to another GPI device by file (DEC-17): 	等待通过文件导出到其他 GPI 设备的记录 (DEC-17): 
+Reference data	参考数据
+Restore	恢复
+Restore 	恢复 
+Restore failed	恢复失败
+Schema version	架构版本
+Screening 	调查 
+Size	大小
+The current database will be replaced. A safety copy of the current database is kept in the Backups folder.	当前数据库将被替换。当前数据库的安全副本将保存在 Backups 文件夹中。
+Use at least 6 characters.	至少使用 6 个字符。
+Your records are always exportable, licensed or not.	无论是否获得许可，您的记录始终可以导出。
+\n\nThe file contains a SHA-256 below for transfer checks:\n	\n\n文件附有以下 SHA-256 值，用于传输校验:\n
+yyyyMMdd_HHmm	yyyyMMdd_HHmm
+💽 Local database	💽 本地数据库
+📤 Export (CSV)	📤 导出 (CSV)
+📦 Offline packages	📦 离线数据包
+🔁 Offline data exchange	🔁 离线数据交换
+🔒 Backup & restore	🔒 备份与恢复
+🧾 Audit history (latest 30)	🧾 审计历史（最近 30 条）
+🩺 Check database integrity	🩺 检查数据库完整性
+ of this crop	 （本作物）
+Good match	匹配良好
+Possible	可能
+Strong match	高度匹配
+Weak	弱
+do not favour it	不利于其发生
+favour it	有利于其发生
+partly favour it	部分有利于其发生
+• AI image match %.0f%%	• AI 图像匹配度 %.0f%%
+• Current conditions %s (%.0f%% of rules met)	• 当前条件%s（满足 %.0f%% 的规则）
+  The export works offline: send it by Bluetooth, USB or Nearby Share, or keep it for when a connection is available.	  导出可离线进行：可通过蓝牙、USB 或附近分享发送，或保存至有网络连接时再发送。
+ · status: 	 · 状态: 
+?  Inconclusive: needs a sample or lab test	?  无法确定：需要采样或实验室检测
+? Inconclusive	? 无法确定
+AI and field-evidence results are preliminary assessments. Uncertain cases are referred to a plant-protection expert, who confirms or corrects them on this device or from an exported case file.	AI 和田间证据结果均为初步评估。不确定的病例将转交植保专家，由其在本设备上或通过导出的病例文件进行确认或更正。
+Any	任意
+Awaiting review. Expert: please reply with the confirmed or corrected identification, your name and organisation, and any notes.	等待审核。专家：请回复确认或更正后的鉴定结果、您的姓名和单位，以及任何备注。
+Case not found.	未找到病例。
+Corrected	已更正
+Description	描述
+Evidence score	证据评分
+Evidence score %.0f%%	证据评分 %.0f%%
+Expert	专家
+Expert 	专家 
+Expert case #	专家病例 #
+Expert name and organisation	专家姓名和单位
+Expert review	专家审核
+Expert verdict	专家结论
+Field context	田间情况
+For the reviewing expert: compare the photo and evidence with the identification keys, then record the verdict. It is saved with your name and time.	审核专家请注意：将照片和证据与鉴定检索表进行比对，然后记录结论。结论将连同您的姓名和时间一并保存。
+GPI expert verification case #	GPI 专家审核病例 #
+Generated offline by GPI. AI diagnoses are preliminary assessments and must be verified by an expert before control decisions where the result is uncertain.	由 GPI 离线生成。AI 诊断结果为初步评估，在结果不确定的情况下，须经专家审核后方可作出防治决策。
+Host	寄主
+In Detect, use "Request expert verification" for any result you are not sure about. Low-confidence results are flagged automatically.	在识别中，对任何不确定的结果请使用“请求专家审核”。低置信度结果会被自动标记。
+Key features, recommended action, sample sent to lab…	关键特征、建议措施、已送检样品…
+Looking for	查找对象
+No cases waiting	暂无待处理病例
+Note	备注
+Note (optional)	备注（可选）
+Nothing here yet	暂无内容
+ORDER BY r.created_at DESC LIMIT 200	ORDER BY r.created_at DESC LIMIT 200
+Other candidates	其他候选
+Pending	待审核
+Photo	照片
+Plant part	植株部位
+Preliminary diagnosis	初步诊断
+Preliminary diagnosis (not final)	初步诊断（非最终结论）
+Reason for referral	转交原因
+Recorded	已记录
+Reopen	重新打开
+Reopen case	重新打开病例
+Reviewed	已审核
+Send case to expert	将病例发送给专家
+Set this case back to pending?	将此病例重置为待审核？
+Suggested	建议
+The expert's name is required.	必须填写专家姓名。
+Unidentified	未鉴定
+Verdict	结论
+Verdict saved.	结论已保存。
+Verified	已核实
+Verified as	核实为
+Why referred: 	转交原因: 
+e.g. Dr. Li Wei, Plant Protection Station	例如：李伟博士，植保站
+⏳ Pending	⏳ 待审核
+✎  Correct: choose the right organism	✎  更正：选择正确的有害生物
+✎ Corrected	✎ 已更正
+✔  Confirm 	✔  确认 
+✔ Confirmed	✔ 已确认
+📖 Details	📖 详情
+📤  Export case (PDF + photo)	📤  导出病例（PDF + 照片）
+📷  Detect now	📷  立即识别
+🧑‍🔬  Expert verdict	🧑‍🔬  专家结论
+🧑‍🔬  Expert verification	🧑‍🔬  专家审核
+🧪 Control	🧪 防治
+Add farm	添加农场
+Add monitoring record	添加监测记录
+Area (hectares)	面积（公顷）
+Capture GPS position	获取 GPS 位置
+Control action	防治措施
+Delete	删除
+Delete 	删除 
+Enter a number	请输入数字
+Fertilizer applied	已施肥
+Field	田块
+Fields inside a farm and their monitoring records are deleted too. Screening records are kept without a location.	农场内的田块及其监测记录也将被删除。调查记录将保留，但不含位置信息。
+Greenhouse	温室
+Irrigation	灌溉
+Name	名称
+No GPS position	无 GPS 位置
+No farms yet.	暂无农场。
+No records.	无记录。
+Rename	重命名
+Saved %.6f, %.6f (±%.0f m)	已保存 %.6f, %.6f (±%.0f m)
+Set area (ha)	设置面积 (ha)
+Set crop	设置作物
+Trap count	诱捕器计数
+Value / description	数值 / 描述
+View monitoring records	查看监测记录
+Visual observation	目测观察
+Waiting for GPS fix…	正在等待 GPS 定位…
+Weather note	天气备注
+last screening 	上次调查 
+＋ Add farm	＋ 添加农场
+＋ Add field / greenhouse	＋ 添加田块 / 温室
+ weed cover	 杂草覆盖度
+ · %.0f weeds in quadrat	 · 样方内杂草 %.0f 株
+%.1f insects per trap per day	每个诱捕器每天 %.1f 头昆虫
+Analysing on the device…	正在设备上分析…
+Colour-based estimate made offline. Check the overlay; for official assessments use the standard rating method for the crop.	基于颜色的离线估算。请检查叠加图层；正式评估请使用该作物的标准分级方法。
+Crop	作物
+Damaged leaf area. Photograph one leaf (or leaflet) filling the frame, on a plain background, in diffuse light. Yellowing, brown and necrotic tissue is measured against healthy green tissue. Holes are not counted.	叶片受害面积。拍摄一片叶片（或小叶）使其充满画面，使用纯色背景和柔和散射光。以健康绿色组织为参照，测量黄化、褐变和坏死组织。孔洞不计入。
+Days the trap was exposed (for insects/day)	诱捕器放置天数（用于计算每天虫量）
+Enter the exposure days for a daily rate	请输入放置天数以计算日均值
+Insect counting. Photograph a yellow or blue sticky trap straight from above, filling the frame. Dark insects on the board are counted; each counted insect is boxed in red so you can check.	昆虫计数。从正上方拍摄黄色或蓝色粘虫板，使其充满画面。板上的深色昆虫将被计数；每只计数的昆虫都会用红框标出，便于核对。
+Leaves sampled on this plant (optional)	该植株的取样叶片数（可选）
+Little plant tissue found: fill the frame with the leaf on a plain background.	检测到的植物组织较少：请在纯色背景上让叶片充满画面。
+Low	低
+Moderate	中
+Moderate damage (5–15%)	中度为害 (5–15%)
+Organism (optional)	有害生物（可选）
+Recent measurements	近期测量
+Saved	已保存
+Sensitivity: adjust until the overlay matches what you see	灵敏度：调整至叠加图层与实际所见一致
+Severe damage (15–30%)	严重为害 (15–30%)
+Slight damage (0–5%)	轻度为害 (0–5%)
+The image could not be read.	无法读取该图像。
+Very severe damage (>30%)	极严重为害 (>30%)
+Weed cover. Photograph bare soil between crop rows (or before crop emergence) from about 1.5 m. Green vegetation cover is measured; add the number of weeds counted in a quadrat for density.	杂草覆盖度。在约 1.5 m 高处拍摄作物行间（或作物出苗前）的裸露土壤。测量绿色植被覆盖度；如需计算密度，请填写样方内统计的杂草数量。
+Weed species (optional)	杂草种类（可选）
+Weeds counted in quadrat (optional)	样方内杂草数（可选）
+colour analysis v1 (offline)	颜色分析 v1（离线）
+🌿 Weed cover	🌿 杂草覆盖度
+🍂 Leaf damage	🍂 叶片为害
+🎯 Action threshold for 	🎯 防治阈值： 
+💾  Save measurement	💾  保存测量结果
+📷  Camera	📷  相机
+🖼  Gallery	🖼  图库
+🪤 Trap count	🪤 诱捕器计数
+No located farms or observations yet	暂无已定位的农场或观测记录
+ is not responding.	 无响应。
+ stopped answering on the RS485 bus. Check cable, power and address switch.	 已停止在 RS485 总线上应答。请检查线缆、电源和地址开关。
+Dry soil	土壤干燥
+Error code 	错误代码 
+Gateway 	网关 

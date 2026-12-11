@@ -142,15 +142,15 @@ public class IdentifyActivity extends BaseActivity {
         tools.setPadding(0, dp(6), 0, dp(6));
         cropBtnLabel = tool(tools, "✂️", "Crop", v -> {
             if (busy) return;
-            if (!imageView.isCropMode()) { imageView.setCropMode(true); cropBtnLabel.setText("Apply"); }
+            if (!imageView.isCropMode()) { imageView.setCropMode(true); cropBtnLabel.setText(com.gpi.app.core.I18n.tr(IdentifyActivity.this, "Apply")); }
             else {
                 Rect r = imageView.cropRect();
                 if (r != null) { current = ImageTools.crop(current, r); imageView.setBitmap(current); }
                 imageView.setCropMode(false);
-                cropBtnLabel.setText("Crop");
+                cropBtnLabel.setText(com.gpi.app.core.I18n.tr(IdentifyActivity.this, "Crop"));
             }
         });
-        tool(tools, "🔄", "Rotate", v -> { if (busy) return; current = ImageTools.rotate(current, 90); imageView.setBitmap(current); cropBtnLabel.setText("Crop"); });
+        tool(tools, "🔄", "Rotate", v -> { if (busy) return; current = ImageTools.rotate(current, 90); imageView.setBitmap(current); cropBtnLabel.setText(com.gpi.app.core.I18n.tr(IdentifyActivity.this, "Crop")); });
         tool(tools, "✨", "Enhance", v -> { if (busy) return; current = ImageTools.enhance(current); imageView.setBitmap(current); Ui.toast(this, "Contrast enhanced"); });
         tool(tools, "🗑️", "Remove", v -> { if (busy) return; imagePath = null; current = null; showHome(); });
         body.addView(tools);

@@ -1,0 +1,321 @@
+Screening #	调查 #
+This view plots GPS coordinates without a background map. Base maps will be installed manually as offline packages (MBTiles) in a later phase; no online tile service is used.	此视图仅绘制GPS坐标，不显示底图。底图将在后续阶段以离线包（MBTiles）形式手动安装；不使用任何在线瓦片服务。
+Treatment #	防治 #
+\n\nCopy it by USB or share it to open in QGIS, Leaflet or the GPI desktop application.	\n\n可通过USB复制或分享，在QGIS、Leaflet或GPI桌面应用中打开。
+● Damage	● 为害
+● Farm	● 农场
+● Trap	● 诱捕器
+● Treatment	● 防治
+● Weeds	● 杂草
+🗺  Export GeoJSON (fields, screenings, measurements, treatments)	🗺  导出GeoJSON（田块、调查、测量、防治）
+: metadata.json missing	: 缺少metadata.json
+Checksum mismatch: file is damaged or was modified	校验和不匹配: 文件已损坏或被修改
+Checksum verified (SHA-256)	校验和已验证（SHA-256）
+KnowledgeAssistant	KnowledgeAssistant
+LeafSymptom	LeafSymptom
+Model file 	模型文件 
+Only verified models can be activated.	只能激活已验证的模型。
+PestClassifier	PestClassifier
+PestDetector	PestDetector
+PestRisk	PestRisk
+SpeciesComparison	SpeciesComparison
+The TensorFlow Lite runtime is not bundled in this build (planned for Phase 07). Models can be installed and verified, but not executed yet.	此版本未内置TensorFlow Lite运行时（计划于第07阶段加入）。模型可安装和验证，但暂不能运行。
+Version not found	未找到版本
+metadata.json has no checksum	metadata.json中没有校验和
+/<Type>/<ModelId>/\n\nRequired files: model.tflite and metadata.json (id, name, version, architecture, input, labels, dataset, metrics, runtime, references, checksum = SHA-256 of the model file). Types: 	/<Type>/<ModelId>/\n\n必需文件: model.tflite和metadata.json（id、name、version、architecture、input、labels、dataset、metrics、runtime、references、checksum = 模型文件的SHA-256）。类型: 
+Activate	激活
+Active	已激活
+Active version	当前版本
+Active ✓	已激活 ✓
+Copy the model folder by USB or SD card to:\n	通过USB或SD卡将模型文件夹复制到：\n
+Disable	停用
+Disabled	已停用
+Inference	推理
+Inference history	推理记录
+Install a model (offline)	安装模型（离线）
+Installed models (	已安装模型 (
+Local runtime ready	本地运行时就绪
+Model metadata	模型元数据
+No models installed. Until a validated model is installed, use manual identification. GPI does not claim species recognition without a validated model (SRS 4.11).	未安装模型。在安装经验证的模型之前，请使用人工鉴定。没有经验证的模型时，GPI不提供物种识别结论（SRS 4.11）。
+On this device only. Never sent to any server.	仅保存在本设备，绝不发送到任何服务器。
+Runtime	运行时
+Runtime not bundled	未内置运行时
+Scan result	扫描结果
+🔍 Scan & verify models	🔍 扫描并验证模型
+About	关于
+Alerts & events	警报与事件
+Camera diagnosis	拍照诊断
+Control advice	防治建议
+Damage analysis	为害分析
+Dashboard	仪表盘
+Data & backup	数据与备份
+Detect (AI + sensors)	检测（AI + 传感器）
+Detection history	检测记录
+Devices	设备
+Diseases	病害
+Farm map · GeoJSON	农场地图 · GeoJSON
+Farms & fields	农场与田块
+Field scouting	田间巡查
+Knowledge	知识库
+Library	资料库
+Monitoring & forecast	监测与预测
+Pests	害虫
+Recognition	识别
+Reports	报告
+Risk forecast	风险预测
+Scouting history	巡查记录
+Search all	全局搜索
+Settings	设置
+System	系统
+Trap insect count	诱捕虫量
+Weed cover	杂草覆盖度
+Weeds	杂草
+ recorded yet	 记录
+ · Northeast Asia	 · 东北亚
+Choose a host, then a variety. Each variety is unlocked with its QR licence.	先选择寄主，再选择品种。每个品种需通过其QR许可证解锁。
+Development build: all varieties are open. 🔒 marks varieties that need a licence in the release build.	开发版：所有品种均已开放。🔒 标记的品种在正式版中需要许可证。
+Find a crop, tree, flower or variety…	查找作物、树木、花卉或品种…
+No 	暂无 
+AI/Labels	AI/Labels
+AI/Metadata	AI/Metadata
+AI/ModelReports	AI/ModelReports
+AI/Models	AI/Models
+AI/Models/KnowledgeAssistant	AI/Models/KnowledgeAssistant
+AI/Models/LeafSymptom	AI/Models/LeafSymptom
+AI/Models/PestClassifier	AI/Models/PestClassifier
+AI/Models/PestDetector	AI/Models/PestDetector
+AI/Models/PestRisk	AI/Models/PestRisk
+AI/Models/SpeciesComparison	AI/Models/SpeciesComparison
+AI/Validation	AI/Validation
+Backups	Backups
+Exports	Exports
+Images	Images
+Maps	Maps
+Packages	Packages
+ to open identification, 	 品种的QR许可证，以开启鉴定、 
+, monitoring, prediction and control for this 	、监测、预测和防治功能，适用于此 
+Africa	非洲
+Asia	亚洲
+Biology	生物学特性
+Bundled records are concise summaries written for this app, with citations. They are drafts until reviewed by a qualified entomologist or plant protection officer.	内置记录为本应用编写的简要摘要，附有引文。在经合格的昆虫学家或植保人员审核之前，均为草稿。
+Chinese names (中文名)	中文名
+Common names	常用名
+Compare with related species	与近缘种比较
+Damage	为害
+Details are locked	详细信息已锁定
+Disease cycle	病害循环
+Distribution	分布
+Draft record: needs expert review	草稿记录: 需专家审核
+Europe	欧洲
+Favourite	收藏
+Hosts	寄主
+Identification characteristics	鉴定特征
+Impact	影响
+Last updated	最后更新
+Life cycle	生活史
+Monitoring	监测
+Monitoring methods	监测方法
+No established threshold is recorded. Use local extension recommendations.	未记录既定防治阈值。请参考当地农技推广建议。
+No resistance record for this variety. Treat it as susceptible until local trials show otherwise.	该品种无抗性记录。在当地试验证明之前，按感病品种对待。
+Non-chemical methods first (IPM). Chemical control is shown as a reference only: use products registered in your country.	优先采用非化学方法（IPM综合防治）。化学防治仅供参考: 请使用在您所在国家登记的产品。
+North America	北美洲
+Northeast Asia	东北亚
+Not recorded in the region: quarantine threat	本地区未有记录: 检疫性威胁
+Oceania	大洋洲
+Order	目
+Pest ID	有害生物ID
+Present in the region	本地区已发生
+Prevention	预防
+Quarantine status	检疫状态
+References	参考文献
+Risk rules (draft)	风险规则（草稿）
+Same family or order. Check the identification keys of each before deciding.	同科或同目。判定前请核对各自的鉴定检索表。
+Scan the QR licence of a variety of 	扫描 
+Seasonal	季节性
+Signs & symptoms	症状与特征
+Sources	来源
+South America	南美洲
+Taxonomy	分类
+Verification	审核
+\nSource: 	\n来源: 
+a host crop	寄主作物
+disease cycle	病害循环
+life cycle	生活史
+★ = major host. Tap a host for its varieties.	★ = 主要寄主。点击寄主查看其品种。
+⚠ Quarantine threat	⚠ 检疫性威胁
+🎯 Action threshold	🎯 防治阈值
+📍 Northeast Asia	📍 东北亚
+🛡  Variety reactions	🛡  品种抗性反应
+All hosts	所有寄主
+All hosts ▾	所有寄主 ▾
+Choose crop, tree or flower…	选择作物、树木或花卉…
+Favourites	收藏
+Major	主要
+Names are shown below. Scan this variety's QR licence to open details, detection, prediction and control.	下方仅显示名称。扫描该品种的QR许可证以开启详情、检测、预测和防治。
+Search 	搜索 
+Search name (English / 中文), host, symptom…	搜索名称（English / 中文）、寄主、症状…
+Showing all	显示全部
+Showing favourites	显示收藏
+Status: all	状态: 全部
+Status: all ▾	状态: 全部 ▾
+⚠ Quarantine	⚠ 检疫
+⚠ Quarantine threats	⚠ 检疫性威胁
+📍 Present in Northeast Asia	📍 东北亚已发生
+📷  Scan QR licence	📷  扫描QR许可证
+🔒 Locked	🔒 已锁定
+🔓 Dev	🔓 开发
+Image error: 	图片错误: 
+No camera app found on this device.	本设备未找到相机应用。
+This file could not be read as an image.	无法将此文件读取为图片。
+  ✓ Licensed	  ✓ 已授权
+ (★ = recorded on this crop)	 （★ = 本作物有记录）
+Aquatic weeds	水生杂草
+Bacterial diseases	细菌性病害
+Birds	鸟类
+Broadleaf weeds	阔叶杂草
+Farm / location	农场 / 地点
+Field / plot	田块 / 地块
+Field crops	大田作物
+Flowers	花卉
+Fruits	果树
+Fungal diseases	真菌性病害
+Grass weeds	禾本科杂草
+Insects	昆虫
+Livestock pests	畜禽害虫
+Mites	螨类
+Mollusks	软体动物
+Nematodes	线虫
+New 	新建 
+Nothing to choose yet.	暂无可选项。
+ORDER BY host DESC, p.scientific_name	ORDER BY host DESC, p.scientific_name
+Parasitic weeds	寄生性杂草
+Pests, diseases & weeds	病虫草害
+Rodents	鼠类
+Sedges	莎草
+Select 	选择 
+Select crop	选择作物
+Select variety	选择品种
+Sericulture	蚕桑
+Sericulture pests	蚕桑害虫
+Silkworm diseases	蚕病
+Storage pests	仓储害虫
+Trees	树木
+Vegetables	蔬菜
+Viral diseases	病毒性病害
+pest, disease or weed	病虫草害
+ (data quality)	 （数据质量）
+ of the crop	 （本作物）
+ of this crop with rules	 （本作物，有预测规则）
+ · trend: 	 · 趋势: 
+AND p.category IN 	AND p.category IN 
+Advice	建议
+Choose one…	请选择…
+Combines pest-specific environmental rules, recent screening counts and data quality. The bundled rules are DRAFT summaries and must be validated locally; use results as monitoring guidance, not as a treatment decision.	综合有害生物特定的环境规则、近期调查虫量和数据质量。内置规则为草稿摘要，必须经本地验证；结果仅作监测参考，不作为防治决策依据。
+Confidence	置信度
+Crop *	作物 *
+DRAFT model: monitoring guidance only	草稿模型: 仅供监测参考
+DRAFT rule-based model. Validate against local pest-specific models before making treatment decisions.	基于规则的草稿模型。做出防治决策前，请与本地特定有害生物模型进行对比验证。
+Data quality	数据质量
+Data quality: 	数据质量: 
+Details	详情
+Farm / Location	农场 / 地点
+Field / Plot	田块 / 地块
+Insufficient data	数据不足
+Next 	未来 
+No sensor readings stored.	未存储传感器读数。
+Nothing recorded on this crop has prediction rules yet.	本作物上记录的有害生物尚无预测规则。
+Outbreak period	发生高峰期
+Pest Prediction	病虫预测
+Pest Prediction Report	病虫预测报告
+Predicted risks (	预测风险 (
+Prediction	预测
+Prediction Result	预测结果
+Prediction period	预测时段
+Report failed: 	报告失败: 
+Results	结果
+Risk	风险
+Risk forecast · Offline model · Field-based	风险预测 · 离线模型 · 基于田块
+Score	评分
+Select a crop (or a pest).	请选择作物（或有害生物）。
+Select a farm first.	请先选择农场。
+Soil moisture	土壤湿度
+Source	来源
+Temperature	温度
+Trend	趋势
+pests, diseases and weeds	病虫草害
+↺ New prediction	↺ 重新预测
+🌿 Weeds	🌿 杂草
+🍄 Diseases	🍄 病害
+🎯 Score	🎯 评分
+🐛 Pests	🐛 害虫
+📄 Save report	📄 保存报告
+📅 Period	📅 时段
+📊  Run prediction (offline)	📊  运行预测（离线）
+📡 Use latest sensor data	📡 使用最新传感器数据
+🧠 Offline model	🧠 离线模型
+🧪 Control plan	🧪 防治方案
+Local user	本地用户
+  ·  Generated offline 	  ·  离线生成于 
+Global Pest Intelligence (GPI) · 	Global Pest Intelligence (GPI) · 
+ (no viewer app installed)	 （未安装查看器应用）
+Action	措施
+Average counts per day	每日平均虫量
+Avg count	平均虫量
+Change	变化
+Control effectiveness report	防治效果报告
+Count before and after recorded control actions	防治措施记录前后的虫量
+Counts	虫量
+Daily sensor summary (UTC days)	每日传感器汇总（UTC日）
+Date	日期
+Dates	日期
+Differences reflect your own records only and are not validated susceptibility ratings.	差异仅反映您自己的记录，并非经验证的感病性评级。
+Draft rule-based estimates. Validate locally before use in treatment decisions.	基于规则的草稿估算。用于防治决策前请进行本地验证。
+Environmental / sensor history	环境 / 传感器历史
+Folder: 	文件夹: 
+For each field and pest, consecutive screenings are compared. A control action recorded in Field Monitoring between them is listed. Change = later count vs earlier count.	按田块和有害生物比较相邻两次调查，并列出两次调查之间在田间监测中记录的防治措施。变化 = 后一次虫量对比前一次虫量。
+Gateway/node	网关/节点
+Generate report	生成报告
+High/critical	高/严重
+Infestation levels	发生程度
+Mean damage	平均为害
+Month	月份
+Monthly activity	月度活动
+None yet.	暂无。
+Observations	观测记录
+Period: 	时段: 
+Pest observations	害虫观测
+Pest screening report	病虫调查报告
+Pests observed	观测到的害虫
+Population trend report	种群动态报告
+Prediction report	预测报告
+Predictions (	预测 (
+Readings	读数
+Saved reports	已保存报告
+Saved: 	已保存: 
+Screenings	调查
+Screenings (	调查 (
+Screenings by variety	按品种统计调查
+Seasonal report	季节报告
+Soil %	土壤 %
+Soil % is relative after two-point calibration. Light is a relative index (not lux).	土壤 % 为两点校准后的相对值。光照为相对指数（非lux）。
+Stage	发育阶段
+Temp °C	温度 °C
+Threshold	阈值
+Unit	单位
+Variety-specific report	品种专项报告
+all records	全部记录
+ in this field.	 发生于本田块。
+ inputs (temperature, humidity, soil, recent counts, fresh sensor data).	 项输入（温度、湿度、土壤、近期虫量、最新传感器数据）。
+: no data	: 无数据
+AND s.field_id=	AND s.field_id=
+Decreasing	下降
+Increase scouting to every 2–3 days, check traps and economic thresholds before acting.	将巡查频率提高到每2–3天一次，采取措施前检查诱捕器和经济阈值。
+Increasing	上升
+Inspect fields now. Action threshold is exceeded: choose control options under IPM, non-chemical first, then registered products only.	立即检查田块。已超过防治阈值: 按IPM选择防治方案，优先非化学方法，其次仅使用已登记产品。
+Medium	中
+Not indicated by current data	当前数据未显示
+ORDER BY s.started_at DESC LIMIT 3	ORDER BY s.started_at DESC LIMIT 3
+Possible within the next 	可能在未来 
+Record a screening or connect sensors to obtain an estimate.	记录一次调查或连接传感器以获取估算。
+Routine monitoring. Conditions are not favourable at present.	常规监测。当前条件不利于发生。
+Scout weekly and keep traps serviced. Conditions are partly favourable.	每周巡查并维护诱捕器。条件部分有利于发生。

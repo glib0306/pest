@@ -5,6 +5,8 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
@@ -23,6 +25,7 @@ import com.gpi.app.license.LicenseCodec;
 import com.gpi.app.license.LicenseManager;
 import com.gpi.app.license.QrUtil;
 
+import java.io.InputStream;
 import java.util.List;
 
 /** QR license + license information (SRS 12; DEC-25..31). Verification is fully offline. */
@@ -42,6 +45,89 @@ public class LicenseActivity extends BaseActivity {
         tabBody = Ui.v(this);
         body.addView(tabBody);
         show();
+        if (b == null) handleIncoming(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        handleIncoming(i);
+    }
+
+    /** A QR file opened from a file manager or shared from another app (e.g. a .bmp from the License Generator). */
+    private void handleIncoming(Intent i) {
+        if (i == null) return;
+        Uri u = null;
+        if (Intent.ACTION_VIEW.equals(i.getAction())) u = i.getData();
+        else if (Intent.ACTION_SEND.equals(i.getAction())) u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+        if (u != null) decodeQrFile(u);
+    }
+
+    private void openQrFile(boolean activation) {
+        expectActivation = activation;
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        i.addCategory(Intent.CATEGORY_OPENABLE);
+        i.setType("*/*");
+        i.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/bmp", "image/x-ms-bmp", "image/x-bmp", "image/*", "application/octet-stream"});
+        try {
+            startActivityForResult(i, REQ_FILE);
+        } catch (android.content.ActivityNotFoundException e) {
+            Photo.gallery(this);
+        }
+    }
+
+    /** Reads a QR image (BMP, PNG, JPG, WebP) and handles the license or activation it contains. */
+    private void decodeQrFile(Uri u) {
+        Bitmap b = null;
+        try (InputStream in = getContentResolver().openInputStream(u)) {
+            if (in != null) b = BitmapFactory.decodeStream(in);
+        } catch (Exception | OutOfMemoryError e) {
+            b = null;
+        }
+        if (b == null) { Ui.info(this, "Cannot open file", "The file is not a readable image. Use the .bmp (or .png) QR file from the license provider."); return; }
+        handleQrText(QrUtil.decode(b));
+    }
+
+    private void handleQrText(String text) {
+        if (text == null) { Ui.info(this, "No QR code found", "No GPI QR code was found in the image. For a photo: hold the phone steady, fill the frame with the QR code and avoid glare."); return; }
+        if (text.startsWith(LicenseCodec.ACT_RESP)) { tab = 2; show(); verifyActivation(text); }
+        else if (text.startsWith(LicenseCodec.MACHINE)) Ui.info(this, "Machine ID QR", "This QR holds a Machine ID, not a license. Give it to the license provider; they return a license QR for that phone.");
+        else if (expectActivation) verifyActivation(text);
+        else { tab = 1; verifyLicense(text); }
+    }
+
+    /** Machine ID card: the value the license provider needs to make a license for this phone. */
+    private void machineCard(boolean withQr) {
+        LinearLayout c = Ui.card(this, tabBody);
+        c.addView(Ui.text(this, "📱 Machine ID of this phone", 15, Ui.TEXT, true));
+        TextView id = Ui.text(this, LicenseManager.machineId(this), 15, Ui.GREEN_DARK, true);
+        id.setTypeface(android.graphics.Typeface.MONOSPACE, android.graphics.Typeface.BOLD);
+        id.setTextIsSelectable(true);
+        c.addView(id);
+        c.addView(Ui.muted(this, "Send this Machine ID to your license provider. They create a QR license (.bmp) for this phone only. Open the file here or scan it."));
+        if (withQr) {
+            try {
+                ImageView iv = new ImageView(this);
+                iv.setImageBitmap(QrUtil.encode(LicenseManager.machineIdText(this), 480));
+                LinearLayout.LayoutParams lp = Ui.lp(dp(180), dp(180));
+                lp.gravity = Gravity.CENTER_HORIZONTAL;
+                c.addView(iv, lp);
+            } catch (Exception ignored) { }
+        }
+        LinearLayout h = Ui.h(this);
+        h.addView(Ui.button(this, "Copy", false, v -> {
+            ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("GPI Machine ID", LicenseManager.machineIdText(this)));
+            Ui.toast(this, "Machine ID copied");
+        }), Ui.weight(1));
+        h.addView(Ui.button(this, "Share", true, v -> {
+            Intent s = new Intent(Intent.ACTION_SEND);
+            s.setType("text/plain");
+            s.putExtra(Intent.EXTRA_SUBJECT, "GPI license request");
+            s.putExtra(Intent.EXTRA_TEXT, "Please issue a GPI license for this phone.\nMachine ID: " + LicenseManager.machineIdText(this));
+            startActivity(Intent.createChooser(s, "Send Machine ID"));
+        }), Ui.weight(1));
+        c.addView(h);
     }
 
     private void show() {
@@ -67,7 +153,7 @@ public class LicenseActivity extends BaseActivity {
             String st = LicenseManager.status(this, l);
             LinearLayout h = Ui.h(this);
             h.addView(Ui.text(this, "🔐 " + l.s("license_id"), 16, Ui.TEXT, true), Ui.weight(1));
-            boolean ok = "Valid".equals(st), bad = "Expired".equals(st) || "Revoked".equals(st);
+            boolean ok = "Valid".equals(st), bad = "Expired".equals(st) || "Revoked".equals(st) || "Wrong device".equals(st);
             h.addView(Ui.chip(this, st, ok ? Ui.GREEN_LIGHT : bad ? Ui.RED_LIGHT : Ui.AMBER_LIGHT, ok ? Ui.GREEN : bad ? Ui.RED : Ui.AMBER));
             c.addView(h);
             c.addView(Ui.kv(this, "Type", LicenseCodec.typeName(l.i("type"))));
@@ -85,7 +171,11 @@ public class LicenseActivity extends BaseActivity {
             c.addView(Ui.kv(this, "Modules", LicenseManager.moduleList(l.i("modules"))));
             c.addView(Ui.kv(this, "Jurisdiction", l.s("jurisdiction")));
             c.addView(Ui.kv(this, "Valid", LicenseManager.day(l.l("issue_day")) + " → " + LicenseManager.day(l.l("expiry_day"))));
-            c.addView(Ui.kv(this, "Device limit", l.l("device_limit") == 0 ? "Not device-bound" : l.s("device_limit") + (l.l("activated") == 1 ? " · activated on this device" : " · activation needed")));
+            String act = l.s("activation_raw");
+            if (act != null && act.startsWith(LicenseCodec.MACHINE))
+                c.addView(Ui.kv(this, "Machine", LicenseCodec.groupMachineId(LicenseCodec.normalizeMachineId(act)) + ("Wrong device".equals(st) ? " (not this phone)" : " (this phone)")));
+            else
+                c.addView(Ui.kv(this, "Device limit", l.l("device_limit") == 0 ? "Not device-bound" : l.s("device_limit") + (l.l("activated") == 1 ? " · activated on this device" : " · activation needed")));
             c.addView(Ui.kv(this, "Signing key", "Key " + l.s("key_id") + " (RSA-2048, SHA-256)"));
             final String lid = l.s("license_id");
             if (l.l("device_limit") > 0 && l.l("activated") == 0)
@@ -99,11 +189,13 @@ public class LicenseActivity extends BaseActivity {
     }
 
     private void importTab() {
+        if (pending == null) machineCard(false);
         LinearLayout c = Ui.card(this, tabBody);
         c.addView(Ui.text(this, "Import a GPI license", 16, Ui.TEXT, true));
         c.addView(Ui.muted(this, "The license is verified on this phone with the built-in public key. No internet is used."));
-        c.addView(Ui.button(this, "📷 Scan QR with camera", true, v -> { expectActivation = false; Photo.camera(this); }));
-        c.addView(Ui.button(this, "🖼️ QR image from storage", false, v -> { expectActivation = false; Photo.gallery(this); }));
+        c.addView(Ui.button(this, "🗂️ Open QR license file (.bmp)", true, v -> openQrFile(false)));
+        c.addView(Ui.button(this, "📷 Scan QR with camera", false, v -> { expectActivation = false; Photo.camera(this); }));
+        c.addView(Ui.button(this, "🖼️ QR image from gallery", false, v -> { expectActivation = false; Photo.gallery(this); }));
         c.addView(Ui.button(this, "📋 Paste license text", false, v -> Ui.input(this, "License text", "GPI1:…", clip(), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, this::verifyLicense)));
         if (pending != null) showPending();
     }
@@ -117,7 +209,10 @@ public class LicenseActivity extends BaseActivity {
 
     private void verifyLicense(String text) {
         try {
-            pending = LicenseCodec.parseLicense(text);
+            LicenseCodec.License l = LicenseCodec.parseLicense(text);
+            String bind = LicenseManager.bindingError(this, l);
+            if (bind != null) throw new LicenseCodec.LicenseException(bind);
+            pending = l;
             show();
         } catch (LicenseCodec.LicenseException e) {
             pending = null;
@@ -140,13 +235,16 @@ public class LicenseActivity extends BaseActivity {
         c.addView(Ui.kv(this, "Modules", LicenseManager.moduleList(l.modules)));
         c.addView(Ui.kv(this, "Jurisdiction", l.jurisdiction));
         c.addView(Ui.kv(this, "Valid", LicenseManager.day(l.issueDay) + " → " + LicenseManager.day(l.expiryDay)));
-        c.addView(Ui.kv(this, "Device limit", String.valueOf(l.deviceLimit)));
+        if (l.machineBound()) {
+            c.addView(Ui.kv(this, "Machine ID", LicenseCodec.groupMachineId(l.machineId)));
+            c.addView(Ui.chip(this, "✓ Issued for this phone: activates on save", Ui.GREEN_LIGHT, Ui.GREEN));
+        } else c.addView(Ui.kv(this, "Device limit", String.valueOf(l.deviceLimit)));
         long today = Prefs.todayEpochDay(this);
         if (today > l.expiryDay) c.addView(Ui.chip(this, "Expired: will be stored but not active", Ui.RED_LIGHT, Ui.RED));
         c.addView(Ui.button(this, "Save license", true, v -> {
             LicenseManager.save(this, pending);
             String id = pending.id;
-            boolean needsAct = pending.deviceLimit > 0;
+            boolean needsAct = pending.deviceLimit > 0 && !pending.machineBound();
             pending = null;
             Ui.toast(this, "License " + id + " saved." + (needsAct ? " Activate it on this device next." : ""));
             tab = needsAct ? 2 : 0;
@@ -186,7 +284,7 @@ public class LicenseActivity extends BaseActivity {
         if (!need.isEmpty()) {
             LinearLayout s = Ui.card(this, tabBody);
             s.addView(Ui.button(this, "📷 Scan activation QR", true, v -> { expectActivation = true; Photo.camera(this); }));
-            s.addView(Ui.button(this, "🖼️ Activation QR from storage", false, v -> { expectActivation = true; Photo.gallery(this); }));
+            s.addView(Ui.button(this, "🗂️ Open activation QR file (.bmp)", false, v -> openQrFile(true)));
             s.addView(Ui.button(this, "📋 Paste activation text", false, v -> Ui.input(this, "Activation text", "GPI1R:…", clip(), InputType.TYPE_CLASS_TEXT, this::verifyActivation)));
         }
     }
@@ -203,9 +301,9 @@ public class LicenseActivity extends BaseActivity {
     }
 
     private void device() {
+        machineCard(true);
         LinearLayout c = Ui.card(this, tabBody);
         c.addView(Ui.text(this, "License information", 16, Ui.TEXT, true));
-        c.addView(Ui.kv(this, "Device ID", LicenseManager.deviceHash(this)));
         c.addView(Ui.kv(this, "App version", BuildConfig.VERSION_NAME + " (" + (BuildConfig.DEBUG ? "debug" : "release") + ")"));
         c.addView(Ui.kv(this, "Public keys", "Key 1 (current), key 2 (next) · RSA-2048"));
         c.addView(Ui.kv(this, "Licensed modules", LicenseManager.moduleList(LicenseManager.licensedModules(this))));
@@ -223,13 +321,17 @@ public class LicenseActivity extends BaseActivity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (req == REQ_FILE) {
+            if (res == RESULT_OK && data != null && data.getData() != null) decodeQrFile(data.getData());
+            return;
+        }
         String p = Photo.result(this, req, res, data);
         if (p == null) return;
         Bitmap b = ImageTools.load(p, 1600);
         String text = b == null ? null : QrUtil.decode(b);
         new java.io.File(p).delete();
-        if (text == null) { Ui.info(this, "No QR code found", "Hold the phone steady, fill the frame with the QR code and avoid glare."); return; }
-        if (expectActivation || text.startsWith(LicenseCodec.ACT_RESP)) verifyActivation(text);
-        else verifyLicense(text);
+        handleQrText(text);
     }
+
+    private static final int REQ_FILE = 5101;
 }

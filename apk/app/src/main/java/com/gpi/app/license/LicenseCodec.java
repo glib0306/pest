@@ -21,6 +21,8 @@ import java.util.Arrays;
  * License payload (DataOutputStream): byte ver=1, byte keyId, UTF licenseId, byte type, UTF owner,
  * byte category, UTF crop, short n, int[n] varietyCatalogIds, int modules, UTF jurisdiction,
  * int issueEpochDay, int expiryEpochDay, short deviceLimit.
+ * Payload version 2 (machine-bound license from GPI QR License Generator) appends UTF machineId: the 32-hex
+ * device hash of the one phone the license is for. Such a license is activated on import and works only there.
  * The modules int carries module bits 0-5 and part bits 8-10 (pest, disease, weed). A license with
  * no part bit covers all three parts.
  * Activation payload: byte ver=1, byte keyId, UTF licenseId, UTF deviceHash, int activatedEpochDay.
@@ -28,7 +30,8 @@ import java.util.Arrays;
 public final class LicenseCodec {
     private LicenseCodec() {}
 
-    public static final String PREFIX = "GPI1:", ACT_REQ = "GPI1A:", ACT_RESP = "GPI1R:";
+    public static final String PREFIX = "GPI1:", ACT_REQ = "GPI1A:", ACT_RESP = "GPI1R:", MACHINE = "GPI1M:";
+    static final int MAX_LICENSE_VERSION = 2;
     static final int SIG_LEN = 256;
 
     /** DEC-31: current key (1) and next key (2). Development keys: replace before production. */
@@ -51,7 +54,11 @@ public final class LicenseCodec {
     public static class License {
         public int keyId, type, category, modules, issueDay, expiryDay, deviceLimit;
         public String id, owner, crop, jurisdiction, raw;
+        /** Machine ID the license is bound to (payload v2), or "" for an unbound license. */
+        public String machineId = "";
         public int[] varieties;
+
+        public boolean machineBound() { return machineId != null && machineId.length() > 0; }
     }
 
     public static class Activation {
@@ -71,13 +78,15 @@ public final class LicenseCodec {
         }
     }
 
-    private static byte[][] splitAndVerify(String body) throws LicenseException {
+    private static byte[][] splitAndVerify(String body) throws LicenseException { return splitAndVerify(body, 1); }
+
+    private static byte[][] splitAndVerify(String body, int maxVersion) throws LicenseException {
         byte[] all;
         try { all = Base64.decode(body.trim(), Base64.DEFAULT); } catch (IllegalArgumentException e) { throw new LicenseException("Not valid Base64 data."); }
         if (all.length <= SIG_LEN + 2) throw new LicenseException("Data too short to be a signed GPI record.");
         byte[] payload = Arrays.copyOfRange(all, 0, all.length - SIG_LEN);
         byte[] sig = Arrays.copyOfRange(all, all.length - SIG_LEN, all.length);
-        if (payload[0] != 1) throw new LicenseException("Unsupported format version " + payload[0] + ".");
+        if (payload[0] < 1 || payload[0] > maxVersion) throw new LicenseException("Unsupported format version " + payload[0] + ". Update the app.");
         int keyId = payload[1] & 0xFF;
         try {
             Signature s = Signature.getInstance("SHA256withRSA");
@@ -96,11 +105,11 @@ public final class LicenseCodec {
         if (text == null) throw new LicenseException("Empty");
         text = text.trim();
         if (!text.startsWith(PREFIX)) throw new LicenseException("This is not a GPI license (expected prefix GPI1:).");
-        byte[] payload = splitAndVerify(text.substring(PREFIX.length()))[0];
+        byte[] payload = splitAndVerify(text.substring(PREFIX.length()), MAX_LICENSE_VERSION)[0];
         try {
             DataInputStream in = new DataInputStream(new ByteArrayInputStream(payload));
             License l = new License();
-            in.readByte();
+            int version = in.readByte();
             l.keyId = in.readUnsignedByte();
             l.id = in.readUTF();
             l.type = in.readUnsignedByte();
@@ -115,6 +124,7 @@ public final class LicenseCodec {
             l.issueDay = in.readInt();
             l.expiryDay = in.readInt();
             l.deviceLimit = in.readUnsignedShort();
+            if (version >= 2) l.machineId = normalizeMachineId(in.readUTF());
             l.raw = text;
             return l;
         } catch (Exception e) {
@@ -139,6 +149,26 @@ public final class LicenseCodec {
         } catch (Exception e) {
             throw new LicenseException("Activation data is malformed.");
         }
+    }
+
+    /** Upper-case hex without prefix, spaces or dashes ("GPI1M:1a2b-…" -> "1A2B…"). */
+    public static String normalizeMachineId(String s) {
+        if (s == null) return "";
+        s = s.trim();
+        if (s.toUpperCase(java.util.Locale.US).startsWith(MACHINE)) s = s.substring(MACHINE.length());
+        StringBuilder b = new StringBuilder();
+        for (char ch : s.toCharArray()) if (Character.digit(ch, 16) >= 0) b.append(Character.toUpperCase(ch));
+        return b.toString();
+    }
+
+    /** Machine ID for people: 8 groups of 4 ("1A2B-3C4D-…"). */
+    public static String groupMachineId(String id) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < id.length(); i += 4) {
+            if (i > 0) b.append('-');
+            b.append(id, i, Math.min(id.length(), i + 4));
+        }
+        return b.toString();
     }
 
     public static String typeName(int t) { return t >= 0 && t < TYPES.length ? TYPES[t] : "Type " + t; }

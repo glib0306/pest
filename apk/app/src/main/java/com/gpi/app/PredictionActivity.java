@@ -175,6 +175,14 @@ public class PredictionActivity extends BaseActivity {
 
     private void save(RiskEngine.Inputs in) {
         Db db = Db.get(this);
+        db.w().beginTransaction();     // one commit for all results instead of ~3 per organism
+        try {
+            saveAll(db, in);
+            db.w().setTransactionSuccessful();
+        } finally { db.w().endTransaction(); }
+    }
+
+    private void saveAll(Db db, RiskEngine.Inputs in) {
         for (RiskEngine.Result r : results) {
             ContentValues v = new ContentValues();
             v.put("created_at", System.currentTimeMillis());
@@ -204,7 +212,7 @@ public class PredictionActivity extends BaseActivity {
 
     private void showResults() {
         LinearLayout body = scrollBody();
-        titleView.setText("Prediction Result");
+        titleView.setText(com.gpi.app.core.I18n.tr(PredictionActivity.this, "Prediction Result"));
         RiskEngine.Result top = results.get(0);
         LinearLayout g = Ui.card(this, body);
         LinearLayout gr = Ui.h(this);
@@ -249,7 +257,7 @@ public class PredictionActivity extends BaseActivity {
         }
         body.addView(Ui.buttonRow(this,
                 Ui.button(this, "📄 Save report", false, v -> pdf()),
-                Ui.button(this, "↺ New prediction", true, v -> { titleView.setText("Pest Prediction"); render(); })));
+                Ui.button(this, "↺ New prediction", true, v -> { titleView.setText(com.gpi.app.core.I18n.tr(PredictionActivity.this, "Pest Prediction")); render(); })));
     }
 
     private Intent ctx(Intent in, long pestId, String key) {

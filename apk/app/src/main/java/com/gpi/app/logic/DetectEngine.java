@@ -63,6 +63,15 @@ public final class DetectEngine {
         java.util.Set<Long> textHits = new java.util.HashSet<>();
         if (haveText) for (Row r : db.rows("SELECT docid FROM pest_fts WHERE pest_fts MATCH ?", fts)) textHits.add(r.l("docid"));
 
+        // Evidence tables are read once per ranking instead of once per organism (was ~3 queries × pool size).
+        Map<Long, String> reactions = new HashMap<>();
+        if (in.cropId != null && in.varietyId != null)
+            for (Row r : db.rows("SELECT pest_id, reaction FROM variety_reactions WHERE variety_id=?", in.varietyId)) reactions.put(r.l("pest_id"), r.get("reaction"));
+        java.util.Set<Long> partHits = new java.util.HashSet<>();
+        if (havePart)
+            for (Row r : db.rows("SELECT DISTINCT pest_id FROM pest_symptoms WHERE plant_part LIKE ?", "%" + in.plantPart + "%")) partHits.add(r.l("pest_id"));
+        Map<Long, List<Row>> rules = haveEnv ? RiskEngine.rulesByPest(c) : null;
+
         List<Candidate> out = new ArrayList<>();
         for (Row p : pool) {
             long id = p.l("id");
@@ -76,6 +85,7 @@ public final class DetectEngine {
             // AI
             Float conf = in.ai.get(p.s("code"));
             if (conf == null) conf = in.ai.get(k.name);
+            if (conf != null) conf = conf.isNaN() ? null : Math.max(0f, Math.min(1f, conf));
             if (haveAi) {
                 wsum += W_AI;
                 if (conf != null) { sum += W_AI * conf; k.aiConf = conf; k.evidence.add(String.format(Locale.US, "• AI image match %.0f%%", conf * 100)); }
@@ -87,41 +97,36 @@ public final class DetectEngine {
                 String hs = p.s("hs");
                 if ("major".equals(hs)) { sum += W_HOST; isHost = true; k.evidence.add("• Major " + Pickers.partWord(Pickers.partOf(k.category)) + " of this crop"); }
                 else if (p.has("hs")) { sum += W_HOST * 0.6; isHost = true; k.evidence.add("• Recorded on this crop (minor)"); }
-                if (in.varietyId != null) {
-                    String re = db.str("SELECT reaction FROM variety_reactions WHERE variety_id=? AND pest_id=?", in.varietyId, id);
-                    if (re != null) k.evidence.add("• Variety reaction: " + re);
-                }
+                String re = reactions.get(id);
+                if (re != null) k.evidence.add("• Variety reaction: " + re);
             }
-            // symptoms
-            double sym = 0; boolean symEval = false;
-            if (havePart) {
-                symEval = true;
-                long n = db.num("SELECT COUNT(*) FROM pest_symptoms WHERE pest_id=? AND plant_part LIKE ?", id, "%" + in.plantPart + "%");
-                if (n > 0) { sym += 0.5; k.evidence.add("• Affects the " + in.plantPart); }
-            }
-            if (haveText) {
-                symEval = true;
-                if (textHits.contains(id)) { sym += 0.5; k.evidence.add("• Matches your description"); }
-            }
-            if (symEval) { wsum += W_SYM; sum += W_SYM * Math.min(1, sym * (havePart && haveText ? 1 : 2)); }
+            // symptoms: plant part and description each count half when both were given
+            double sym = 0;
+            if (havePart && partHits.contains(id)) { sym += 0.5; k.evidence.add("• Affects the " + in.plantPart); }
+            if (haveText && textHits.contains(id)) { sym += 0.5; k.evidence.add("• Matches your description"); }
+            if (havePart || haveText) { wsum += W_SYM; sum += W_SYM * Math.min(1, sym * (havePart && haveText ? 1 : 2)); }
+
+            // keep only candidates with some positive evidence (environment alone never proposes an organism)
+            boolean positive = (k.aiConf != null) || isHost || sym > 0;
+            if (!positive) continue;
+
             // environment
             if (haveEnv) {
-                List<String> ev = new ArrayList<>();
-                Double fit = RiskEngine.envFit(c, id, in.env, ev);
+                Double fit = RiskEngine.envFit(rules.get(id), in.env, null);
                 if (fit != null) {
                     wsum += W_ENV;
                     sum += W_ENV * fit;
                     k.evidence.add(String.format(Locale.US, "• Current conditions %s (%.0f%% of rules met)", fit >= 0.67 ? "favour it" : fit >= 0.34 ? "partly favour it" : "do not favour it", fit * 100));
                 }
             }
-
-            // keep only candidates with some positive evidence
-            boolean positive = (k.aiConf != null) || isHost || sym > 0;
-            if (!positive) continue;
-            k.score = wsum > 0 ? sum / wsum : 0;
+            k.score = wsum > 0 ? Math.max(0, Math.min(1, sum / wsum)) : 0;
             out.add(k);
         }
-        Collections.sort(out, (a, b) -> Double.compare(b.score, a.score));
+        // highest score first; ties in a fixed order so the list and the "too close" check are stable
+        Collections.sort(out, (a, b) -> {
+            int s = Double.compare(b.score, a.score);
+            return s != 0 ? s : a.name.compareTo(b.name);
+        });
         return out.size() > limit ? new ArrayList<>(out.subList(0, limit)) : out;
     }
 

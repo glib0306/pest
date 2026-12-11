@@ -14,20 +14,26 @@
  *   A0     capacitive soil moisture sensor     A1  LDR divider
  */
 #include <DHT.h>
+#include <avr/wdt.h>
 #include "protocol.h"
 
 #define NODE_FW_VERSION 100        // 1.0.0
 #define REG_COUNT       7
+#ifndef GPI_USE_WDT
+#define GPI_USE_WDT     1          // 2 s watchdog: a hung node restarts instead of staying silent on the bus
+#endif
 
 const uint8_t PIN_DE = 4, PIN_DHT = 5, PIN_A0SW = 6, PIN_A1SW = 7, PIN_A2SW = 8, PIN_LED = 13, PIN_SOIL = A0, PIN_LDR = A1;
 
 DHT dht(PIN_DHT, DHT22);
 uint8_t address;
 int16_t regs[REG_COUNT];
-uint32_t lastDht = 0, lastSensors = 0, ledOff = 0;
+uint32_t lastDht = 0, lastSensors = 0, ledOn = 0;
+bool dhtRead = false, ledLit = false;
 
-uint8_t frame[16];
+uint8_t frame[8];                  // the only request we answer (fn 0x04) is exactly 8 bytes
 uint8_t frameLen = 0;
+bool frameOverflow = false;        // longer frames (e.g. another node's 19-byte answer) are not for us
 uint32_t lastByteUs = 0;
 // Modbus RTU: a frame ends after 3.5 character times of silence (≈ 4 ms at 9600 baud)
 const uint32_t FRAME_GAP_US = 4000;
@@ -48,7 +54,8 @@ static int readAvg(uint8_t pin) {
 
 static void updateSensors() {
   uint16_t st = regs[4] & ST_DHT;                                 // keep the DHT state between DHT reads
-  if (millis() - lastDht >= 2100UL || lastDht == 0) {             // DHT22: at most every 2 s (DEC-07)
+  if (!dhtRead || millis() - lastDht >= 2100UL) {                 // DHT22: at most every 2 s (DEC-07)
+    dhtRead = true;
     lastDht = millis();
     float h = dht.readHumidity(), t = dht.readTemperature();
     if (isnan(h) || isnan(t)) st |= ST_DHT;
@@ -79,13 +86,13 @@ static void exception(uint8_t fn, uint8_t code) {
 }
 
 static void handleFrame() {
-  if (frameLen < 8 || frame[0] != address) return;                // not for us (or broadcast): stay silent
-  uint16_t c = crc16modbus(frame, frameLen - 2);
-  if ((c & 0xFF) != frame[frameLen - 2] || (c >> 8) != frame[frameLen - 1]) return;   // bad CRC: ignore
+  if (frameOverflow || frameLen != 8 || frame[0] != address) return;   // not for us (or broadcast): stay silent
+  if (!crc16modbusOk(frame, 8)) return;                           // bad CRC: ignore
   uint8_t fn = frame[1];
   if (fn != 0x04) { exception(fn, 0x01); return; }                // illegal function
   uint16_t start = (frame[2] << 8) | frame[3], count = (frame[4] << 8) | frame[5];
-  if (count == 0 || start + count > REG_COUNT) { exception(fn, 0x02); return; }        // illegal address
+  // written so that start + count cannot wrap around (16-bit int on AVR)
+  if (count == 0 || start >= REG_COUNT || count > REG_COUNT - start) { exception(fn, 0x02); return; }   // illegal address
   uint8_t b[5 + 2 * REG_COUNT];
   b[0] = address; b[1] = 0x04; b[2] = count * 2;
   for (uint16_t i = 0; i < count; i++) {
@@ -94,10 +101,13 @@ static void handleFrame() {
   }
   sendFrame(b, 3 + 2 * count);
   digitalWrite(PIN_LED, HIGH);
-  ledOff = millis() + 40;
+  ledLit = true;
+  ledOn = millis();
 }
 
 void setup() {
+  MCUSR = 0;
+  wdt_disable();                                                  // in case a watchdog reset brought us here
   pinMode(PIN_DE, OUTPUT);
   digitalWrite(PIN_DE, LOW);                                      // receive
   pinMode(PIN_LED, OUTPUT);
@@ -110,19 +120,28 @@ void setup() {
   for (uint8_t i = 0; i < address; i++) { digitalWrite(PIN_LED, HIGH); delay(150); digitalWrite(PIN_LED, LOW); delay(250); }  // show address
   delay(1500);
   updateSensors();
+  lastSensors = millis();
+#if GPI_USE_WDT
+  wdt_enable(WDTO_2S);
+#endif
 }
 
 void loop() {
+#if GPI_USE_WDT
+  wdt_reset();
+#endif
   while (Serial.available()) {
     uint8_t ch = Serial.read();
     if (frameLen < sizeof(frame)) frame[frameLen++] = ch;
+    else frameOverflow = true;
     lastByteUs = micros();
   }
-  if (frameLen > 0 && micros() - lastByteUs > FRAME_GAP_US) {
+  if (frameLen > 0 && micros() - lastByteUs > FRAME_GAP_US) {    // unsigned differences: rollover-safe
     handleFrame();
     frameLen = 0;
+    frameOverflow = false;
   }
   // refresh sensors between requests (not while a frame is arriving)
   if (frameLen == 0 && millis() - lastSensors >= 2500UL) { lastSensors = millis(); updateSensors(); }
-  if (ledOff && millis() > ledOff) { digitalWrite(PIN_LED, LOW); ledOff = 0; }
+  if (ledLit && millis() - ledOn >= 40) { digitalWrite(PIN_LED, LOW); ledLit = false; }   // rollover-safe
 }

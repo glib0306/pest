@@ -55,7 +55,7 @@ public class ControlActivity extends BaseActivity {
 
     private void reload() {
         Db db = Db.get(this);
-        pestChip.setText(pestId == null ? "All " + (part == null ? "entries" : Pickers.partLabel(part).toLowerCase()) + " ▾" : db.str("SELECT scientific_name FROM pests WHERE id=?", pestId) + " ▾");
+        pestChip.setText(com.gpi.app.core.I18n.tr(ControlActivity.this, pestId == null ? "All " + (part == null ? "entries" : Pickers.partLabel(part).toLowerCase()) + " ▾" : db.str("SELECT scientific_name FROM pests WHERE id=?", pestId) + " ▾"));
         list.removeAllViews();
         situation.removeAllViews();
         java.util.Set<Long> open = LicenseManager.openEntryIds(this);
@@ -145,7 +145,8 @@ public class ControlActivity extends BaseActivity {
 
         List<String> adv = new ArrayList<>();
         String re = reaction == null ? "" : reaction.toLowerCase(java.util.Locale.US);
-        if (re.contains("resistant") || re.contains("immune")) adv.add("This variety is recorded as " + reaction + ": monitoring is usually enough. Act only if action thresholds are exceeded.");
+        // same reaction words as RiskEngine.reactionFactor (seed uses resistant, moderately resistant, tolerant, …susceptible)
+        if (re.contains("resistant") || re.contains("immune") || re.contains("tolerant")) adv.add("This variety is recorded as " + reaction + ": monitoring is usually enough. Act only if action thresholds are exceeded.");
         else if (re.contains("susceptible")) adv.add("This variety is " + reaction + ": scout more often and use preventive measures early.");
         String level = pr == null ? "" : pr.s("risk_level");
         if ("High".equals(level) || "Critical".equals(level)) adv.add(level + " risk: act now with the IPM steps below, non-chemical methods first.");

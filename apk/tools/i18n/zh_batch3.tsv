@@ -1,0 +1,321 @@
+Stable	平稳
+• Favourable: 	• 有利: 
+• Last count %.1f (no threshold recorded)	• 最近计数 %.1f（未记录阈值）
+• Last count %.1f vs action threshold %.1f (%.0f%%)	• 最近计数 %.1f，防治阈值 %.1f（%.0f%%）
+• Not favourable: 	• 不利: 
+ (%.1f %s vs %.1f). 	 （%.1f %s，阈值 %.1f）。 
+ risk in 	 风险，地块 
+Action threshold (regional guideline, same unit)	防治阈值（地区指导值，单位相同）
+Add observation	添加观察记录
+Assess	评估
+Assessment	评估
+Average count per sampling unit	每取样单元平均数量
+Choose pest from list	从列表选择害虫
+Crop & variety	作物与品种
+Damage severity	为害严重度
+Date & time	日期与时间
+Enter the threshold from your local extension service. Leave empty if unknown.	请填写当地农技推广部门的阈值。未知可留空。
+Estimated share of plant tissue (or plants) visibly damaged.	可见受害植株组织（或植株）的估计比例。
+Farm / Location *	农场/地点 *
+Farm, field, crop and growth stage are required.	农场、田块、作物和生育期为必填项。
+Field / Plot *	田块/地块 *
+Follow-up in 	复查间隔 
+From gallery	从相册选择
+Growth stage	生育期
+Growth stage *	生育期 *
+Infestation level	发生程度
+Location	位置
+Manual	手动
+Next: Assess  →	下一步: 评估  →
+Next: Observe pests  →	下一步: 观察害虫  →
+Next: Record  →	下一步: 记录  →
+No pests observed. Record overall damage below, or go back to add observations.	未观察到害虫。可在下方记录总体为害情况，或返回添加观察记录。
+No pests recorded yet. If none are found, continue: a clean result is also a valid screening.	尚未记录害虫。如未发现，请继续：无虫结果同样是有效的调查。
+Notes	备注
+Observations (	观察记录 (
+Observe	观察
+Optional. Uses satellite GPS (no internet).	可选。使用卫星GPS（无需网络）。
+Photo added: what did you find?	已添加照片：您发现了什么？
+Record	记录
+Relative humidity (%)	相对湿度 (%)
+Risk assessment	风险评估
+Samples inspected	调查样本数
+Sampling unit	取样单元
+Schedule follow-up	安排复查
+Screening	病虫调查
+Screening record	调查记录
+Screening saved.	调查已保存。
+Screening: 	调查: 
+Soil moisture (relative %)	土壤湿度（相对 %）
+Temperature (°C)	温度 (°C)
+Unidentified (expert review needed)	未识别（需专家审核）
+Unidentified (tap to choose)	未识别（点击选择）
+Unidentified pest	未识别害虫
+Unit: 	单位: 
+Update GPS position	更新GPS位置
+not specified	未指定
+per fruit	每果
+per hill	每穴
+per kg (storage)	每千克（贮藏）
+per larva (silkworm)	每头幼虫（家蚕）
+per leaf	每叶
+per m²	每平方米
+per plant	每株
+per trap	每诱捕器
+sensor reading 	传感器读数 
+←  Back	←  返回
+🌡️ Environmental observations	🌡️ 环境观测
+💾  Save record	💾  保存记录
+📍 Location	📍 位置
+📡 Use latest sensor reading	📡 使用最新传感器读数
+🤖 Identify with AI screen	🤖 使用AI识别
+Count	数量
+Count %.1f %s (n=%d)%s	数量 %.1f %s (n=%d)%s
+Crop / variety	作物/品种
+Detected	已检出
+Follow-up	复查
+Generated offline by GPI. Reference data is draft until verified by local experts. Use only pesticide products registered in your country.	由GPI离线生成。参考数据为草稿，需经当地专家审核。请仅使用在您所在国家登记的农药产品。
+Integrated Pest Management: prevention and non-chemical options first. Chemical control: registered products in your country only.	综合防治(IPM)：优先采用预防和非化学措施。化学防治：仅使用在您所在国家登记的产品。
+LEFT JOIN field_locations f ON f.id=s.field_id LEFT JOIN field_locations p ON p.id=f.parent_id 	LEFT JOIN field_locations f ON f.id=s.field_id LEFT JOIN field_locations p ON p.id=f.parent_id 
+Manual ID	手动鉴定
+No identified pests with control references. Continue monitoring.	没有附带防治参考的已识别害虫。请继续监测。
+No pests observed in this screening.	本次调查未观察到害虫。
+Pest Screening Report	病虫调查报告
+Pests (	害虫 (
+Recorded by	记录人
+Severity classes: <5% trace · 5–15% light · 15–30% moderate · 30–50% severe · >50% very severe.	严重度分级：<5% 微量 · 5–15% 轻度 · 15–30% 中度 · 30–50% 重度 · >50% 极重。
+Summary	摘要
+📈  Predict risk	📈  预测风险
+📋 Screening record	📋 调查记录
+ screening records	 条调查记录
+ · follow-up due	 · 待复查
+New screening	新建调查
+No screenings yet. Tap ＋ to start one.	暂无调查。点击 ＋ 开始。
+ORDER BY s.started_at DESC LIMIT 300	ORDER BY s.started_at DESC LIMIT 300
+Repeat screening in these fields to track the population trend.	请在这些田块重复调查，以跟踪种群动态。
+1st instar	1龄
+2nd instar	2龄
+3rd instar	3龄
+4th instar	4龄
+5th instar	5龄
+Bud break	萌芽
+Bud formation	花芽形成
+Class	纲
+Depends on product. Check the national label.	视产品而定。请查阅国家登记标签。
+Dormancy	休眠
+Draft environmental rule	环境规则草案
+Egg (incubation)	卵（孵化期）
+Flowering	开花
+Flowering / heading	开花/抽穗
+Follow the registered label: PPE, re-entry interval and pre-harvest interval.	遵守登记标签：个人防护装备、再进入间隔期和安全间隔期。
+Fruit development	果实发育
+Fruit set	坐果
+Fruiting / head or bulb formation	结果/结球或鳞茎形成
+GPI seed catalog 	GPI种子目录 
+General. Check applicability for your region.	通用。请核实是否适用于您所在地区。
+Genus	属
+Grain or boll filling	籽粒或棉铃充实
+Harvest	收获
+Harvest (cut flowers)	采收（切花）
+Harvest / rotation	收获/轮作
+Kingdom	界
+Leaf harvest	采叶
+Low risk.	低风险。
+Low.	低。
+Low. Conserves natural enemies.	低。可保护天敌。
+Mature stand	成熟林分
+Maturity / harvest	成熟/收获
+Moth	蛾
+Nursery / seedling	育苗/幼苗
+Phylum	门
+Planting / establishment	种植/定植
+Pole stage	杆材期
+Post-harvest	采后
+Propagation (seed, cutting, bulb)	繁殖（种子、扦插、鳞茎）
+Pruning	修剪
+Pupa	蛹
+Qualitative summary of general literature. DRAFT, not validated.	一般文献的定性总结。草稿，未经验证。
+Rotate IRAC/FRAC mode-of-action groups; do not repeat a group on consecutive generations.	轮换使用IRAC/FRAC作用机理组；连续世代不要重复使用同一组。
+Sapling	幼树
+Seed / nursery	种子/育苗
+Seed data failed: 	种子数据加载失败: 
+Seedling / emergence	幼苗/出苗
+Shoot growth	新梢生长
+Spinning	吐丝结茧
+Sprouting	发芽
+Stem elongation	茎伸长/拔节
+Transplanting / establishment	移栽/定植
+Use only products registered in your country for this crop and pest (DEC-34).	仅使用在您所在国家针对该作物和有害生物登记的产品（DEC-34）。
+Varies with conditions; record your field results in GPI.	因条件而异；请在GPI中记录您的田间结果。
+Vegetative (tillering / leaf growth)	营养生长（分蘖/叶片生长）
+Vegetative growth	营养生长
+ rows exported to 	 行已导出至 
+1. Hold the sensor in dry air → capture DRY.\n2. Put it in water up to the line → capture WET.\nRelative moisture % = (dry − raw) / (dry − wet) × 100.	1. 将传感器置于干燥空气中 → 采集“干”。\n2. 将其放入水中至标线 → 采集“湿”。\n相对湿度 % = (干 − 原始值) / (干 − 湿) × 100。
+1. Power the GPI gateway.\n2. Pair it in Android Bluetooth settings (default name HC-05 or GPI-GW-xxxx).\n3. Tap Connect gateway and choose it.\nReadings are stored on this phone and work fully offline.	1. 打开GPI网关电源。\n2. 在Android蓝牙设置中配对（默认名称HC-05或GPI-GW-xxxx）。\n3. 点击“连接网关”并选择该设备。\n读数保存在本手机上，可完全离线使用。
+A: standalone Bluetooth device (gateway only)\nB: gateway + up to 8 RS485 nodes (addresses 1–8 by DIP switch)\nC: several gateways and networks; connect to one gateway at a time.	A：独立蓝牙设备（仅网关）\nB：网关 + 最多8个RS485节点（地址1–8，由DIP开关设置）\nC：多个网关和网络；每次连接一个网关。
+Address	地址
+All nodes	全部节点
+Assign to field	分配到田块
+Calibration	校准
+Capture DRY	采集“干”
+Capture WET	采集“湿”
+Connected (offline Bluetooth)	已连接（离线蓝牙）
+Connecting…	正在连接…
+Current soil raw	当前土壤原始值
+Device: 	设备: 
+Disconnect	断开连接
+Firmware	固件
+Gateway	网关
+Gateway sensors	网关传感器
+History requested	已请求历史数据
+Last error: 	最近错误: 
+Last seen	最后在线
+Last seen 	最后在线 
+Last update	最后更新
+Latest reading is older than 10 minutes. Connect the gateway first.	最新读数已超过10分钟。请先连接网关。
+Light index	光照指数
+Lines received 	已接收行数 
+Live	实时
+Mean humidity	平均湿度
+No gateways registered. A gateway is registered automatically the first time it connects.	尚未登记网关。网关首次连接时会自动登记。
+No nodes yet.	暂无节点。
+No paired devices	无已配对设备
+No readings yet.	暂无读数。
+No soil reading from this node yet.	该节点尚无土壤读数。
+Node 	节点 
+Not assigned	未分配
+Not connected	未连接
+Offline	离线
+Offsets	偏移量
+Online	在线
+Pair the GPI gateway first: Android Settings → Bluetooth → pair new device (HC-05 default PIN 1234; change it during setup, DEC-12).	请先配对GPI网关：Android设置 → 蓝牙 → 配对新设备（HC-05默认PIN为1234；请在设置时修改，DEC-12）。
+Paired devices	已配对设备
+Registered	已登记
+Rename node	重命名节点
+Scanning RS485 bus…	正在扫描RS485总线…
+Sensor status	传感器状态
+Serial	序列号
+Set temperature / humidity offsets	设置温度/湿度偏移量
+Soil dry / wet	土壤干/湿
+Soil moisture is relative (two-point calibration). Light is a relative LDR index, not lux. Raw values are stored next to calibrated values.	土壤湿度为相对值（两点校准）。光照为相对LDR指数，非勒克斯。原始值与校准值一同保存。
+Soil raw	土壤原始值
+Supported configurations	支持的配置
+Temp / RH offset	温度/湿度偏移
+Temperature range	温度范围
+This device has no Bluetooth.	此设备不支持蓝牙。
+Time sent	已发送时间
+Two-point soil calibration	土壤两点校准
+Unnamed	未命名
+Use the format temp,rh	请使用格式 temp,rh
+temp,rh  e.g. -0.5,2	temp,rh  例如 -0.5,2
+⏱ Sync time	⏱ 同步时间
+⬇ Download stored history	⬇ 下载存储的历史数据
+⬇ Export CSV	⬇ 导出CSV
+🔎 Scan nodes	🔎 扫描节点
+🔗 Connect gateway	🔗 连接网关
+ s sent.	 秒已发送。
+Admin	管理员
+Admin PIN	管理员PIN
+Agronomist	农艺师
+Country (as in national registration package)	国家（与国家登记数据包一致）
+Country / jurisdiction	国家/管辖区
+Dry soil (relative %)	干燥土壤（相对 %）
+English. Translation packs can be added offline.	英语。可离线添加翻译包。
+Field User	田间用户
+High humidity (%)	高湿度 (%)
+High temperature (°C)	高温 (°C)
+Interval 	间隔 
+Language	语言
+Likely: top ≥ 80% and ≥ 20 points ahead of the 2nd.\nPossible: top 50–80%, verify.\nUnknown: below 50% or 'other' class: manual identification.\nModels may override these in metadata.json.	很可能：最高值 ≥ 80% 且领先第2名 ≥ 20 个百分点。\n可能：最高值 50–80%，需核实。\n未知：低于50%或属于“其他”类：需人工鉴定。\n模型可在 metadata.json 中覆盖这些规则。
+Low temperature (°C)	低温 (°C)
+Metric (°C, %, ha). Values are stored in metric.	公制（°C、%、公顷）。数值以公制存储。
+New admin PIN (4–8 digits, empty = remove)	新管理员PIN（4–8位数字，留空 = 移除）
+No gateway connected.	未连接网关。
+Not set	未设置
+Polling interval (seconds, 10–3600)	轮询间隔（秒，10–3600）
+Raw value in dry air	干燥空气中的原始值
+Raw value in water	水中的原始值
+Role	角色
+Send interval to connected gateway	向已连接网关发送间隔
+Set: required to change user, role and thresholds	已设置：更改用户、角色和阈值时需要
+Units	单位
+Use 4–8 digits	请使用4–8位数字
+Used until a node has its own two-point calibration (Sensors → Calibration).	在节点完成自身两点校准前使用（传感器 → 校准）。
+Viewer	查看者
+Wrong PIN	PIN错误
+Your name	您的姓名
+🌍 Region	🌍 地区
+👤 Local user	👤 本地用户
+📏 Default soil calibration	📏 默认土壤校准
+📡 Gateway	📡 网关
+🔔 Sensor alert thresholds	🔔 传感器报警阈值
+🧠 AI confidence rules (DEC-20)	🧠 AI置信度规则（DEC-20）
+ days: earliest harvest 	 天: 最早采收 
+#%d post=%.1f	#%d 施药后=%.1f
+. Without an untreated check plot this includes natural changes; use Henderson–Tilton with a check plot for trials.	。未设不施药对照区时，该值包含自然变化；试验请设置对照区并使用 Henderson–Tilton 公式。
+Active ingredient	有效成分
+After	施药后
+Agent / action (e.g. Trichogramma release, pruning)	防治物/措施（如释放赤眼蜂、修剪）
+Applied	已施用
+Area	面积
+Area (ha)	面积（公顷）
+Before	施药前
+Choose the target organism.	选择防治对象。
+Delete this record?	删除此记录？
+Delete treatment	删除处理
+Dose	剂量
+Dose / rate (as on the label)	剂量/用量（按标签）
+Enter a number.	请输入数字。
+Evaluate effectiveness	评估防效
+Evaluated	已评估
+Infestation before treatment	施药前发生程度
+Level after treatment	施药后发生程度
+Mean efficacy	平均防效
+Method	方法
+MoA group	作用机理组
+Mode-of-action group (IRAC / FRAC / HRAC)	作用机理组（IRAC / FRAC / HRAC）
+Needed to evaluate efficacy later. Use a count, % damage or % cover, and the same unit after treatment.	用于后续评估防效。请使用数量、为害 % 或覆盖度 %，施药后使用相同单位。
+New treatment	新建处理
+No pre-treatment level: efficacy cannot be calculated.	无施药前基数：无法计算防效。
+No treatments here. Plan one from a Control recommendation or with the button above.	此处暂无处理。可从防治建议中制定，或使用上方按钮。
+ORDER BY COALESCE(t.applied_date, t.planned_date) DESC LIMIT 200	ORDER BY COALESCE(t.applied_date, t.planned_date) DESC LIMIT 200
+Operator	操作人
+Organism / strain	生物/菌株
+Pest, disease or weed	虫害、病害或杂草
+Plan, record and evaluate every intervention. Prefer biological and cultural options; use only registered products and follow the label.	计划、记录并评估每次防治措施。优先采用生物防治和农业防治；仅使用已登记产品并遵守标签。
+Planned	已计划
+Planned date	计划日期
+Pre-harvest interval 	安全间隔期 
+Pre-harvest interval (days)	安全间隔期（天）
+Pre-treatment level	施药前基数
+Product (trade name)	产品（商品名）
+Re-evaluate	重新评估
+Recommendations	防治建议
+Reduction of the infestation level (pre − post) / pre, evaluated 	发生程度减退率 (施药前 − 施药后) / 施药前，评估于 
+Registration	登记
+Registration number (from the label)	登记证号（见标签）
+Same unit as before	单位与之前相同
+Treatment not found.	未找到该处理。
+Unit (e.g. insects/trap, % leaf area, larvae/plant)	单位（如 头/诱捕器、叶面积 %、幼虫/株）
+Use last measurement: 	使用最近测量值: 
+Use only a product registered for this crop and target in your country (national pesticide registration) and follow its label: dose, interval, PHI and protective equipment. Rotate IRAC/FRAC/HRAC groups.	仅使用在您所在国家针对该作物和防治对象登记的产品（国家农药登记），并遵守标签：剂量、施药间隔、安全间隔期和防护装备。轮换使用IRAC/FRAC/HRAC组。
+not recorded	未记录
+✅  Mark as applied now	✅  标记为已施用
+➕  New treatment plan	➕  新建防治计划
+🎯 Action threshold: 	🎯 防治阈值: 
+💾  Save plan	💾  保存计划
+📉  Effectiveness	📉  防效
+📖  Use a recommendation from the database	📖  使用数据库中的建议
+🗑  Delete	🗑  删除
+🧴  Treatment management	🧴  防治管理
+Cancel	取消
+Close	关闭
+Tap to select	点击选择
+ AND p.category IN 	 AND p.category IN 
+ are always visible.\n• Details, detection results, predictions and control plans open for licensed varieties.\n• A licence can cover one variety, several varieties, a whole crop or category, and Pests, Diseases and/or Weeds.	 的名称始终可见。\n• 已授权品种可查看详情、检测结果、预测和防治方案。\n• 一个许可证可涵盖一个品种、多个品种、整个作物或类别，以及虫害、病害和/或杂草。
+ resistance record	 条抗性记录
+Choose your variety	选择您的品种
+How licences work	许可证说明
+Information is organised by variety: resistance, risk and control advice depend on it. A variety opens after its GPI QR licence is scanned.	信息按品种组织：抗性、风险和防治建议均取决于品种。扫描品种的GPI二维码许可证后即可打开。
+No varieties are recorded for this crop yet. Add a local variety from the crop page (ℹ️).	该作物尚未记录品种。可在作物页面（ℹ️）添加当地品种。
+• Names of 	• 所有 

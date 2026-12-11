@@ -100,6 +100,7 @@ public class TreatmentsActivity extends BaseActivity {
         switch (r.s("status")) {
             case "applied": return Ui.chip(this, "Applied", Ui.BLUE_LIGHT, Ui.BLUE);
             case "evaluated": {
+                if (!r.has("efficacy")) return Ui.chip(this, "Evaluated", Ui.GREY_LIGHT, Ui.MUTED);
                 double e = r.d("efficacy");
                 int[] col = e >= 70 ? new int[]{Ui.GREEN_LIGHT, Ui.GREEN_DARK} : e >= 40 ? new int[]{Ui.AMBER_LIGHT, Ui.AMBER} : new int[]{Ui.RED_LIGHT, Ui.RED};
                 return Ui.chip(this, Ui.fmt(e, 0) + "% efficacy", col[0], col[1]);
@@ -304,17 +305,28 @@ public class TreatmentsActivity extends BaseActivity {
         else store.run();
     }
 
+    /** Efficacy % = (pre − post) / pre × 100, limited to −100..100; null without a positive pre-treatment level. */
+    static Double efficacy(double pre, double post) {
+        if (Double.isNaN(pre) || Double.isInfinite(pre) || pre <= 0 || Double.isNaN(post)) return null;
+        return Math.max(-100, Math.min(100, (pre - post) / pre * 100));
+    }
+
     private void evaluate(Row r) {
         Ui.input(this, "Level after treatment", "Same unit as before" + (r.has("level_unit") ? " (" + r.s("level_unit") + ")" : ""), "",
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL, s -> {
             double post;
             try { post = Double.parseDouble(s); } catch (Exception x) { Ui.toast(this, "Enter a number."); return; }
+            if (Double.isNaN(post) || Double.isInfinite(post) || post < 0) { Ui.toast(this, "Enter a number."); return; }
             ContentValues v = new ContentValues();
             v.put("post_level", post);
             v.put("status", "evaluated");
             v.put("evaluated_date", System.currentTimeMillis());
-            if (r.has("pre_level") && r.d("pre_level") > 0) v.put("efficacy", Math.max(-100, Math.min(100, (r.d("pre_level") - post) / r.d("pre_level") * 100)));
-            else Ui.toast(this, "No pre-treatment level: efficacy cannot be calculated.");
+            Double eff = efficacy(r.d("pre_level"), post);
+            if (eff != null) v.put("efficacy", eff);
+            else {
+                v.putNull("efficacy");           // never keep an efficacy from an earlier evaluation
+                Ui.toast(this, "No pre-treatment level: efficacy cannot be calculated.");
+            }
             Db.get(this).w().update("treatments", v, "id=?", new String[]{String.valueOf(id)});
             Db.get(this).audit("treatment.evaluate", String.format(Locale.US, "#%d post=%.1f", id, post));
             renderOne();

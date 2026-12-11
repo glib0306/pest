@@ -81,11 +81,11 @@ arduino-cli compile -b arduino:avr:nano --build-property "compiler.cpp.extra_fla
 
 | Build | Flash | RAM |
 |---|---|---|
-| Gateway | 27 968 B (91 %) | 1 690 B (82 %) |
-| Gateway SIM | 53 % | 50 % |
+| Gateway | 28 446 B (92 %) | 1 702 B (83 %) |
+| Gateway SIM | 54 % | 50 % |
 | Node | 17 % | 12 % |
 
-The gateway leaves about 350 B of RAM for the stack, mostly because the SD library needs a 512 B buffer. It reports its live free RAM in the `fr` field of `info`; this should stay above 250. To make room for a new feature, set `GPI_USE_SD 0` or shorten the message buffers in `config.h`.
+The gateway leaves about 345 B of RAM for the stack, mostly because the SD library needs a 512 B buffer. It reports its live free RAM in the `fr` field of `info`; this should stay above 250. To make room for a new feature, set `GPI_USE_SD 0` or shorten the message buffers in `config.h`.
 
 ## HC-05 setup (once per gateway, DEC-12)
 
@@ -110,7 +110,19 @@ The gateway leaves about 350 B of RAM for the stack, mostly because the SD libra
 | `GPI_MAX_NODES` | 8 | Node addresses 1–8 |
 | `GPI_MODBUS_TIMEOUT_MS` | 200 | Per try; 3 tries per poll. A node goes OFFLINE after 3 missed cycles. |
 | `GPI_USE_SD` / `GPI_USE_BH1750` | 1 / 0 | Optional hardware |
+| `GPI_USE_WDT` | 1 | Watchdog: 8 s on the gateway, 2 s on the node (`-DGPI_USE_WDT=0` to turn off). On clones with the old bootloader a watchdog reset can leave the board stuck until power is cycled. That is no worse than the hang it replaces, but use the new bootloader where you can. |
 | `GPI_SIM` | (unset) | Proteus build |
+
+**Robustness built into the firmware:**
+- **Bus timing.** The gateway waits for 3.5 characters of bus silence (4 ms) before each Modbus request, so a node's answer and the next request never merge into one frame.
+- **Request checks.** Nodes accept only well-formed 8-byte requests. They also reject register ranges that would wrap past register 6.
+- **Commands during polling.** The phone's commands are handled while the bus is being polled. `scan_nodes` and `get_hist` are acknowledged at once and then run after the current poll.
+- **Card and clock recovery.**
+  - A failed or removed SD card is retried at every log interval.
+  - An RTC that returns an implausible time is treated as unset.
+  - The I2C bus has a 25 ms timeout, so a stuck bus cannot hang the gateway.
+- **Timers.** All timers are safe when `millis()` rolls over (after 49 days).
+- **CRCs.** Both use avr-libc's `<util/crc16.h>` routines, which give the same values as the bitwise code and need no lookup table.
 
 ## Protocols
 

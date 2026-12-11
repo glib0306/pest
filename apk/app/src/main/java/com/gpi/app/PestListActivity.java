@@ -113,16 +113,16 @@ public class PestListActivity extends BaseActivity {
         if (varietyId == null) {
             cropFilterView = Ui.chip(this, "All hosts ▾", Ui.WHITE, Ui.TEXT);
             cropFilterView.setBackground(Ui.outline(Ui.WHITE, Ui.BORDER, dp(1), dp(14)));
-            if (cropId != null) cropFilterView.setText(db.str("SELECT name FROM crops WHERE id=?", cropId) + " ▾");
+            if (cropId != null) cropFilterView.setText(com.gpi.app.core.I18n.tr(PestListActivity.this, db.str("SELECT name FROM crops WHERE id=?", cropId) + " ▾"));
             cropFilterView.setOnClickListener(v -> Ui.pick(this, "Host", new String[]{"All hosts", "Choose crop, tree or flower…"}, i -> {
-                if (i == 0) { cropId = null; cropFilterView.setText("All hosts ▾"); reload(); }
-                else Pickers.crop(this, r -> { cropId = r.l("id"); cropFilterView.setText(r.s("name") + " ▾"); reload(); });
+                if (i == 0) { cropId = null; cropFilterView.setText(com.gpi.app.core.I18n.tr(PestListActivity.this, "All hosts ▾")); reload(); }
+                else Pickers.crop(this, r -> { cropId = r.l("id"); cropFilterView.setText(com.gpi.app.core.I18n.tr(PestListActivity.this, r.s("name") + " ▾")); reload(); });
             }));
             filters.addView(cropFilterView);
         }
         regionView = Ui.chip(this, "Status: all ▾", Ui.WHITE, Ui.TEXT);
         regionView.setBackground(Ui.outline(Ui.WHITE, Ui.BORDER, dp(1), dp(14)));
-        regionView.setOnClickListener(v -> Ui.pick(this, "Northeast Asia", REGION_LABELS, i -> { region = i; regionView.setText((i == 0 ? "Status: all" : REGION_LABELS[i]) + " ▾"); reload(); }));
+        regionView.setOnClickListener(v -> Ui.pick(this, "Northeast Asia", REGION_LABELS, i -> { region = i; regionView.setText(com.gpi.app.core.I18n.tr(PestListActivity.this, (i == 0 ? "Status: all" : REGION_LABELS[i]) + " ▾")); reload(); }));
         filters.addView(regionView);
         countView = Ui.text(this, "", 14, Ui.TEXT, true);
         countView.setGravity(Gravity.END);
@@ -194,7 +194,7 @@ public class PestListActivity extends BaseActivity {
             if (favOnly && !favs.contains(r.s("id"))) continue;
             items.add(r);
         }
-        countView.setText(items.size() + " " + (part == null ? "entries" : Pickers.partLabel(part).toLowerCase()));
+        countView.setText(com.gpi.app.core.I18n.tr(PestListActivity.this, items.size() + " " + (part == null ? "entries" : Pickers.partLabel(part).toLowerCase())));
         adapter.notifyDataSetChanged();
     }
 

@@ -1,6 +1,8 @@
-# GPI: Pest, Disease & Weed Intelligent Management System
+# GPI Crop Protection Suite
 
-GPI is an offline crop-protection system for **Northeast Asia**: China, Korea, Japan, Taiwan, Mongolia, DPR Korea and the Russian Far East. It has three parts:
+**An offline, AI-assisted platform for integrated pest, disease and weed management in Northeast Asia**
+
+GPI is an offline crop-protection system for **Northeast Asia**
 
 - an Android app that identifies **pests, diseases and weeds**, predicts risk and plans control;
 - a low-cost **Arduino sensor network** that feeds field conditions to the app over Bluetooth;
@@ -28,7 +30,7 @@ Everything works **without internet**: the database, the AI models, the maps and
 | [`arduino/`](arduino/) | Firmware for the Nano **gateway** (HC-05 Bluetooth, RS485 Modbus master, RTC, microSD) and the **sensor node**. Includes prebuilt `.hex` files and a PC test console. | [arduino/README.md](arduino/README.md) |
 | [`pcb/`](pcb/) | Altium Designer projects for the gateway and node boards: schematics, netlists, BOMs and pin tables, all generated from `pcb/tools/boards.py`. | [pcb/README.md](pcb/README.md) |
 | [`proteus/`](proteus/) | Proteus simulation of 1 gateway + 2 nodes: firmware, parts, wiring table and test procedure. | [proteus/README.md](proteus/README.md) |
-| [`QR/`](QR/) | Public halves of the **development** licence keys. Varieties are unlocked by a QR licence. | — |
+| [`QR/`](QR/) | **GPI License Generator**, a Windows desktop app built with Electron. It issues signed QR licences as `.bmp` files, each bound to one phone's Machine ID. The folder also holds the public halves of the development keys. | [QR/README.md](QR/README.md) |
 
 ## App features
 
@@ -40,10 +42,12 @@ Everything works **without internet**: the database, the AI models, the maps and
 - **Control:** an IPM plan of biological, cultural and chemical measures. Treatments go through the stages plan → apply → evaluate, with GPS, pre-harvest interval and efficacy.
 - **Farm map:** measurements and treatments on the map, with GeoJSON export. Reports can also be exported.
 - **Sensors:** a Bluetooth gateway with up to 8 RS485 nodes, offline after pairing.
+- **Interface language:** English or Simplified Chinese (简体中文). Switch it in Settings or with the button on the Home screen. Reference texts on pests, diseases and weeds stay in English, with Chinese names shown.
+- **Licensing:** each variety is unlocked by a signed QR licence made for one phone's Machine ID. Import the `.bmp` licence file, or scan the code with the camera.
 
 ## Quick start
 
-**App:** install `apk/release/GPI-1.3.1-debug.apk`. This debug build unlocks every variety.
+**App:** install `apk/release/GPI-1.4.0-debug.apk`. This debug build unlocks every variety.
 
 To build it yourself:
 

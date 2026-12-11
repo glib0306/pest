@@ -59,7 +59,25 @@
         <activity android:name=".AlertsActivity" android:screenOrientation="portrait" />
         <activity android:name=".ReportsActivity" android:screenOrientation="portrait" />
         <activity android:name=".KnowledgeActivity" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" />
-        <activity android:name=".LicenseActivity" android:screenOrientation="portrait" />
+        <activity android:name=".LicenseActivity" android:screenOrientation="portrait" android:launchMode="singleTop" android:exported="true" android:label="GPI license import">
+            <!-- open a QR license file (.bmp from GPI QR License Generator) from a file manager or another app -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="image/bmp" />
+                <data android:mimeType="image/x-ms-bmp" />
+                <data android:mimeType="image/x-bmp" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/bmp" />
+                <data android:mimeType="image/x-ms-bmp" />
+                <data android:mimeType="image/x-bmp" />
+            </intent-filter>
+        </activity>
         <activity android:name=".ModelsActivity" android:screenOrientation="portrait" />
         <activity android:name=".DataActivity" android:screenOrientation="portrait" />
         <activity android:name=".SettingsActivity" android:screenOrientation="portrait" />

@@ -260,7 +260,10 @@ public class ScreeningActivity extends BaseActivity {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             public void onTextChanged(CharSequence s, int a, int b, int c) {}
             public void afterTextChanged(Editable s) {
-                try { set.set(Double.parseDouble(s.toString().trim())); } catch (Exception ex) { set.set(Double.NaN); }
+                double v;
+                try { v = Double.parseDouble(s.toString().trim()); } catch (Exception ex) { v = Double.NaN; }
+                // counts, samples and thresholds are finite and non-negative; anything else counts as empty
+                set.set(Double.isInfinite(v) || v < 0 ? Double.NaN : v);
             }
         });
         parent.addView(e);
@@ -280,7 +283,7 @@ public class ScreeningActivity extends BaseActivity {
             unit.setBackground(Ui.outline(Ui.WHITE, Ui.BORDER, dp(1), dp(14)));
             unit.setOnClickListener(v -> {
                 String[] units = {"per plant", "per leaf", "per hill", "per trap", "per m²", "per 10 sweeps", "per fruit", "per kg (storage)", "per larva (silkworm)"};
-                Ui.pick(this, "Sampling unit", units, i -> { o.unit = units[i]; unit.setText("Unit: " + o.unit + " ▾"); });
+                Ui.pick(this, "Sampling unit", units, i -> { o.unit = units[i]; unit.setText(com.gpi.app.core.I18n.tr(ScreeningActivity.this, "Unit: " + o.unit + " ▾")); });
             });
             c.addView(unit);
             numField(c, "Samples inspected", (double) o.sample, v -> o.sample = Double.isNaN(v) ? 0 : (int) v);
@@ -295,7 +298,7 @@ public class ScreeningActivity extends BaseActivity {
         sb.setMax(100);
         sb.setProgress((int) damage);
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s, int p, boolean u) { damage = p; dv.setText(String.format(Locale.US, "%.0f%% · %s", damage, Assessment.damageWord(damage))); }
+            public void onProgressChanged(SeekBar s, int p, boolean u) { damage = p; dv.setText(com.gpi.app.core.I18n.tr(ScreeningActivity.this, String.format(Locale.US, "%.0f%% · %s", damage, Assessment.damageWord(damage)))); }
             public void onStartTrackingTouch(SeekBar s) {}
             public void onStopTrackingTouch(SeekBar s) {}
         });
@@ -370,7 +373,7 @@ public class ScreeningActivity extends BaseActivity {
         fu.setBackground(Ui.outline(Ui.WHITE, Ui.BORDER, dp(1), dp(14)));
         fu.setOnClickListener(v -> {
             int[] days = {3, 7, 14, 21};
-            Ui.pick(this, "Schedule follow-up", new String[]{"3 days", "7 days", "14 days", "21 days"}, i -> { followDays = days[i]; fu.setText("Follow-up in " + followDays + " days ▾"); });
+            Ui.pick(this, "Schedule follow-up", new String[]{"3 days", "7 days", "14 days", "21 days"}, i -> { followDays = days[i]; fu.setText(com.gpi.app.core.I18n.tr(ScreeningActivity.this, "Follow-up in " + followDays + " days ▾")); });
         });
         s.addView(fu);
         body.addView(Ui.buttonRow(this,
@@ -428,7 +431,7 @@ public class ScreeningActivity extends BaseActivity {
                     cv.put("count", o.count);
                     cv.put("unit", o.unit);
                     cv.put("sample_size", o.sample);
-                    if (!Double.isNaN(o.threshold)) {
+                    if (!Double.isNaN(o.threshold) && o.threshold > 0) {   // same rule as compute(): 0 = no threshold
                         cv.put("threshold", o.threshold);
                         cv.put("above_threshold", o.count >= o.threshold ? 1 : 0);
                     }

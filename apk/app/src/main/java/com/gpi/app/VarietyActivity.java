@@ -64,10 +64,11 @@ public class VarietyActivity extends BaseActivity {
         LinearLayout list = Ui.card(this, body);
         list.addView(Ui.muted(this, "Information is organised by variety: resistance, risk and control advice depend on it. A variety opens after its GPI QR licence is scanned."));
         int count = 0;
+        java.util.Set<Long> licensedIds = LicenseManager.licensedVarietyIds(this, part);
         for (Row v : db.rows("SELECT * FROM varieties WHERE crop_id=? ORDER BY name", cropId)) {
             count++;
             final long vid = v.l("id");
-            boolean lic = LicenseManager.varietyLicensed(this, vid, part);
+            boolean lic = licensedIds.contains(vid);
             long nr = db.num("SELECT COUNT(*) FROM variety_reactions r JOIN pests p ON p.id=r.pest_id WHERE r.variety_id=?" + (in == null ? "" : " AND p.category IN " + in), vid);
             list.addView(Ui.divider(this));
             LinearLayout r = Ui.h(this);
@@ -78,7 +79,7 @@ public class VarietyActivity extends BaseActivity {
             mid.addView(Ui.muted(this, v.s("origin") + (v.has("notes") ? " · " + v.s("notes") : "")));
             LinearLayout ch = Ui.h(this);
             ch.addView(Ui.chip(this, v.s("variety_type"), Ui.BLUE_LIGHT, Ui.BLUE));
-            if (nr > 0) ch.addView(Ui.chip(this, "🛡 " + nr + " resistance record" + (nr == 1 ? "" : "s"), Ui.GREEN_LIGHT, Ui.GREEN));
+            if (nr > 0) ch.addView(Ui.chip(this, "🛡 " + nr + " resistance record" + (nr == 1 || com.gpi.app.core.I18n.zh(this) ? "" : "s"), Ui.GREEN_LIGHT, Ui.GREEN));
             mid.addView(ch);
             r.addView(mid, Ui.weight(1));
             r.addView(Ui.chip(this, lic ? "✓ Licensed" : BuildConfig.DEV_UNLOCK ? "🔓 Dev" : "🔒 Locked",

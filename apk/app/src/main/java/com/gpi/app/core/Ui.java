@@ -79,7 +79,7 @@ public final class Ui {
 
     public static TextView text(Context c, CharSequence s, float sp, int color, boolean bold) {
         TextView t = new TextView(c);
-        t.setText(s);
+        t.setText(I18n.tr(c, s));
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
         t.setTextColor(color);
         if (bold) t.setTypeface(sp >= 17 ? Typeface.DEFAULT_BOLD : MEDIUM);
@@ -158,7 +158,7 @@ public final class Ui {
 
     public static Button button(Context c, String s, boolean primary, View.OnClickListener l) {
         Button b = new Button(c);
-        b.setText(s);
+        b.setText(I18n.tr(c, s));
         b.setAllCaps(false);
         b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         b.setTypeface(Typeface.DEFAULT_BOLD);
@@ -291,7 +291,7 @@ public final class Ui {
 
     public static EditText edit(Context c, String hint, int inputType) {
         EditText e = new EditText(c);
-        e.setHint(hint);
+        e.setHint(I18n.tr(c, hint));
         e.setInputType(inputType);
         e.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         e.setBackground(outline(WHITE, BORDER, dp(c, 1), dp(c, 14)));
@@ -308,7 +308,7 @@ public final class Ui {
 
     /** Search box with a magnifier. */
     public static EditText search(Context c, String hint) {
-        EditText e = edit(c, "🔍  " + hint, InputType.TYPE_CLASS_TEXT);
+        EditText e = edit(c, "🔍  " + I18n.tr(c, hint), InputType.TYPE_CLASS_TEXT);
         e.setBackground(outline(WHITE, BORDER, dp(c, 1), dp(c, 40)));
         e.setElevation(dp(c, 1));
         e.setPadding(dp(c, 18), dp(c, 13), dp(c, 18), dp(c, 13));
@@ -349,10 +349,11 @@ public final class Ui {
         return r;
     }
 
-    public static void toast(Context c, String s) { Toast.makeText(c, s, Toast.LENGTH_LONG).show(); }
+    public static void toast(Context c, String s) { Toast.makeText(c, I18n.tr(c, s), Toast.LENGTH_LONG).show(); }
 
     public static void pick(Context c, String title, String[] items, OnPick cb) {
-        new AlertDialog.Builder(c).setTitle(title).setItems(items, (d, w) -> cb.pick(w)).setNegativeButton("Cancel", null).show();
+        new AlertDialog.Builder(c).setTitle(I18n.tr(c, title)).setItems(I18n.tr(c, items), (d, w) -> cb.pick(w))
+                .setNegativeButton(I18n.tr(c, "Cancel"), null).show();
     }
 
     public static void input(Context c, String title, String hint, String init, int inputType, OnText cb) {
@@ -361,18 +362,18 @@ public final class Ui {
         LinearLayout box = v(c);
         box.setPadding(dp(c, 20), dp(c, 8), dp(c, 20), 0);
         box.addView(e);
-        new AlertDialog.Builder(c).setTitle(title).setView(box)
-                .setPositiveButton("OK", (d, w) -> cb.text(e.getText().toString().trim()))
-                .setNegativeButton("Cancel", null).show();
+        new AlertDialog.Builder(c).setTitle(I18n.tr(c, title)).setView(box)
+                .setPositiveButton(I18n.tr(c, "OK"), (d, w) -> cb.text(e.getText().toString().trim()))
+                .setNegativeButton(I18n.tr(c, "Cancel"), null).show();
     }
 
     public static void confirm(Context c, String title, String msg, Runnable ok) {
-        new AlertDialog.Builder(c).setTitle(title).setMessage(msg)
-                .setPositiveButton("OK", (d, w) -> ok.run()).setNegativeButton("Cancel", null).show();
+        new AlertDialog.Builder(c).setTitle(I18n.tr(c, title)).setMessage(I18n.tr(c, msg))
+                .setPositiveButton(I18n.tr(c, "OK"), (d, w) -> ok.run()).setNegativeButton(I18n.tr(c, "Cancel"), null).show();
     }
 
     public static void info(Context c, String title, CharSequence msg) {
-        new AlertDialog.Builder(c).setTitle(title).setMessage(msg).setPositiveButton("Close", null).show();
+        new AlertDialog.Builder(c).setTitle(I18n.tr(c, title)).setMessage(I18n.tr(c, msg)).setPositiveButton(I18n.tr(c, "Close"), null).show();
     }
 
     /** Colors {background, foreground} for a risk/level word. */

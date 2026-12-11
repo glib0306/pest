@@ -5,6 +5,7 @@
 #define GPI_MAX_NODES       8          // DEC-04 (addresses 1..8)
 #define GPI_REG_COUNT       7          // DEC-05 input registers 0..6
 #define GPI_MODBUS_TIMEOUT_MS 200      // DEC-05
+#define GPI_FRAME_GAP_US    4000UL     // Modbus RTU: >= 3.5 character times of bus silence before a request
 #define GPI_POLL_DEFAULT_S  60         // DEC-07 (10..3600, set from the app)
 #define GPI_HB_MS           10000UL    // DEC-11 heartbeat
 #define GPI_LOG_MS          300000UL   // DEC-07 microSD log every 5 min
@@ -20,6 +21,9 @@
 // Options
 #ifndef GPI_USE_SD
 #define GPI_USE_SD          1          // microSD logging + get_hist
+#endif
+#ifndef GPI_USE_WDT
+#define GPI_USE_WDT         1          // 8 s watchdog: restarts the gateway if it hangs (I2C, SD, ...)
 #endif
 #ifndef GPI_USE_BH1750
 #define GPI_USE_BH1750      0          // optional BH1750 lux sensor on I2C (sends "X" = lux)

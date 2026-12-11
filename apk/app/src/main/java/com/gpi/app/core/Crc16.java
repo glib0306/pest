@@ -15,7 +15,12 @@ public final class Crc16 {
         return crc;
     }
 
+    private static final Charset ASCII = Charset.forName("US-ASCII");
+    private static final char[] HEX = "0123456789ABCDEF".toCharArray();
+
+    /** Four upper-case hex digits (called for every Bluetooth line, so no String.format). */
     public static String hex(String s) {
-        return String.format("%04X", of(s.getBytes(Charset.forName("US-ASCII"))));
+        int c = of(s.getBytes(ASCII));
+        return new String(new char[]{HEX[(c >> 12) & 15], HEX[(c >> 8) & 15], HEX[(c >> 4) & 15], HEX[c & 15]});
     }
 }

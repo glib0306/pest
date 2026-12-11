@@ -8,6 +8,7 @@ import com.gpi.app.bt.GatewayLink;
 import com.gpi.app.core.BaseActivity;
 import com.gpi.app.core.Crypto;
 import com.gpi.app.core.Db;
+import com.gpi.app.core.I18n;
 import com.gpi.app.core.Prefs;
 import com.gpi.app.core.Ui;
 
@@ -45,7 +46,10 @@ public class SettingsActivity extends BaseActivity {
         r.addView(Ui.text(this, "🌍 Region", 16, Ui.TEXT, true));
         r.addView(Ui.row(this, null, "Country / jurisdiction", Prefs.country(this).isEmpty() ? "Not set" : Prefs.country(this), "›", v -> text("country", "Country (as in national registration package)", Prefs.country(this))));
         r.addView(Ui.kv(this, "Units", "Metric (°C, %, ha). Values are stored in metric."));
-        r.addView(Ui.kv(this, "Language", "English. Translation packs can be added offline."));
+        r.addView(Ui.row(this, null, "Language / 语言", I18n.zh(this) ? "简体中文" : "English", "›", v ->
+                Ui.pick(this, "Language / 语言", new String[]{"English", "简体中文"}, i -> switchLanguage(i == 0 ? I18n.EN : I18n.ZH))));
+        if (I18n.zh(this))
+            r.addView(Ui.muted(this, "Pest, disease and weed reference texts stay in English; Chinese names are shown with each record."));
 
         LinearLayout a = Ui.card(this, body);
         a.addView(Ui.text(this, "🔔 Sensor alert thresholds", 16, Ui.TEXT, true));

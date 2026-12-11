@@ -23,6 +23,7 @@
  */
 #include "config.h"
 #include <EEPROM.h>
+#include <avr/wdt.h>
 #include <Wire.h>
 #include <AltSoftSerial.h>
 #include <DHT.h>
@@ -60,11 +61,26 @@ uint16_t serialNo;
 uint16_t seqNo = 1;
 uint16_t pollSec = GPI_POLL_DEFAULT_S;
 uint32_t lastPoll = 0, lastHb = 0, lastLog = 0, lastDht = 0, lastBlink = 0;
-bool rtcOk = false, sdOk = false;
+bool rtcPresent = false, rtcOk = false, sdOk = false;
 uint8_t cycle = 0;
+uint32_t lastBusUs = 0;                 // last RS485 activity (for the 3.5-character gap)
+
+// scan_nodes and get_hist are long: they are acknowledged at once and run from loop(), never from inside
+// pollAll(), so commands can be serviced while the bus is being polled without re-entering it
+bool scanPending = false, histPending = false;
+uint32_t histFrom = 0;
 
 char rx[GPI_RX_MAX + 2];                // phone commands are short (< 64 bytes)
 uint8_t rxLen = 0;
+bool rxDrop = false;                    // an over-long line is being skipped up to its '\n'
+
+static void serviceBt();
+
+static inline void feedWdt() {
+#if GPI_USE_WDT
+  wdt_reset();
+#endif
+}
 char tx[GPI_LINE_MAX + 2];
 #if GPI_USE_BH1750
 int32_t luxNow = -1;
@@ -74,6 +90,8 @@ int32_t luxNow = -1;
 // ===================================================================================== JSON lines
 // Builds tx = body + ,"c":"XXXX"}\n where XXXX = CRC-16/CCITT-FALSE over the body (DEC-11).
 static void sendBody(uint8_t len) {
+  const uint8_t maxBody = GPI_LINE_MAX - 13;                      // room for ,"c":"XXXX"}\n
+  if (len > maxBody) len = maxBody;                               // never write past tx (cannot happen today)
   uint16_t crc = crc16ccitt((const uint8_t *)tx, len);
   len += snprintf_P(tx + len, sizeof(tx) - len, PSTR(",\"c\":\"%04X\"}\n"), crc);
   bt.write((const uint8_t *)tx, len);
@@ -81,7 +99,9 @@ static void sendBody(uint8_t len) {
 
 static uint32_t nowTs() {
   if (!rtcOk) return 0;           // 0 = clock unknown: the app stamps the reading with phone time
-  return rtc.now().unixtime();
+  uint32_t t = rtc.now().unixtime();
+  if (t < 1600000000UL || t > 4102444800UL) { rtcOk = false; return 0; }   // RTC lost or I2C failure
+  return t;
 }
 
 static uint16_t gatewayStatus() {
@@ -96,12 +116,14 @@ static uint16_t gatewayStatus() {
 
 static void sendReading(uint8_t n, uint32_t ts, const Node &d, bool hist) {
   uint8_t len;
+  // live gateway readings carry the current gateway status; logged ones keep the status stored with them
+  uint16_t st = (n == 0 && !hist) ? gatewayStatus() : d.st;
   if (d.st & ST_DHT)
     len = snprintf_P(tx, sizeof(tx), PSTR("{\"t\":\"rd\",\"q\":%u,\"n\":%u,\"ts\":%lu,\"S\":%d,\"L\":%d,\"st\":%u"),
-                     seqNo++, n, ts, d.S, d.L, n == 0 ? gatewayStatus() : d.st);
+                     seqNo++, n, ts, d.S, d.L, st);
   else
     len = snprintf_P(tx, sizeof(tx), PSTR("{\"t\":\"rd\",\"q\":%u,\"n\":%u,\"ts\":%lu,\"T\":%d,\"H\":%d,\"S\":%d,\"L\":%d,\"st\":%u"),
-                     seqNo++, n, ts, d.T, d.H, d.S, d.L, n == 0 ? gatewayStatus() : d.st);
+                     seqNo++, n, ts, d.T, d.H, d.S, d.L, st);
 #if GPI_USE_BH1750
   if (n == 0 && !hist && luxNow >= 0) len += snprintf_P(tx + len, sizeof(tx) - len, PSTR(",\"X\":%ld"), luxNow);
 #endif
@@ -184,7 +206,13 @@ static bool pollNode(uint8_t a) {
   uint16_t c = crc16modbus(req, 6);
   req[6] = c & 0xFF; req[7] = c >> 8;
   for (uint8_t attempt = 0; attempt < 3; attempt++) {             // 3 tries x 200 ms (DEC-05)
-    while (Serial.available()) Serial.read();
+    feedWdt();
+    // Modbus RTU needs 3.5 characters of silence before a request; without it the previous node's answer
+    // and this request run together into one frame at the receivers and the first try is lost
+    while (Serial.available()) { Serial.read(); lastBusUs = micros(); }
+    while (micros() - lastBusUs < GPI_FRAME_GAP_US) {
+      if (Serial.available()) { Serial.read(); lastBusUs = micros(); }
+    }
     rs485Tx(true);
     Serial.write(req, 8);
     Serial.flush();                                               // wait for the last stop bit
@@ -193,11 +221,15 @@ static bool pollNode(uint8_t a) {
     uint8_t n = 0;
     uint32_t t0 = millis();
     while (millis() - t0 < GPI_MODBUS_TIMEOUT_MS && n < sizeof(resp)) {
-      if (Serial.available()) resp[n++] = Serial.read();
+      if (Serial.available()) {
+        resp[n++] = Serial.read();
+        if (n == 5 && (resp[1] & 0x80)) break;                    // exception answer: no need to wait it out
+      }
+      serviceBt();                                                // phone commands keep flowing while we wait
     }
+    lastBusUs = micros();
     if (n == sizeof(resp) && resp[0] == a && resp[1] == 0x04 && resp[2] == 2 * GPI_REG_COUNT) {
-      uint16_t rc = crc16modbus(resp, n - 2);
-      if ((rc & 0xFF) == resp[n - 2] && (rc >> 8) == resp[n - 1]) {
+      if (crc16modbusOk(resp, n)) {
         Node &d = nodes[a];
         d.T = (int16_t)((resp[3] << 8) | resp[4]);
         d.H = (int16_t)((resp[5] << 8) | resp[6]);
@@ -245,8 +277,14 @@ static void dayFile(char *name, uint32_t ts) {
 }
 
 static void logAll() {
-  if (!sdOk || !rtcOk) return;
   uint32_t ts = nowTs();
+  if (!rtcOk) return;
+  if (!sdOk) {                                                    // card removed or failed: try again every log
+    SD.end();                                                     // interval, so a re-inserted card resumes logging
+    sdOk = SD.begin(PIN_SD_CS);
+    feedWdt();
+    if (!sdOk) return;
+  }
   char name[13];
   dayFile(name, ts);
   File f = SD.open(name, FILE_WRITE);
@@ -264,17 +302,20 @@ static void logAll() {
 
 // Sends logged readings newer than 'from' (at most GPI_HIST_MAX lines per request, newest days last).
 static void sendHistory(uint32_t from) {
-  if (!sdOk || !rtcOk) return;
   uint32_t now = nowTs();
-  if (from + GPI_HIST_DAYS * 86400UL < now) from = now - GPI_HIST_DAYS * 86400UL;
+  if (!sdOk || !rtcOk) return;
+  if (from < now - GPI_HIST_DAYS * 86400UL) from = now - GPI_HIST_DAYS * 86400UL;   // no overflow for a huge 'from'
+  rxLen = 0;                                                      // rx is reused below: drop any partial command
   uint16_t sent = 0;
   char name[13];
   char *line = rx;                                                // the command is already parsed: reuse its buffer
   for (uint32_t day = from - (from % 86400UL); day <= now && sent < GPI_HIST_MAX; day += 86400UL) {
     dayFile(name, day);
+    feedWdt();
     File f = SD.open(name, FILE_READ);
     if (!f) continue;
     while (f.available() && sent < GPI_HIST_MAX) {
+      feedWdt();                                                  // 500 lines at 9600 baud take about a minute
       uint8_t n = f.readBytesUntil('\n', line, GPI_RX_MAX);
       line[n] = 0;
       static Node d;
@@ -288,6 +329,7 @@ static void sendHistory(uint32_t from) {
     }
     f.close();
   }
+  rxLen = 0;
 }
 #endif
 
@@ -322,11 +364,12 @@ static void handleLine(char *line) {
 
   if (isType(line, PSTR("info"))) { sendInfo(); sendAck(q, true, 0); }
   else if (isType(line, PSTR("set_time"))) {
-    if (jsonNum(line, PSTR("\"ts\":"), v) && v > 1600000000UL) {
+    if (!rtcPresent) rtcPresent = rtc.begin();                    // module plugged in after power-up?
+    if (rtcPresent && jsonNum(line, PSTR("\"ts\":"), v) && v > 1600000000UL) {
       rtc.adjust(DateTime(v));
       rtcOk = true;
       sendAck(q, true, 0);
-    } else sendAck(q, false, 3);
+    } else sendAck(q, false, 3);                                  // bad time or no RTC: rtc stays 0 in info
   }
   else if (isType(line, PSTR("set_interval"))) {
     if (jsonNum(line, PSTR("\"s\":"), v) && v >= 10 && v <= 3600) {
@@ -335,13 +378,12 @@ static void handleLine(char *line) {
       sendAck(q, true, 0);
     } else sendAck(q, false, 3);
   }
-  else if (isType(line, PSTR("scan_nodes"))) { sendAck(q, true, 0); pollAll(true); lastPoll = millis(); }
+  else if (isType(line, PSTR("scan_nodes"))) { sendAck(q, true, 0); scanPending = true; }
   else if (isType(line, PSTR("get_hist"))) {
     if (!jsonNum(line, PSTR("\"from\":"), v)) v = 0;
     sendAck(q, true, 0);
-#if GPI_USE_SD
-    sendHistory(v);
-#endif
+    histFrom = v;
+    histPending = true;
   }
   else sendAck(q, false, 4);                                      // unknown command
 }
@@ -351,17 +393,20 @@ static void serviceBt() {
     char ch = bt.read();
     if (ch == '\n') {
       rx[rxLen] = 0;
-      if (rxLen > 0) handleLine(rx);
+      if (rxLen > 0 && !rxDrop) handleLine(rx);
       rxLen = 0;
-    } else if (ch != '\r') {
+      rxDrop = false;
+    } else if (ch != '\r' && !rxDrop) {
       if (rxLen < GPI_RX_MAX) rx[rxLen++] = ch;
-      else rxLen = 0;                                             // too long: drop the line
+      else { rxLen = 0; rxDrop = true; }                          // too long: skip the rest of this line
     }
   }
 }
 
 // ===================================================================================== setup/loop
 void setup() {
+  MCUSR = 0;
+  wdt_disable();                                                  // in case a watchdog reset brought us here
   pinMode(PIN_LED, OUTPUT);
   pinMode(PIN_DE, OUTPUT);
   rs485Tx(false);
@@ -369,6 +414,7 @@ void setup() {
   bt.begin(GPI_BT_BAUD);
   dht.begin();
   Wire.begin();
+  Wire.setWireTimeout(25000, true);                               // a stuck I2C bus (RTC/BH1750) must not hang us
 
   EEPROM.get(GPI_EE_SERIAL, serialNo);
   if (serialNo == 0xFFFF || serialNo == 0) {                      // first boot: make a serial number
@@ -379,7 +425,8 @@ void setup() {
   EEPROM.get(GPI_EE_INTERVAL, pollSec);
   if (pollSec < 10 || pollSec > 3600) pollSec = GPI_POLL_DEFAULT_S;
 
-  rtcOk = rtc.begin() && !rtc.lostPower();
+  rtcPresent = rtc.begin();
+  rtcOk = rtcPresent && !rtc.lostPower();
 #if GPI_USE_SD
   sdOk = SD.begin(PIN_SD_CS);
 #endif
@@ -391,10 +438,21 @@ void setup() {
   sendInfo();
   pollAll(true);                                                  // find the nodes at power-up
   lastPoll = lastHb = lastLog = millis();
+#if GPI_USE_WDT
+  wdt_enable(WDTO_8S);                                            // longest step: one node, 3 x 200 ms; SD init <= 2 s
+#endif
 }
 
 void loop() {
+  feedWdt();
   serviceBt();
+  if (scanPending) { scanPending = false; pollAll(true); lastPoll = millis(); }
+  if (histPending) {
+    histPending = false;
+#if GPI_USE_SD
+    sendHistory(histFrom);
+#endif
+  }
   uint32_t now = millis();
   if (now - lastPoll >= (uint32_t)pollSec * 1000UL) { lastPoll = now; pollAll(false); }
   if (now - lastHb >= GPI_HB_MS) { lastHb = now; sendHeartbeat(); }

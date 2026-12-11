@@ -75,6 +75,7 @@ public class CropDetailActivity extends BaseActivity {
             case 1: {
                 c.addView(Ui.muted(this, "Species, cultivars, hybrids, inbred lines, strains and races are kept distinct. Catalog IDs are shared with GPI License Studio."));
                 boolean gateOk = LicenseManager.effectiveAllowed(this, LicenseManager.M_VARIETY);
+                java.util.Set<Long> licensedIds = LicenseManager.licensedVarietyIds(this, null);
                 for (Row v : db.rows("SELECT * FROM varieties WHERE crop_id=? ORDER BY name", id)) {
                     c.addView(Ui.divider(this));
                     LinearLayout r = Ui.h(this);
@@ -86,7 +87,7 @@ public class CropDetailActivity extends BaseActivity {
                     ch.addView(Ui.chip(this, v.has("catalog_id") ? "ID " + v.s("catalog_id") : "user record", Ui.GREY_LIGHT, Ui.MUTED));
                     mid.addView(ch);
                     r.addView(mid, Ui.weight(1));
-                    boolean lic = LicenseManager.varietyLicensed(this, v.l("id"));
+                    boolean lic = licensedIds.contains(v.l("id"));
                     r.addView(Ui.chip(this, lic ? "✓ Licensed" : "Not licensed", lic ? Ui.GREEN_LIGHT : Ui.GREY_LIGHT, lic ? Ui.GREEN : Ui.MUTED));
                     c.addView(r);
                 }

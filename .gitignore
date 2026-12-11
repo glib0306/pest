@@ -4,6 +4,11 @@ QR/dev-keys/*private*
 *.jks
 *.keystore
 
+# QR license generator: dependencies, packaged app (>100 MB, rebuild with npm run pack), issued licenses (customer data)
+node_modules/
+QR/*-win32-x64/
+QR/output/
+
 # local / IDE
 .claude/
 local.properties

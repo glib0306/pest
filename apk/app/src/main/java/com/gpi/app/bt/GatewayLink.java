@@ -53,7 +53,7 @@ public final class GatewayLink {
     private volatile OutputStream out;
     private volatile String deviceName = "", deviceAddr = "", lastError = "";
     private volatile long gatewayId = -1, lastRx = 0;
-    private int seq = 1;
+    private final java.util.concurrent.atomic.AtomicInteger seq = new java.util.concurrent.atomic.AtomicInteger(1);   // send() runs on UI and link threads
     public volatile int rxLines = 0, crcErrors = 0;
 
     public static synchronized GatewayLink get(Context c) {
@@ -149,7 +149,7 @@ public final class GatewayLink {
     public void send(String type, JSONObject extra) {
         try {
             JSONObject o = extra == null ? new JSONObject() : new JSONObject(extra.toString());
-            o.put("q", seq++);
+            o.put("q", seq.getAndIncrement());
             String body = "{\"t\":\"" + type + "\"";
             String rest = o.toString();
             if (rest.length() > 2) body += "," + rest.substring(1, rest.length() - 1);
@@ -178,18 +178,24 @@ public final class GatewayLink {
             lastRx = System.currentTimeMillis();
             String t = o.optString("t");
             Db db = Db.get(app);
-            if (gatewayId > 0) db.exec("UPDATE sensor_gateways SET last_seen=? WHERE id=?", lastRx, gatewayId);
-            switch (t) {
-                case "rd": storeReading(o); break;
-                case "ns": nodeStatus(o); break;
-                case "info":
-                    if (gatewayId > 0) db.exec("UPDATE sensor_gateways SET serial=?, firmware=? WHERE id=?", o.optString("gw"), o.optString("fw"), gatewayId);
-                    break;
-                case "err":
-                    db.alert("Warning", "Gateway " + deviceName, "Gateway error", o.optString("m", "Error code " + o.optInt("e")));
-                    break;
-                default: break;
-            }
+            // all writes of one line in one transaction: one commit instead of up to five (history sync sends many lines)
+            SQLiteDatabase w = db.w();
+            w.beginTransaction();
+            try {
+                if (gatewayId > 0) db.exec("UPDATE sensor_gateways SET last_seen=? WHERE id=?", lastRx, gatewayId);
+                switch (t) {
+                    case "rd": storeReading(o); break;
+                    case "ns": nodeStatus(o); break;
+                    case "info":
+                        if (gatewayId > 0) db.exec("UPDATE sensor_gateways SET serial=?, firmware=? WHERE id=?", o.optString("gw"), o.optString("fw"), gatewayId);
+                        break;
+                    case "err":
+                        db.alert("Warning", "Gateway " + deviceName, "Gateway error", o.optString("m", "Error code " + o.optInt("e")));
+                        break;
+                    default: break;
+                }
+                w.setTransactionSuccessful();
+            } finally { w.endTransaction(); }
             emit(t, o);
         } catch (Exception e) {
             crcErrors++;
@@ -240,8 +246,18 @@ public final class GatewayLink {
         Double temp = null, rh = null, soil = null;
         if (o.has("T") && (st & Calib.ST_DHT) == 0) { temp = o.optInt("T") / 10.0 + cal.tempOffset; v.put("temp_c", temp); }
         if (o.has("H") && (st & Calib.ST_DHT) == 0) { rh = Math.min(100, Math.max(0, o.optInt("H") / 10.0 + cal.rhOffset)); v.put("rh", rh); }
-        if (o.has("S")) { int raw = o.optInt("S"); v.put("soil_raw", raw); soil = Calib.soilPct(cal, raw); v.put("soil_pct", soil); }
-        if (o.has("L")) { int raw = o.optInt("L"); v.put("light_raw", raw); v.put("light_idx", Calib.lightIndex(raw)); }
+        // raw values are always kept; derived values only when the firmware reports the sensor as healthy
+        if (o.has("S")) {
+            int raw = o.optInt("S");
+            v.put("soil_raw", raw);
+            double p = (st & Calib.ST_SOIL) == 0 ? Calib.soilPct(cal, raw) : Double.NaN;
+            if (!Double.isNaN(p)) { soil = p; v.put("soil_pct", p); }
+        }
+        if (o.has("L")) {
+            int raw = o.optInt("L");
+            v.put("light_raw", raw);
+            if ((st & Calib.ST_LDR) == 0) v.put("light_idx", Calib.lightIndex(raw));
+        }
         v.put("status_bits", st);
         v.put("received_at", now);
         db.w().insertWithOnConflict("sensor_readings", null, v, SQLiteDatabase.CONFLICT_IGNORE);

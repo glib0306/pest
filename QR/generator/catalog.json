@@ -1,0 +1,2803 @@
+{
+ "source": "apk seed crops.json",
+ "crops": [
+  {
+   "code": "barley",
+   "cat": "crop",
+   "name": "Barley",
+   "varieties": [
+    {
+     "id": 4101,
+     "name": "Haruna Nijo",
+     "kind": "cultivar"
+    },
+    {
+     "id": 4102,
+     "name": "Sachiho Golden",
+     "kind": "cultivar"
+    },
+    {
+     "id": 4103,
+     "name": "Saessalbori",
+     "kind": "cultivar"
+    },
+    {
+     "id": 4104,
+     "name": "Huinchalssalbori",
+     "kind": "cultivar"
+    },
+    {
+     "id": 4105,
+     "name": "Zangqing 2000",
+     "kind": "cultivar"
+    },
+    {
+     "id": 4106,
+     "name": "Zangqing 320",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "cassava",
+   "cat": "crop",
+   "name": "Cassava",
+   "varieties": [
+    {
+     "id": 28003,
+     "name": "Kasetsart 50 (KU 50)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 28101,
+     "name": "Huanan 205 (SC205)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 28102,
+     "name": "Huanan 5 (SC5)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 28103,
+     "name": "Huanan 8 (SC8)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 28104,
+     "name": "Guire 4",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "coffee",
+   "cat": "crop",
+   "name": "Coffee",
+   "varieties": [
+    {
+     "id": 35008,
+     "name": "Typica",
+     "kind": "cultivar"
+    },
+    {
+     "id": 35101,
+     "name": "Catimor (CIFC 7963)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 35102,
+     "name": "Bourbon",
+     "kind": "cultivar"
+    },
+    {
+     "id": 35103,
+     "name": "S288",
+     "kind": "cultivar"
+    },
+    {
+     "id": 35104,
+     "name": "Robusta (Coffea canephora)",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "beans",
+   "cat": "crop",
+   "name": "Common bean",
+   "varieties": [
+    {
+     "id": 32101,
+     "name": "Taisho Kintoki",
+     "kind": "cultivar"
+    },
+    {
+     "id": 32102,
+     "name": "Fukushiro Kintoki",
+     "kind": "cultivar"
+    },
+    {
+     "id": 32103,
+     "name": "Otebo",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 32104,
+     "name": "Toramame",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 32105,
+     "name": "Kentucky Wonder",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "cotton",
+   "cat": "crop",
+   "name": "Cotton",
+   "varieties": [
+    {
+     "id": 6001,
+     "name": "TM-1",
+     "kind": "genetic standard line"
+    },
+    {
+     "id": 6101,
+     "name": "Zhongmiansuo 12 (CCRI 12)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 6102,
+     "name": "Zhongmiansuo 41 (CCRI 41)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 6103,
+     "name": "GK12 (Guokang 12)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 6104,
+     "name": "Lumianyan 28",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "groundnut",
+   "cat": "crop",
+   "name": "Groundnut",
+   "varieties": [
+    {
+     "id": 30101,
+     "name": "Yuanza 9102",
+     "kind": "cultivar"
+    },
+    {
+     "id": 30102,
+     "name": "Xuzhou 68-4",
+     "kind": "cultivar"
+    },
+    {
+     "id": 30103,
+     "name": "Huayu 22",
+     "kind": "cultivar"
+    },
+    {
+     "id": 30104,
+     "name": "Chibahandachi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 30105,
+     "name": "Nakateyutaka",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "maize",
+   "cat": "crop",
+   "name": "Maize",
+   "varieties": [
+    {
+     "id": 3001,
+     "name": "B73",
+     "kind": "inbred line"
+    },
+    {
+     "id": 3002,
+     "name": "Mo17",
+     "kind": "inbred line"
+    },
+    {
+     "id": 3101,
+     "name": "Zhengdan 958",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 3102,
+     "name": "Xianyu 335",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 3103,
+     "name": "Denghai 605",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 3104,
+     "name": "Jingke 968",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 3105,
+     "name": "Zhongdan 2",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 3106,
+     "name": "Ilmichal",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 3107,
+     "name": "Mibaek 2",
+     "kind": "F1 hybrid"
+    }
+   ]
+  },
+  {
+   "code": "potato",
+   "cat": "crop",
+   "name": "Potato",
+   "varieties": [
+    {
+     "id": 27001,
+     "name": "Russet Burbank",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27003,
+     "name": "Shepody",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27009,
+     "name": "Atlantic",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27101,
+     "name": "Danshaku (Irish Cobbler)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27102,
+     "name": "May Queen",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27103,
+     "name": "Kitaakari",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27104,
+     "name": "Konafubuki",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27105,
+     "name": "Toyoshiro",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27106,
+     "name": "Superior (Sumi)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27107,
+     "name": "Dejima",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27108,
+     "name": "Zhongshu 3",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27109,
+     "name": "Kexin 1",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27110,
+     "name": "Favorita (Feiwuruita)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 27111,
+     "name": "Qingshu 9",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "rapeseed",
+   "cat": "crop",
+   "name": "Rapeseed (canola)",
+   "varieties": [
+    {
+     "id": 38002,
+     "name": "Westar",
+     "kind": "cultivar"
+    },
+    {
+     "id": 38004,
+     "name": "Zhongshuang 11",
+     "kind": "cultivar"
+    },
+    {
+     "id": 38101,
+     "name": "Zhongyou 821",
+     "kind": "cultivar"
+    },
+    {
+     "id": 38102,
+     "name": "Huashuang 5R",
+     "kind": "cultivar"
+    },
+    {
+     "id": 38103,
+     "name": "Huayouza 62R",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 38104,
+     "name": "Kizakinonatane",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "rice",
+   "cat": "crop",
+   "name": "Rice",
+   "varieties": [
+    {
+     "id": 1004,
+     "name": "Nipponbare",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1005,
+     "name": "Koshihikari",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1011,
+     "name": "TN1 (Taichung Native 1)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1012,
+     "name": "Mudgo",
+     "kind": "landrace"
+    },
+    {
+     "id": 1101,
+     "name": "Hitomebore",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1102,
+     "name": "Nanatsuboshi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1103,
+     "name": "Akitakomachi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1104,
+     "name": "Hinohikari",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1105,
+     "name": "Koshihikari BL",
+     "kind": "multiline"
+    },
+    {
+     "id": 1106,
+     "name": "Sindongjin (Shindongjin)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1107,
+     "name": "Ilmi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1108,
+     "name": "Samkwang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1109,
+     "name": "Chucheong (Akibare)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1110,
+     "name": "Anmi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1111,
+     "name": "Cheongcheong",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1112,
+     "name": "Gaya",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1113,
+     "name": "Shanyou 63",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 1114,
+     "name": "Liangyoupeijiu",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 1115,
+     "name": "Y Liangyou 2",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 1116,
+     "name": "Nanjing 9108",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1117,
+     "name": "Huanghuazhan",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1118,
+     "name": "Daohuaxiang 2 (Wuyoudao 4)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1119,
+     "name": "Longjing 31",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1120,
+     "name": "Gumei 4",
+     "kind": "cultivar"
+    },
+    {
+     "id": 1121,
+     "name": "Digu",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "sorghum",
+   "cat": "crop",
+   "name": "Sorghum",
+   "varieties": [
+    {
+     "id": 8001,
+     "name": "BTx623",
+     "kind": "inbred line"
+    },
+    {
+     "id": 8101,
+     "name": "Hongyingzi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 8102,
+     "name": "Jinza 12",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 8103,
+     "name": "Liaoza 19",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 8104,
+     "name": "Liaoza 52",
+     "kind": "F1 hybrid"
+    }
+   ]
+  },
+  {
+   "code": "soybean",
+   "cat": "crop",
+   "name": "Soybean",
+   "varieties": [
+    {
+     "id": 5004,
+     "name": "Enrei",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5005,
+     "name": "Zhonghuang 13",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5101,
+     "name": "Heihe 43",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5102,
+     "name": "Kefeng 1",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5103,
+     "name": "Qihuang 1",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5104,
+     "name": "Nannong 1138-2",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5105,
+     "name": "Dabaima",
+     "kind": "landrace"
+    },
+    {
+     "id": 5106,
+     "name": "Peking",
+     "kind": "landrace"
+    },
+    {
+     "id": 5107,
+     "name": "Daewon",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5108,
+     "name": "Taekwang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5109,
+     "name": "Fukuyutaka",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5110,
+     "name": "Yukihomare",
+     "kind": "cultivar"
+    },
+    {
+     "id": 5111,
+     "name": "Komata (PI 200492)",
+     "kind": "landrace"
+    },
+    {
+     "id": 5112,
+     "name": "Hyuuga (PI 506764)",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "sugarcane",
+   "cat": "crop",
+   "name": "Sugarcane",
+   "varieties": [
+    {
+     "id": 7101,
+     "name": "ROC22 (Xintaitang 22)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 7102,
+     "name": "ROC16",
+     "kind": "cultivar"
+    },
+    {
+     "id": 7103,
+     "name": "ROC10",
+     "kind": "cultivar"
+    },
+    {
+     "id": 7104,
+     "name": "Guitang 42 (GT42)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 7105,
+     "name": "Liucheng 05-136",
+     "kind": "cultivar"
+    },
+    {
+     "id": 7106,
+     "name": "Yuetang 93-159",
+     "kind": "cultivar"
+    },
+    {
+     "id": 7107,
+     "name": "Yunzhe 05-51",
+     "kind": "cultivar"
+    },
+    {
+     "id": 7108,
+     "name": "NiF8",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "sunflower",
+   "cat": "crop",
+   "name": "Sunflower",
+   "varieties": [
+    {
+     "id": 39001,
+     "name": "Peredovik",
+     "kind": "open-pollinated variety"
+    },
+    {
+     "id": 39004,
+     "name": "Mammoth Russian",
+     "kind": "cultivar"
+    },
+    {
+     "id": 39101,
+     "name": "LD5009",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 39102,
+     "name": "SH363",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 39103,
+     "name": "Sanrui 3",
+     "kind": "F1 hybrid"
+    }
+   ]
+  },
+  {
+   "code": "sweetpotato",
+   "cat": "crop",
+   "name": "Sweetpotato",
+   "varieties": [
+    {
+     "id": 29101,
+     "name": "Beniharuka",
+     "kind": "cultivar"
+    },
+    {
+     "id": 29102,
+     "name": "Beniazuma",
+     "kind": "cultivar"
+    },
+    {
+     "id": 29103,
+     "name": "Kokei 14",
+     "kind": "cultivar"
+    },
+    {
+     "id": 29104,
+     "name": "Hogammi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 29105,
+     "name": "Pungwonmi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 29106,
+     "name": "Jinyulmi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 29107,
+     "name": "Xushu 18",
+     "kind": "cultivar"
+    },
+    {
+     "id": 29108,
+     "name": "Shangshu 19",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "tea",
+   "cat": "crop",
+   "name": "Tea",
+   "varieties": [
+    {
+     "id": 37002,
+     "name": "Yabukita",
+     "kind": "cultivar"
+    },
+    {
+     "id": 37003,
+     "name": "Longjing 43",
+     "kind": "cultivar"
+    },
+    {
+     "id": 37004,
+     "name": "Tieguanyin",
+     "kind": "cultivar"
+    },
+    {
+     "id": 37101,
+     "name": "Fuding Dabaicha",
+     "kind": "clone"
+    },
+    {
+     "id": 37102,
+     "name": "Zhongcha 108",
+     "kind": "clone"
+    },
+    {
+     "id": 37103,
+     "name": "Yunkang 10",
+     "kind": "clone"
+    },
+    {
+     "id": 37104,
+     "name": "Saemidori",
+     "kind": "clone"
+    },
+    {
+     "id": 37105,
+     "name": "Okumidori",
+     "kind": "clone"
+    },
+    {
+     "id": 37106,
+     "name": "Sayamakaori",
+     "kind": "clone"
+    }
+   ]
+  },
+  {
+   "code": "tobacco",
+   "cat": "crop",
+   "name": "Tobacco",
+   "varieties": [
+    {
+     "id": 40001,
+     "name": "K 326",
+     "kind": "cultivar"
+    },
+    {
+     "id": 40101,
+     "name": "Yunyan 87",
+     "kind": "cultivar"
+    },
+    {
+     "id": 40102,
+     "name": "Yunyan 85",
+     "kind": "cultivar"
+    },
+    {
+     "id": 40103,
+     "name": "Honghuadajinyuan (Hongda)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 40104,
+     "name": "Zhongyan 100",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "wheat",
+   "cat": "crop",
+   "name": "Wheat",
+   "varieties": [
+    {
+     "id": 2001,
+     "name": "Chinese Spring",
+     "kind": "landrace"
+    },
+    {
+     "id": 2002,
+     "name": "Norin 10",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2101,
+     "name": "Jimai 22",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2102,
+     "name": "Bainong AK58 (Aikang 58)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2103,
+     "name": "Bainong 207",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2104,
+     "name": "Zhoumai 18",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2105,
+     "name": "Yangmai 158",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2106,
+     "name": "Sumai 3",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2107,
+     "name": "Ning 7840",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2108,
+     "name": "Wangshuibai",
+     "kind": "landrace"
+    },
+    {
+     "id": 2109,
+     "name": "Mingxian 169",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2110,
+     "name": "Nobeokabozu-komugi",
+     "kind": "landrace"
+    },
+    {
+     "id": 2111,
+     "name": "Keumkang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2112,
+     "name": "Jokyung",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2113,
+     "name": "Kitahonami",
+     "kind": "cultivar"
+    },
+    {
+     "id": 2114,
+     "name": "Haruyokoi",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "jasmine",
+   "cat": "flower",
+   "name": "Arabian jasmine",
+   "varieties": [
+    {
+     "id": 76003,
+     "name": "Grand Duke of Tuscany",
+     "kind": "cultivar"
+    },
+    {
+     "id": 76004,
+     "name": "Maid of Orleans",
+     "kind": "cultivar"
+    },
+    {
+     "id": 76101,
+     "name": "Shuangban (double-petal) jasmine",
+     "kind": "cultivar group"
+    }
+   ]
+  },
+  {
+   "code": "carnation",
+   "cat": "flower",
+   "name": "Carnation",
+   "varieties": [
+    {
+     "id": 70001,
+     "name": "William Sim",
+     "kind": "cultivar"
+    },
+    {
+     "id": 70004,
+     "name": "Novada",
+     "kind": "cultivar"
+    },
+    {
+     "id": 70101,
+     "name": "Karen Rouge",
+     "kind": "cultivar"
+    },
+    {
+     "id": 70102,
+     "name": "Master",
+     "kind": "cultivar"
+    },
+    {
+     "id": 70103,
+     "name": "Barbara",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "chrysanthemum",
+   "cat": "flower",
+   "name": "Chrysanthemum",
+   "varieties": [
+    {
+     "id": 69001,
+     "name": "Reagan",
+     "kind": "cultivar"
+    },
+    {
+     "id": 69002,
+     "name": "Zembla",
+     "kind": "cultivar"
+    },
+    {
+     "id": 69003,
+     "name": "Jimba (Jinba)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 69004,
+     "name": "Shuho-no-chikara",
+     "kind": "cultivar"
+    },
+    {
+     "id": 69101,
+     "name": "Baekma",
+     "kind": "cultivar"
+    },
+    {
+     "id": 69102,
+     "name": "Southern Pegasus",
+     "kind": "cultivar"
+    },
+    {
+     "id": 69103,
+     "name": "Hangbaiju",
+     "kind": "landrace"
+    },
+    {
+     "id": 69104,
+     "name": "Gongju",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "gerbera",
+   "cat": "flower",
+   "name": "Gerbera",
+   "varieties": [
+    {
+     "id": 71001,
+     "name": "Jaguar series",
+     "kind": "cultivar series"
+    },
+    {
+     "id": 71002,
+     "name": "Garvinea series",
+     "kind": "cultivar series"
+    },
+    {
+     "id": 71003,
+     "name": "Dune",
+     "kind": "cultivar"
+    },
+    {
+     "id": 71004,
+     "name": "Rosalin",
+     "kind": "cultivar"
+    },
+    {
+     "id": 71005,
+     "name": "Intense",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "gladiolus",
+   "cat": "flower",
+   "name": "Gladiolus",
+   "varieties": [
+    {
+     "id": 77001,
+     "name": "White Prosperity",
+     "kind": "cultivar"
+    },
+    {
+     "id": 77002,
+     "name": "Friendship",
+     "kind": "cultivar"
+    },
+    {
+     "id": 77003,
+     "name": "Peter Pears",
+     "kind": "cultivar"
+    },
+    {
+     "id": 77004,
+     "name": "Oscar",
+     "kind": "cultivar"
+    },
+    {
+     "id": 77005,
+     "name": "Green Woodpecker",
+     "kind": "cultivar"
+    },
+    {
+     "id": 77101,
+     "name": "Traderhorn",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "lily",
+   "cat": "flower",
+   "name": "Lily",
+   "varieties": [
+    {
+     "id": 73001,
+     "name": "Stargazer",
+     "kind": "cultivar"
+    },
+    {
+     "id": 73002,
+     "name": "Casa Blanca",
+     "kind": "cultivar"
+    },
+    {
+     "id": 73003,
+     "name": "Siberia",
+     "kind": "cultivar"
+    },
+    {
+     "id": 73005,
+     "name": "Connecticut King",
+     "kind": "cultivar"
+    },
+    {
+     "id": 73101,
+     "name": "Sorbonne",
+     "kind": "cultivar"
+    },
+    {
+     "id": 73102,
+     "name": "Lanzhou lily",
+     "kind": "landrace"
+    },
+    {
+     "id": 73103,
+     "name": "Longya lily",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "marigold",
+   "cat": "flower",
+   "name": "Marigold",
+   "varieties": [
+    {
+     "id": 75003,
+     "name": "Crackerjack",
+     "kind": "cultivar"
+    },
+    {
+     "id": 75004,
+     "name": "Bonanza series",
+     "kind": "cultivar series"
+    },
+    {
+     "id": 75101,
+     "name": "Inca II series",
+     "kind": "cultivar"
+    },
+    {
+     "id": 75102,
+     "name": "Durango series",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "orchid",
+   "cat": "flower",
+   "name": "Moth orchid",
+   "varieties": [
+    {
+     "id": 74001,
+     "name": "Phalaenopsis amabilis",
+     "kind": "species"
+    },
+    {
+     "id": 74002,
+     "name": "Phalaenopsis aphrodite",
+     "kind": "species"
+    },
+    {
+     "id": 74003,
+     "name": "Phal. Doris",
+     "kind": "hybrid (grex)"
+    },
+    {
+     "id": 74004,
+     "name": "Phal. Sogo Yukidian 'V3'",
+     "kind": "hybrid clone"
+    },
+    {
+     "id": 74005,
+     "name": "Phalaenopsis equestris",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "rose",
+   "cat": "flower",
+   "name": "Rose",
+   "varieties": [
+    {
+     "id": 68001,
+     "name": "Peace",
+     "kind": "cultivar"
+    },
+    {
+     "id": 68002,
+     "name": "Iceberg",
+     "kind": "cultivar"
+    },
+    {
+     "id": 68101,
+     "name": "Carola",
+     "kind": "cultivar"
+    },
+    {
+     "id": 68102,
+     "name": "Avalanche+",
+     "kind": "cultivar"
+    },
+    {
+     "id": 68103,
+     "name": "Pingyin rose",
+     "kind": "landrace"
+    },
+    {
+     "id": 68104,
+     "name": "Kushui rose",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "tulip",
+   "cat": "flower",
+   "name": "Tulip",
+   "varieties": [
+    {
+     "id": 72001,
+     "name": "Apeldoorn",
+     "kind": "cultivar"
+    },
+    {
+     "id": 72002,
+     "name": "Queen of Night",
+     "kind": "cultivar"
+    },
+    {
+     "id": 72003,
+     "name": "Purissima (White Emperor)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 72004,
+     "name": "Strong Gold",
+     "kind": "cultivar"
+    },
+    {
+     "id": 72005,
+     "name": "Ile de France",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "apple",
+   "cat": "fruit",
+   "name": "Apple",
+   "varieties": [
+    {
+     "id": 17001,
+     "name": "Fuji",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17002,
+     "name": "Gala",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17003,
+     "name": "Golden Delicious",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17101,
+     "name": "Tsugaru",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17102,
+     "name": "Ourin",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17103,
+     "name": "Shinano Sweet",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17104,
+     "name": "Shinano Gold",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17105,
+     "name": "Hongro",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17106,
+     "name": "Gamhong",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17107,
+     "name": "Qinguan",
+     "kind": "cultivar"
+    },
+    {
+     "id": 17108,
+     "name": "Hanfu",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "banana",
+   "cat": "fruit",
+   "name": "Banana",
+   "varieties": [
+    {
+     "id": 22001,
+     "name": "Grand Nain",
+     "kind": "cultivar"
+    },
+    {
+     "id": 22004,
+     "name": "Formosana (GCTCV-218)",
+     "kind": "somaclonal variant"
+    },
+    {
+     "id": 22101,
+     "name": "Baxi (Brazilian)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 22102,
+     "name": "Williams",
+     "kind": "cultivar"
+    },
+    {
+     "id": 22103,
+     "name": "Fenjiao (Pisang Awak)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 22104,
+     "name": "Nantianhuang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 22105,
+     "name": "Shima banana",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "blueberry",
+   "cat": "fruit",
+   "name": "Blueberry",
+   "varieties": [
+    {
+     "id": 56001,
+     "name": "Bluecrop",
+     "kind": "cultivar"
+    },
+    {
+     "id": 56002,
+     "name": "Duke",
+     "kind": "cultivar"
+    },
+    {
+     "id": 56003,
+     "name": "O'Neal",
+     "kind": "cultivar"
+    },
+    {
+     "id": 56004,
+     "name": "Emerald",
+     "kind": "cultivar"
+    },
+    {
+     "id": 56005,
+     "name": "Brigitta Blue",
+     "kind": "cultivar"
+    },
+    {
+     "id": 56101,
+     "name": "Legacy",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "cherry",
+   "cat": "fruit",
+   "name": "Cherry",
+   "varieties": [
+    {
+     "id": 55003,
+     "name": "Lapins",
+     "kind": "cultivar"
+    },
+    {
+     "id": 55101,
+     "name": "Satohnishiki",
+     "kind": "cultivar"
+    },
+    {
+     "id": 55102,
+     "name": "Benishuho",
+     "kind": "cultivar"
+    },
+    {
+     "id": 55103,
+     "name": "Napoleon",
+     "kind": "cultivar"
+    },
+    {
+     "id": 55104,
+     "name": "Hongdeng",
+     "kind": "cultivar"
+    },
+    {
+     "id": 55105,
+     "name": "Meizao (Tieton)",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "citrus",
+   "cat": "fruit",
+   "name": "Citrus",
+   "varieties": [
+    {
+     "id": 19005,
+     "name": "Owari Satsuma",
+     "kind": "cultivar"
+    },
+    {
+     "id": 19007,
+     "name": "Ponkan",
+     "kind": "cultivar"
+    },
+    {
+     "id": 19101,
+     "name": "Miyagawa-wase",
+     "kind": "cultivar"
+    },
+    {
+     "id": 19102,
+     "name": "Shiranui (Dekopon / Hallabong)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 19103,
+     "name": "Beni Madonna",
+     "kind": "cultivar"
+    },
+    {
+     "id": 19104,
+     "name": "Kiyomi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 19105,
+     "name": "Newhall navel (Gannan navel)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 19106,
+     "name": "Shatangju",
+     "kind": "landrace"
+    },
+    {
+     "id": 19107,
+     "name": "Nanfeng miju",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "coconut",
+   "cat": "fruit",
+   "name": "Coconut",
+   "varieties": [
+    {
+     "id": 52001,
+     "name": "Malayan Yellow Dwarf",
+     "kind": "cultivar"
+    },
+    {
+     "id": 52101,
+     "name": "Hainan Tall",
+     "kind": "landrace"
+    },
+    {
+     "id": 52102,
+     "name": "Wenye 2",
+     "kind": "cultivar"
+    },
+    {
+     "id": 52103,
+     "name": "Wenye 3",
+     "kind": "cultivar"
+    },
+    {
+     "id": 52104,
+     "name": "Wenye 4",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "grape",
+   "cat": "fruit",
+   "name": "Grape",
+   "varieties": [
+    {
+     "id": 20001,
+     "name": "Cabernet Sauvignon",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20002,
+     "name": "Thompson Seedless (Sultanina)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20007,
+     "name": "Kyoho",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20101,
+     "name": "Shine Muscat",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20102,
+     "name": "Campbell Early",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20103,
+     "name": "Pione",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20104,
+     "name": "Delaware",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20105,
+     "name": "Muscat Bailey A",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20106,
+     "name": "Koshu",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20107,
+     "name": "Summer Black",
+     "kind": "cultivar"
+    },
+    {
+     "id": 20108,
+     "name": "Red Globe",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "guava",
+   "cat": "fruit",
+   "name": "Guava",
+   "varieties": [
+    {
+     "id": 53101,
+     "name": "Pearl (Zhenzhu)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 53102,
+     "name": "Crystal (Shuijing)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 53103,
+     "name": "Century (Shiji)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 53104,
+     "name": "Xiguahong",
+     "kind": "cultivar"
+    },
+    {
+     "id": 53105,
+     "name": "Emperor (Diwang)",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "kiwifruit",
+   "cat": "fruit",
+   "name": "Kiwifruit",
+   "varieties": [
+    {
+     "id": 54001,
+     "name": "Hayward",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54003,
+     "name": "Zesy002 (Gold3)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54004,
+     "name": "Hongyang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54005,
+     "name": "Xuxiang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54101,
+     "name": "Cuixiang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54102,
+     "name": "Jinyan",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54103,
+     "name": "Jinkui",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54104,
+     "name": "Haegeum",
+     "kind": "cultivar"
+    },
+    {
+     "id": 54105,
+     "name": "Sanuki Gold",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "mango",
+   "cat": "fruit",
+   "name": "Mango",
+   "varieties": [
+    {
+     "id": 21101,
+     "name": "Tainong 1",
+     "kind": "cultivar"
+    },
+    {
+     "id": 21102,
+     "name": "Guifei (Hongjinlong)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 21103,
+     "name": "Jinhuang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 21104,
+     "name": "Irwin",
+     "kind": "cultivar"
+    },
+    {
+     "id": 21105,
+     "name": "Keitt",
+     "kind": "cultivar"
+    },
+    {
+     "id": 21106,
+     "name": "Guiqi",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "papaya",
+   "cat": "fruit",
+   "name": "Papaya",
+   "varieties": [
+    {
+     "id": 48001,
+     "name": "Sunrise Solo",
+     "kind": "cultivar"
+    },
+    {
+     "id": 48004,
+     "name": "Red Lady",
+     "kind": "hybrid"
+    },
+    {
+     "id": 48101,
+     "name": "Tainung 2",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 48102,
+     "name": "Tainung 1",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 48103,
+     "name": "Huanong 1",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "peach",
+   "cat": "fruit",
+   "name": "Peach",
+   "varieties": [
+    {
+     "id": 24004,
+     "name": "Okubo",
+     "kind": "cultivar"
+    },
+    {
+     "id": 24101,
+     "name": "Hakuho",
+     "kind": "cultivar"
+    },
+    {
+     "id": 24102,
+     "name": "Akatsuki",
+     "kind": "cultivar"
+    },
+    {
+     "id": 24103,
+     "name": "Kawanakajima Hakuto",
+     "kind": "cultivar"
+    },
+    {
+     "id": 24104,
+     "name": "Mibaekdo",
+     "kind": "cultivar"
+    },
+    {
+     "id": 24105,
+     "name": "Hujing Milu",
+     "kind": "cultivar"
+    },
+    {
+     "id": 24106,
+     "name": "Zhongyou 4",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "pear",
+   "cat": "fruit",
+   "name": "Pear",
+   "varieties": [
+    {
+     "id": 18006,
+     "name": "Hosui",
+     "kind": "cultivar"
+    },
+    {
+     "id": 18101,
+     "name": "Kosui",
+     "kind": "cultivar"
+    },
+    {
+     "id": 18102,
+     "name": "Niitaka (Shingo)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 18103,
+     "name": "Nijisseiki",
+     "kind": "cultivar"
+    },
+    {
+     "id": 18104,
+     "name": "Wonhwang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 18105,
+     "name": "Ya Li",
+     "kind": "landrace"
+    },
+    {
+     "id": 18106,
+     "name": "Dangshansuli",
+     "kind": "landrace"
+    },
+    {
+     "id": 18107,
+     "name": "Kuerle Xiangli",
+     "kind": "landrace"
+    },
+    {
+     "id": 18108,
+     "name": "Cuiguan",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "pineapple",
+   "cat": "fruit",
+   "name": "Pineapple",
+   "varieties": [
+    {
+     "id": 49001,
+     "name": "Smooth Cayenne",
+     "kind": "cultivar"
+    },
+    {
+     "id": 49002,
+     "name": "MD-2",
+     "kind": "hybrid"
+    },
+    {
+     "id": 49101,
+     "name": "Bali",
+     "kind": "cultivar"
+    },
+    {
+     "id": 49102,
+     "name": "Tainung 17 (Golden Diamond)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 49103,
+     "name": "N67-10",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "strawberry",
+   "cat": "fruit",
+   "name": "Strawberry",
+   "varieties": [
+    {
+     "id": 23005,
+     "name": "Tochiotome",
+     "kind": "cultivar"
+    },
+    {
+     "id": 23101,
+     "name": "Seolhyang (Sulhyang)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 23102,
+     "name": "Maehyang",
+     "kind": "cultivar"
+    },
+    {
+     "id": 23103,
+     "name": "Akihime (Zhangji)",
+     "kind": "cultivar"
+    },
+    {
+     "id": 23104,
+     "name": "Benihoppe",
+     "kind": "cultivar"
+    },
+    {
+     "id": 23105,
+     "name": "Amaou",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "castor",
+   "cat": "sericulture",
+   "name": "Castor",
+   "varieties": [
+    {
+     "id": 80101,
+     "name": "Zibi 5",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 80102,
+     "name": "Tongbi 7",
+     "kind": "cultivar"
+    },
+    {
+     "id": 80103,
+     "name": "Tongbi 9",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "mulberry",
+   "cat": "sericulture",
+   "name": "Mulberry",
+   "varieties": [
+    {
+     "id": 26004,
+     "name": "Ichinose",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26005,
+     "name": "Kokuso 21",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26006,
+     "name": "Goshoerami",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26007,
+     "name": "Husang 32",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26101,
+     "name": "Kenmochi",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26102,
+     "name": "Yu 711",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26103,
+     "name": "Nongsang 14",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26104,
+     "name": "Lunjiao 40",
+     "kind": "cultivar"
+    },
+    {
+     "id": 26105,
+     "name": "Cheongilppong",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "tasarsilkworm",
+   "cat": "sericulture",
+   "name": "Oak (tasar) silkworm",
+   "varieties": [
+    {
+     "id": 79005,
+     "name": "Chinese oak tasar",
+     "kind": "species / regional stock (A. pernyi)"
+    },
+    {
+     "id": 79101,
+     "name": "Qinghuang 1",
+     "kind": "breed"
+    },
+    {
+     "id": 79102,
+     "name": "Qing 6",
+     "kind": "breed"
+    },
+    {
+     "id": 79103,
+     "name": "Shenhuang 1",
+     "kind": "breed"
+    },
+    {
+     "id": 79104,
+     "name": "Fangshanhuang",
+     "kind": "breed"
+    },
+    {
+     "id": 79105,
+     "name": "Tensan (Antheraea yamamai)",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "silkworm",
+   "cat": "sericulture",
+   "name": "Silkworm",
+   "varieties": [
+    {
+     "id": 25004,
+     "name": "Dazao",
+     "kind": "strain"
+    },
+    {
+     "id": 25006,
+     "name": "Shunrei × Shogetsu",
+     "kind": "hybrid (bivoltine)"
+    },
+    {
+     "id": 25008,
+     "name": "Qiufeng × Baiyu",
+     "kind": "hybrid (bivoltine)"
+    },
+    {
+     "id": 25009,
+     "name": "Jingsong × Haoyue",
+     "kind": "hybrid (bivoltine)"
+    },
+    {
+     "id": 25101,
+     "name": "Kinshu × Showa",
+     "kind": "hybrid breed"
+    },
+    {
+     "id": 25102,
+     "name": "Huakang 2",
+     "kind": "hybrid breed"
+    },
+    {
+     "id": 25103,
+     "name": "Liangguang 2",
+     "kind": "hybrid breed"
+    },
+    {
+     "id": 25104,
+     "name": "Baegokjam (White-Jade)",
+     "kind": "hybrid breed"
+    },
+    {
+     "id": 25105,
+     "name": "Golden silk",
+     "kind": "hybrid breed"
+    }
+   ]
+  },
+  {
+   "code": "ash",
+   "cat": "tree",
+   "name": "Ash",
+   "varieties": [
+    {
+     "id": 63101,
+     "name": "Fraxinus mandshurica",
+     "kind": "species"
+    },
+    {
+     "id": 63102,
+     "name": "Fraxinus chinensis",
+     "kind": "species"
+    },
+    {
+     "id": 63103,
+     "name": "Fraxinus rhynchophylla",
+     "kind": "species"
+    },
+    {
+     "id": 63104,
+     "name": "Fraxinus excelsior",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "elm",
+   "cat": "tree",
+   "name": "Elm",
+   "varieties": [
+    {
+     "id": 64004,
+     "name": "Sapporo Autumn Gold",
+     "kind": "cultivar"
+    },
+    {
+     "id": 64101,
+     "name": "Ulmus pumila",
+     "kind": "species"
+    },
+    {
+     "id": 64102,
+     "name": "Ulmus davidiana var. japonica",
+     "kind": "species"
+    },
+    {
+     "id": 64103,
+     "name": "Ulmus parvifolia",
+     "kind": "species"
+    },
+    {
+     "id": 64104,
+     "name": "Zhonghua Jinye Yu",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "eucalyptus",
+   "cat": "tree",
+   "name": "Eucalyptus",
+   "varieties": [
+    {
+     "id": 58004,
+     "name": "Urograndis clones",
+     "kind": "hybrid clones"
+    },
+    {
+     "id": 58101,
+     "name": "DH32-29",
+     "kind": "clone"
+    },
+    {
+     "id": 58102,
+     "name": "Guanglin 9",
+     "kind": "clone"
+    },
+    {
+     "id": 58103,
+     "name": "Eucalyptus urophylla",
+     "kind": "species"
+    },
+    {
+     "id": 58104,
+     "name": "Eucalyptus dunnii",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "oak",
+   "cat": "tree",
+   "name": "Oak",
+   "varieties": [
+    {
+     "id": 62101,
+     "name": "Quercus mongolica",
+     "kind": "species"
+    },
+    {
+     "id": 62102,
+     "name": "Quercus acutissima",
+     "kind": "species"
+    },
+    {
+     "id": 62103,
+     "name": "Quercus variabilis",
+     "kind": "species"
+    },
+    {
+     "id": 62104,
+     "name": "Quercus serrata",
+     "kind": "species"
+    },
+    {
+     "id": 62105,
+     "name": "Quercus robur",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "scotspine",
+   "cat": "tree",
+   "name": "Pine",
+   "varieties": [
+    {
+     "id": 60004,
+     "name": "Mongolian Scots pine",
+     "kind": "variety (var. mongolica)"
+    },
+    {
+     "id": 60101,
+     "name": "Pinus massoniana",
+     "kind": "species"
+    },
+    {
+     "id": 60102,
+     "name": "Pinus tabuliformis",
+     "kind": "species"
+    },
+    {
+     "id": 60103,
+     "name": "Pinus densiflora",
+     "kind": "species"
+    },
+    {
+     "id": 60104,
+     "name": "Pinus thunbergii",
+     "kind": "species"
+    },
+    {
+     "id": 60105,
+     "name": "Pinus koraiensis",
+     "kind": "species"
+    },
+    {
+     "id": 60106,
+     "name": "Pinus yunnanensis",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "poplar",
+   "cat": "tree",
+   "name": "Poplar",
+   "varieties": [
+    {
+     "id": 65001,
+     "name": "I-214",
+     "kind": "clone"
+    },
+    {
+     "id": 65101,
+     "name": "I-69 (Lux)",
+     "kind": "clone"
+    },
+    {
+     "id": 65102,
+     "name": "I-72",
+     "kind": "clone"
+    },
+    {
+     "id": 65103,
+     "name": "107 poplar (Neva)",
+     "kind": "clone"
+    },
+    {
+     "id": 65104,
+     "name": "Zhonglin 46",
+     "kind": "clone"
+    },
+    {
+     "id": 65105,
+     "name": "Hyun-sasi",
+     "kind": "hybrid"
+    },
+    {
+     "id": 65106,
+     "name": "Populus tomentosa",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "rubber",
+   "cat": "tree",
+   "name": "Rubber tree",
+   "varieties": [
+    {
+     "id": 66001,
+     "name": "RRIM 600",
+     "kind": "clone"
+    },
+    {
+     "id": 66003,
+     "name": "GT 1",
+     "kind": "clone"
+    },
+    {
+     "id": 66101,
+     "name": "Reyan 7-33-97",
+     "kind": "clone"
+    },
+    {
+     "id": 66102,
+     "name": "PR107",
+     "kind": "clone"
+    },
+    {
+     "id": 66103,
+     "name": "Yunyan 77-4",
+     "kind": "clone"
+    }
+   ]
+  },
+  {
+   "code": "spruce",
+   "cat": "tree",
+   "name": "Spruce",
+   "varieties": [
+    {
+     "id": 61101,
+     "name": "Picea koraiensis",
+     "kind": "species"
+    },
+    {
+     "id": 61102,
+     "name": "Picea jezoensis",
+     "kind": "species"
+    },
+    {
+     "id": 61103,
+     "name": "Picea asperata",
+     "kind": "species"
+    },
+    {
+     "id": 61104,
+     "name": "Picea glehnii",
+     "kind": "species"
+    },
+    {
+     "id": 61105,
+     "name": "Picea abies (planted)",
+     "kind": "species"
+    }
+   ]
+  },
+  {
+   "code": "cabbage",
+   "cat": "vegetable",
+   "name": "Cabbage",
+   "varieties": [
+    {
+     "id": 11001,
+     "name": "Golden Acre",
+     "kind": "cultivar"
+    },
+    {
+     "id": 11101,
+     "name": "Jingfeng 1",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 11102,
+     "name": "Zhonggan 11",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 11103,
+     "name": "Zhonggan 21",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 11104,
+     "name": "Zhonggan 1305",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 11105,
+     "name": "Kinkei 201",
+     "kind": "F1 hybrid"
+    }
+   ]
+  },
+  {
+   "code": "carrot",
+   "cat": "vegetable",
+   "name": "Carrot",
+   "varieties": [
+    {
+     "id": 15001,
+     "name": "Nantes",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 15004,
+     "name": "Kuroda",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 15101,
+     "name": "Koyo 2-go",
+     "kind": "cultivar"
+    },
+    {
+     "id": 15102,
+     "name": "Kintoki",
+     "kind": "landrace"
+    },
+    {
+     "id": 15103,
+     "name": "Sanhong (three-red) type",
+     "kind": "cultivar group"
+    }
+   ]
+  },
+  {
+   "code": "cauliflower",
+   "cat": "vegetable",
+   "name": "Cauliflower",
+   "varieties": [
+    {
+     "id": 44001,
+     "name": "Snowball",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 44002,
+     "name": "All The Year Round",
+     "kind": "cultivar"
+    },
+    {
+     "id": 44003,
+     "name": "Romanesco",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 44101,
+     "name": "Snow Crown",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 44102,
+     "name": "Songhua (loose-curd) type",
+     "kind": "cultivar group"
+    }
+   ]
+  },
+  {
+   "code": "cucumber",
+   "cat": "vegetable",
+   "name": "Cucumber",
+   "varieties": [
+    {
+     "id": 10002,
+     "name": "Chinese Long 9930",
+     "kind": "inbred line"
+    },
+    {
+     "id": 10101,
+     "name": "Jinyou 1",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 10102,
+     "name": "Zhongnong 16",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 10103,
+     "name": "Xintai Mici",
+     "kind": "landrace"
+    },
+    {
+     "id": 10104,
+     "name": "Baekdadagi type",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 10105,
+     "name": "Bloomless white-spine type",
+     "kind": "cultivar group"
+    }
+   ]
+  },
+  {
+   "code": "eggplant",
+   "cat": "vegetable",
+   "name": "Eggplant",
+   "varieties": [
+    {
+     "id": 13004,
+     "name": "Ping Tung Long",
+     "kind": "cultivar"
+    },
+    {
+     "id": 13101,
+     "name": "Senryo 2-go",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 13102,
+     "name": "Kamo-nasu",
+     "kind": "landrace"
+    },
+    {
+     "id": 13103,
+     "name": "Mizu-nasu",
+     "kind": "landrace"
+    },
+    {
+     "id": 13104,
+     "name": "Hangzhou Hongqie",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "garlic",
+   "cat": "vegetable",
+   "name": "Garlic",
+   "varieties": [
+    {
+     "id": 42101,
+     "name": "Jinxiang white garlic",
+     "kind": "landrace"
+    },
+    {
+     "id": 42102,
+     "name": "Cangshan garlic",
+     "kind": "landrace"
+    },
+    {
+     "id": 42103,
+     "name": "Uiseong",
+     "kind": "landrace"
+    },
+    {
+     "id": 42104,
+     "name": "Namdo",
+     "kind": "landrace"
+    },
+    {
+     "id": 42105,
+     "name": "Daeseo",
+     "kind": "cultivar"
+    },
+    {
+     "id": 42106,
+     "name": "Fukuchi White",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "lettuce",
+   "cat": "vegetable",
+   "name": "Lettuce",
+   "varieties": [
+    {
+     "id": 16001,
+     "name": "Great Lakes",
+     "kind": "cultivar"
+    },
+    {
+     "id": 16101,
+     "name": "Cheongchima",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 16102,
+     "name": "Jeokchukmyeon",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 16103,
+     "name": "Youmaicai",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 16104,
+     "name": "Wosun (stem lettuce)",
+     "kind": "cultivar group"
+    }
+   ]
+  },
+  {
+   "code": "okra",
+   "cat": "vegetable",
+   "name": "Okra",
+   "varieties": [
+    {
+     "id": 41001,
+     "name": "Clemson Spineless",
+     "kind": "cultivar"
+    },
+    {
+     "id": 41101,
+     "name": "Shima okra",
+     "kind": "landrace"
+    },
+    {
+     "id": 41102,
+     "name": "Hachijo okra",
+     "kind": "landrace"
+    },
+    {
+     "id": 41103,
+     "name": "Wufu",
+     "kind": "cultivar"
+    },
+    {
+     "id": 41104,
+     "name": "Green Star",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "onion",
+   "cat": "vegetable",
+   "name": "Onion",
+   "varieties": [
+    {
+     "id": 14101,
+     "name": "Sapporo-ki",
+     "kind": "landrace"
+    },
+    {
+     "id": 14102,
+     "name": "Senshu-ki",
+     "kind": "landrace"
+    },
+    {
+     "id": 14103,
+     "name": "Kitamomiji 2000",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 14104,
+     "name": "Momiji 3",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 14105,
+     "name": "Shonan Red",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "pea",
+   "cat": "vegetable",
+   "name": "Pea",
+   "varieties": [
+    {
+     "id": 45001,
+     "name": "Alaska",
+     "kind": "cultivar"
+    },
+    {
+     "id": 45004,
+     "name": "Sugar Snap",
+     "kind": "cultivar"
+    },
+    {
+     "id": 45101,
+     "name": "Usui",
+     "kind": "landrace"
+    },
+    {
+     "id": 45102,
+     "name": "Kinusaya type",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 45103,
+     "name": "Zhongwan 6",
+     "kind": "cultivar"
+    }
+   ]
+  },
+  {
+   "code": "pepper",
+   "cat": "vegetable",
+   "name": "Pepper",
+   "varieties": [
+    {
+     "id": 12001,
+     "name": "California Wonder",
+     "kind": "cultivar"
+    },
+    {
+     "id": 12002,
+     "name": "CM334 (Criollo de Morelos 334)",
+     "kind": "landrace"
+    },
+    {
+     "id": 12101,
+     "name": "Zunla-1",
+     "kind": "cultivar"
+    },
+    {
+     "id": 12102,
+     "name": "Cheongyang",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 12103,
+     "name": "Takanotsume",
+     "kind": "landrace"
+    },
+    {
+     "id": 12104,
+     "name": "Manganji",
+     "kind": "landrace"
+    },
+    {
+     "id": 12105,
+     "name": "Fushimi-amanaga",
+     "kind": "landrace"
+    }
+   ]
+  },
+  {
+   "code": "spinach",
+   "cat": "vegetable",
+   "name": "Spinach",
+   "varieties": [
+    {
+     "id": 43101,
+     "name": "Pohangcho",
+     "kind": "landrace"
+    },
+    {
+     "id": 43102,
+     "name": "Seomcho",
+     "kind": "landrace"
+    },
+    {
+     "id": 43103,
+     "name": "Jiromaru",
+     "kind": "landrace"
+    },
+    {
+     "id": 43104,
+     "name": "Pointed-leaf (jianye) type",
+     "kind": "cultivar group"
+    },
+    {
+     "id": 43105,
+     "name": "Round-leaf (yuanye) type",
+     "kind": "cultivar group"
+    }
+   ]
+  },
+  {
+   "code": "tomato",
+   "cat": "vegetable",
+   "name": "Tomato",
+   "varieties": [
+    {
+     "id": 9001,
+     "name": "Moneymaker",
+     "kind": "cultivar"
+    },
+    {
+     "id": 9101,
+     "name": "Momotaro",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 9102,
+     "name": "House Momotaro",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 9103,
+     "name": "Momotaro Peace",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 9104,
+     "name": "Zhongza 9",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 9105,
+     "name": "Maofen 802",
+     "kind": "cultivar"
+    },
+    {
+     "id": 9106,
+     "name": "Jinpeng 1",
+     "kind": "F1 hybrid"
+    }
+   ]
+  },
+  {
+   "code": "watermelon",
+   "cat": "vegetable",
+   "name": "Watermelon",
+   "varieties": [
+    {
+     "id": 46004,
+     "name": "97103",
+     "kind": "inbred line"
+    },
+    {
+     "id": 46101,
+     "name": "Jingxin 1",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 46102,
+     "name": "Zaojia 8424",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 46103,
+     "name": "Qilin",
+     "kind": "F1 hybrid"
+    },
+    {
+     "id": 46104,
+     "name": "Densuke",
+     "kind": "cultivar"
+    }
+   ]
+  }
+ ]
+}

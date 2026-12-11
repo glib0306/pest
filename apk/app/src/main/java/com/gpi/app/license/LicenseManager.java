@@ -62,15 +62,35 @@ public final class LicenseManager {
 
     /** Short, stable device identifier: SHA-256(ANDROID_ID + package), first 32 hex chars, upper case. */
     public static String deviceHash(Context c) {
+        if (cachedHash != null) return cachedHash;
         String aid = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ANDROID_ID);
         if (aid == null) aid = "unknown";
-        return IO.sha256((aid + ":" + c.getPackageName()).getBytes(Charset.forName("UTF-8"))).substring(0, 32).toUpperCase(Locale.US);
+        cachedHash = IO.sha256((aid + ":" + c.getPackageName()).getBytes(Charset.forName("UTF-8"))).substring(0, 32).toUpperCase(Locale.US);
+        return cachedHash;
+    }
+
+    private static String cachedHash;
+
+    /** Machine ID given to the license provider (same value as the device hash, grouped for reading). */
+    public static String machineId(Context c) { return LicenseCodec.groupMachineId(deviceHash(c)); }
+
+    /** Text form of the Machine ID shared with GPI QR License Generator. */
+    public static String machineIdText(Context c) { return LicenseCodec.MACHINE + machineId(c); }
+
+    /** Error message when a machine-bound license is for another phone, otherwise null. */
+    public static String bindingError(Context c, LicenseCodec.License l) {
+        if (!l.machineBound() || l.machineId.equalsIgnoreCase(deviceHash(c))) return null;
+        return "This license was issued for Machine ID " + LicenseCodec.groupMachineId(l.machineId)
+                + ", but this phone's Machine ID is " + machineId(c) + ". Ask your license provider for a license made for this phone.";
     }
 
     /** Status word for a stored license row. */
     public static String status(Context c, Row lic) {
         Db db = Db.get(c);
         if (db.num("SELECT COUNT(*) FROM license_revocations WHERE license_id=?", lic.s("license_id")) > 0) return "Revoked";
+        String bound = lic.s("activation_raw");
+        if (bound != null && bound.startsWith(LicenseCodec.MACHINE)
+                && !LicenseCodec.normalizeMachineId(bound).equalsIgnoreCase(deviceHash(c))) return "Wrong device";
         if (Prefs.clockTampered(c)) return "Clock error";
         long today = Prefs.todayEpochDay(c);
         if (today < lic.l("issue_day") - 1) return "Not yet valid";
@@ -91,6 +111,42 @@ public final class LicenseManager {
         return mask;
     }
 
+    /** A valid license with its variety list loaded once (null list = whole crop or category). */
+    private static final class Lic {
+        final Row row;
+        final int parts;
+        final Set<Long> catalogs;
+        Lic(Row row, Set<Long> catalogs) { this.row = row; this.parts = parts(row.i("modules")); this.catalogs = catalogs; }
+    }
+
+    /**
+     * All currently valid licenses, each with its variety list, in two queries (plus one revocation
+     * check per license) instead of one or two queries per variety and license.
+     */
+    private static List<Lic> validLicenses(Context c) {
+        List<Lic> out = new ArrayList<>();
+        List<Row> valid = new ArrayList<>();
+        for (Row r : all(c)) if (isValid(c, r)) valid.add(r);
+        if (valid.isEmpty()) return out;
+        java.util.Map<Long, Set<Long>> lists = new java.util.HashMap<>();
+        for (Row x : Db.get(c).rows("SELECT license_row_id, catalog_id FROM license_varieties")) {
+            Set<Long> s = lists.get(x.l("license_row_id"));
+            if (s == null) lists.put(x.l("license_row_id"), s = new HashSet<>());
+            s.add(x.l("catalog_id"));
+        }
+        for (Row r : valid) out.add(new Lic(r, lists.get(r.l("id"))));
+        return out;
+    }
+
+    private static List<Lic> forPart(List<Lic> lics, String part) {
+        int want = part == null ? P_ALL : partBit(part);
+        List<Lic> out = new ArrayList<>();
+        for (Lic l : lics) if ((l.parts & want) != 0) out.add(l);
+        return out;
+    }
+
+    private static final String VARIETY_SQL = "SELECT v.id, v.crop_id, v.catalog_id, cr.code, cr.category FROM varieties v JOIN crops cr ON cr.id=v.crop_id";
+
     /** True when the module may be used. In debug builds the caller shows a bypass banner instead. */
     public static boolean moduleLicensed(Context c, int bit) {
         return (licensedModules(c) & bit) != 0;
@@ -108,25 +164,30 @@ public final class LicenseManager {
 
     /** True if a valid license covers this variety for the given part (null = any part). */
     public static boolean varietyLicensed(Context c, long varietyRowId, String part) {
-        Db db = Db.get(c);
-        Row v = db.row("SELECT v.catalog_id, cr.code, cr.category FROM varieties v JOIN crops cr ON cr.id=v.crop_id WHERE v.id=?", varietyRowId);
+        List<Lic> lics = forPart(validLicenses(c), part);
+        if (lics.isEmpty()) return false;
+        Row v = Db.get(c).row(VARIETY_SQL + " WHERE v.id=?", varietyRowId);
         if (v == null) return false;
-        int want = part == null ? P_ALL : partBit(part);
-        for (Row lic : all(c)) {
-            if (!isValid(c, lic)) continue;
-            if ((parts(lic.i("modules")) & want) == 0) continue;
-            if (covers(db, lic, v)) return true;
-        }
+        for (Lic l : lics) if (covers(l, v)) return true;
         return false;
     }
 
-    private static boolean covers(Db db, Row lic, Row v) {
-        long n = db.num("SELECT COUNT(*) FROM license_varieties WHERE license_row_id=?", lic.l("id"));
-        if (n > 0)
-            return v.has("catalog_id") && db.num("SELECT COUNT(*) FROM license_varieties WHERE license_row_id=? AND catalog_id=?", lic.l("id"), v.l("catalog_id")) > 0;
-        int cat = lic.i("category");
+    /** Row ids of every variety a valid license covers for the part (null = any part), in one pass. */
+    public static Set<Long> licensedVarietyIds(Context c, String part) {
+        Set<Long> out = new HashSet<>();
+        List<Lic> lics = forPart(validLicenses(c), part);
+        if (lics.isEmpty()) return out;
+        for (Row v : Db.get(c).rows(VARIETY_SQL))
+            for (Lic l : lics) if (covers(l, v)) { out.add(v.l("id")); break; }
+        return out;
+    }
+
+    private static boolean covers(Lic l, Row v) {
+        if (l.catalogs != null && !l.catalogs.isEmpty())
+            return v.has("catalog_id") && l.catalogs.contains(v.l("catalog_id"));
+        int cat = l.row.i("category");
         boolean catOk = cat == LicenseCodec.CATEGORY_ALL || (cat >= 0 && cat < LicenseCodec.CATEGORY_CODES.length && LicenseCodec.CATEGORY_CODES[cat].equals(v.s("category")));
-        boolean cropOk = "*".equals(lic.s("crop")) || lic.s("crop").equalsIgnoreCase(v.s("code"));
+        boolean cropOk = "*".equals(l.row.s("crop")) || l.row.s("crop").equalsIgnoreCase(v.s("code"));
         return catOk && cropOk;
     }
 
@@ -137,15 +198,15 @@ public final class LicenseManager {
 
     /** Crops that have at least one licensed variety for the part (null = any part). */
     public static Set<Long> licensedCropIds(Context c, String part) {
+        return cropIds(c, forPart(validLicenses(c), part));
+    }
+
+    private static Set<Long> cropIds(Context c, List<Lic> lics) {
         Set<Long> out = new HashSet<>();
-        Db db = Db.get(c);
-        int want = part == null ? P_ALL : partBit(part);
-        List<Row> lics = new ArrayList<>();
-        for (Row lic : all(c)) if (isValid(c, lic) && (parts(lic.i("modules")) & want) != 0) lics.add(lic);
         if (lics.isEmpty()) return out;
-        for (Row v : db.rows("SELECT v.id, v.crop_id, v.catalog_id, cr.code, cr.category FROM varieties v JOIN crops cr ON cr.id=v.crop_id")) {
+        for (Row v : Db.get(c).rows(VARIETY_SQL)) {
             if (out.contains(v.l("crop_id"))) continue;
-            for (Row lic : lics) if (covers(db, lic, v)) { out.add(v.l("crop_id")); break; }
+            for (Lic l : lics) if (covers(l, v)) { out.add(v.l("crop_id")); break; }
         }
         return out;
     }
@@ -171,8 +232,10 @@ public final class LicenseManager {
         if (BuildConfig.DEV_UNLOCK) return null;
         Set<Long> out = new HashSet<>();
         Db db = Db.get(c);
+        List<Lic> lics = validLicenses(c);           // loaded once for all three parts
+        if (lics.isEmpty()) return out;
         for (String part : Pickers.PARTS) {
-            Set<Long> crops = licensedCropIds(c, part);
+            Set<Long> crops = cropIds(c, forPart(lics, part));
             if (crops.isEmpty()) continue;
             for (Row r : db.rows("SELECT DISTINCT h.pest_id, h.crop_id FROM pest_hosts h JOIN pests p ON p.id=h.pest_id WHERE p.category IN " + Pickers.catSql(part)))
                 if (crops.contains(r.l("crop_id"))) out.add(r.l("pest_id"));
@@ -199,7 +262,18 @@ public final class LicenseManager {
             v.put("key_id", l.keyId);
             v.put("raw", l.raw);
             v.put("imported_at", System.currentTimeMillis());
+            if (l.machineBound()) {                       // machine-bound: activated by the signed Machine ID itself
+                v.put("activated", 1);
+                v.put("activation_raw", LicenseCodec.MACHINE + l.machineId);
+            }
             long id = db.insert("licenses", v);
+            if (l.machineBound()) {
+                ContentValues d = new ContentValues();
+                d.put("license_row_id", id);
+                d.put("device_hash", l.machineId);
+                d.put("activated_at", System.currentTimeMillis());
+                db.insert("license_devices", d);
+            }
             for (int cat : l.varieties) {
                 ContentValues x = new ContentValues();
                 x.put("license_row_id", id);
@@ -207,7 +281,7 @@ public final class LicenseManager {
                 db.insert("license_varieties", x);
             }
             db.w().setTransactionSuccessful();
-            db.audit("license.import", l.id + " (" + LicenseCodec.typeName(l.type) + ")");
+            db.audit("license.import", l.id + " (" + LicenseCodec.typeName(l.type) + (l.machineBound() ? ", machine-bound" : "") + ")");
             return id;
         } finally { db.w().endTransaction(); }
     }

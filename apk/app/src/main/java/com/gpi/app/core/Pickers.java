@@ -99,9 +99,10 @@ public final class Pickers {
     public static void variety(Context c, long cropId, OnRow cb) {
         List<Row> rows = Db.get(c).rows("SELECT * FROM varieties WHERE crop_id=? ORDER BY name", cropId);
         String[] l = new String[rows.size()];
+        java.util.Set<Long> licensed = LicenseManager.licensedVarietyIds(c, null);
         for (int i = 0; i < l.length; i++) {
             Row r = rows.get(i);
-            l[i] = r.s("name") + "  (" + r.s("variety_type") + ")" + (LicenseManager.varietyLicensed(c, r.l("id")) ? "  ✓ Licensed" : "");
+            l[i] = r.s("name") + "  (" + r.s("variety_type") + ")" + (licensed.contains(r.l("id")) ? "  ✓ Licensed" : "");
         }
         fromRows(c, "Select variety", rows, l, cb);
     }

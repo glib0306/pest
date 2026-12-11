@@ -40,9 +40,24 @@ public abstract class BaseActivity extends AppCompatActivity {
     private int navIndex = NAV_NONE;
 
     @Override
+    protected void attachBaseContext(android.content.Context base) {
+        super.attachBaseContext(I18n.wrap(base));   // English or Chinese system texts (dialogs, pickers)
+    }
+
+    @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         Prefs.touchClock(this);
+    }
+
+    /** Switches the interface language and reopens the app on the home screen. */
+    protected void switchLanguage(String lang) {
+        if (lang.equals(I18n.lang(this))) return;
+        I18n.setLang(this, lang);
+        android.content.Intent i = new android.content.Intent(this, com.gpi.app.MainActivity.class);
+        i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(i);
+        finish();
     }
 
     protected void setupShell(String title, int nav) {
@@ -51,7 +66,7 @@ public abstract class BaseActivity extends AppCompatActivity {
         actions = findViewById(R.id.actions);
         content = findViewById(R.id.content);
         titleView = findViewById(R.id.title);
-        titleView.setText(title);
+        titleView.setText(I18n.tr(this, title));
         navIndex = nav;
         View back = findViewById(R.id.back);
         back.setOnClickListener(v -> finish());
