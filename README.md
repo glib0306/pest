@@ -1,8 +1,8 @@
 # GPI Crop Protection Suite
 
-**An offline, AI-assisted platform for integrated pest, disease and weed management in Northeast Asia**
+**An offline, AI-assisted platform for integrated pest, disease and weed management
 
-GPI is an offline crop-protection system for **Northeast Asia**
+GPI is an offline crop-protection system 
 
 - an Android app that identifies **pests, diseases and weeds**, predicts risk and plans control;
 - a low-cost **Arduino sensor network** that feeds field conditions to the app over Bluetooth;

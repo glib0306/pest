@@ -185,10 +185,10 @@ handle('init', () => {
   return {
     version: app.getVersion(),
     catalog: CATALOG,
-    lists: { types: L.TYPES, categories: L.CATEGORIES, categoryCodes: L.CATEGORY_CODES, modules: L.MODULES,
+    lists: { categories: L.CATEGORIES, categoryCodes: L.CATEGORY_CODES, modules: L.MODULES,
       parts: { pest: L.PART_PEST, disease: L.PART_DISEASE, weed: L.PART_WEED }, keyIds: Object.keys(L.APP_PUBLIC_KEYS).map(Number) },
     keyId, key: keyInfo(keyFileFor(keyId), keyId), outputDir: outputDir(), today: L.todayYmd(),
-    defaults: { owner: s.lastOwner || '', jurisdiction: s.jurisdiction || 'Northeast Asia' },
+    defaults: { owner: s.lastOwner || '' },
   };
 });
 
@@ -225,10 +225,10 @@ handle('license:sign', (spec) => {
   const qr = L.qrMatrix(text);
   const grouped = L.groupMachineId(s.machineId);
   const others = idUsedFor(s.id, grouped);
-  saveSettings({ lastOwner: s.owner, jurisdiction: s.jurisdiction });
+  saveSettings({ lastOwner: s.owner });
   const token = remember({
     text, fileName: safeBmpName(`${s.id}_${s.machineId.slice(0, 8)}`),
-    logRow: ['license', s.id, grouped, s.owner, L.TYPES[s.type], L.CATEGORIES[s.category], s.crop,
+    logRow: ['license', s.id, grouped, s.owner, '', L.CATEGORIES[s.category], s.crop,
       s.varieties.length ? s.varieties.join(' ') : 'all', '0x' + s.modules.toString(16), s.issue, s.expiry, s.keyId],
   });
   return {

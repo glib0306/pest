@@ -5,15 +5,15 @@
  *
  *   node cli.js --machine GPI1M:XXXX-... --owner "Jilin Rice Coop" [--crop rice] [--category 0]
  *               [--varieties 1001,1002] [--parts pdw] [--modules 63] [--until 2027-12-31] [--from 2026-12-11]
- *               [--type 0] [--id GPI-...] [--jurisdiction "Northeast Asia"] [--key 1] [--keyfile path] [--out file.bmp]
+ *               [--id GPI-...] [--key 1] [--keyfile path] [--out file.bmp]
  *   node cli.js --activate "GPI1A:<license id>:<device id>" [--key 1] [--keyfile path] [--out file.bmp]
  */
 const path = require('path');
 const L = require('./lib/license');
 const { qrToRgba, safeBmpName, writeQrFiles } = require('./lib/bmp');
 
-const KNOWN = ['machine', 'owner', 'crop', 'category', 'varieties', 'parts', 'modules', 'until', 'from', 'type', 'id',
-  'jurisdiction', 'key', 'keyfile', 'out', 'activate', 'help'];
+const KNOWN = ['machine', 'owner', 'crop', 'category', 'varieties', 'parts', 'modules', 'until', 'from', 'id',
+  'key', 'keyfile', 'out', 'activate', 'help'];
 
 function args() {
   const a = {}, v = process.argv.slice(2);
@@ -54,10 +54,10 @@ function main() {
   const machine = L.normalizeMachineId(need(a, 'machine'));
   const from = a.from ? need(a, 'from') : L.todayYmd();
   const spec = L.normalizeSpec({
-    keyId, id: a.id ? need(a, 'id') : L.defaultLicenseId(machine), type: a.type || 0, owner: a.owner === true ? '' : a.owner,
+    keyId, id: a.id ? need(a, 'id') : L.defaultLicenseId(machine), owner: a.owner === true ? '' : a.owner,
     category: a.category !== undefined ? need(a, 'category') : L.CATEGORY_ALL, crop: a.crop ? need(a, 'crop') : '*',
     varieties: a.varieties ? String(need(a, 'varieties')).split(',').filter((x) => x.trim()) : [], modules,
-    jurisdiction: a.jurisdiction ? need(a, 'jurisdiction') : 'Northeast Asia', issue: from,
+    issue: from,
     expiry: a.until ? need(a, 'until') : L.addDays(from, 365), machineId: machine,
   });
   const text = L.buildLicense(spec, key);

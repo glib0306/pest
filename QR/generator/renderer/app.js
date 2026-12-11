@@ -20,14 +20,12 @@ const msg = (id, text, kind) => { const m = $(id); m.textContent = text || ''; m
   if (INIT.ok === false) { document.body.textContent = 'Cannot start: ' + INIT.message; return; }
   PART = INIT.lists.parts;
   $('version').textContent = `GPI License Generator ${INIT.version}`;
-  INIT.lists.types.forEach((t, i) => $('type').append(el('option', { value: i, textContent: t })));
   // categories: specific ones first, "All categories" last
   const order = [0, 1, 2, 5, 6, 3, 4];
   order.forEach((i) => $('category').append(el('option', { value: i, textContent: INIT.lists.categories[i] })));
   $('category').value = '0';
   INIT.lists.modules.forEach((m, i) => $('modules').append(el('label', { class: 'chip' }, el('input', { type: 'checkbox', checked: true, value: 1 << i, className: 'mod' }), ' ' + m)));
   $('owner').value = INIT.defaults.owner;
-  $('jurisdiction').value = INIT.defaults.jurisdiction;
   $('issue').value = today();
   $('expiry').value = addDays(today(), 365);
   $('keyId').value = String(INIT.keyId);
@@ -120,10 +118,10 @@ function spec() {
   if ($('partDisease').checked) modules |= PART.disease;
   if ($('partWeed').checked) modules |= PART.weed;
   return {
-    keyId: Number($('keyId').value), id: $('licId').value.trim(), type: Number($('type').value), owner: $('owner').value.trim(),
+    keyId: Number($('keyId').value), id: $('licId').value.trim(), owner: $('owner').value.trim(),
     category: Number($('category').value), crop: $('crop').value,
     varieties: Array.from(document.querySelectorAll('.var:checked')).map((c) => Number(c.value)),
-    modules, jurisdiction: $('jurisdiction').value.trim(), issue: $('issue').value, expiry: $('expiry').value,
+    modules, issue: $('issue').value, expiry: $('expiry').value,
     machineId: $('machine').value,
   };
 }

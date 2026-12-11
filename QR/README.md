@@ -51,7 +51,7 @@ After changing the app's crop/variety seed, run `python QR/tools/make_catalog.py
 **Activation code tab:** for older licences that need activating on a device. Paste the `GPI1A:…` request the phone shows; the generator returns a signed activation QR.
 
 **Checks before a QR is shown:**
-- Every field is validated first: real calendar dates (2026-02-30 is refused), licence type, category, variety IDs, module bits, text lengths, and that single varieties have a crop.
+- Every field is validated first: real calendar dates (2026-02-30 is refused), category, variety IDs, module bits, text lengths, and that single varieties have a crop.
 - Every signature is verified with the public key built into the app, the same check the phone makes.
 - The generator warns if the licence ID was already issued to another Machine ID.
 - **Scanner-safe layout.** The app reads `.bmp` files with ZXing. In a pixel-perfect picture, some QR mask patterns leave spots in the data that look exactly like the corner squares. ZXing can then pick a wrong corner, and import fails even though the code is valid. Before this fix, this affected about half of the generated codes. The generator now checks each mask on the exact pixels it will save, using a port of ZXing's finder-pattern test (`lib/qrcheck.js`), and uses a mask without such spots. It tries error correction M first, then Q, then L. The phone reads every combination.
@@ -75,8 +75,8 @@ The command line uses the same checks, the same licence ID rule (`GPI-yyMMddHHmm
 Licences use the format `GPI1:` + Base64(payload ‖ SHA256withRSA signature).
 
 The payload is **version 2**, which is the v1 layout plus the Machine ID:
-- version, key ID, licence ID, type, owner, category, crop
-- variety catalogue IDs, modules, jurisdiction
+- version, key ID, licence ID, owner, category, crop
+- variety catalogue IDs, modules (the region is always Northeast Asia)
 - issue day, expiry day, device limit
 - **Machine ID**: 32 hex characters, the SHA-256 of the phone's ANDROID_ID plus the package name
 

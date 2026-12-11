@@ -156,7 +156,6 @@ public class LicenseActivity extends BaseActivity {
             boolean ok = "Valid".equals(st), bad = "Expired".equals(st) || "Revoked".equals(st) || "Wrong device".equals(st);
             h.addView(Ui.chip(this, st, ok ? Ui.GREEN_LIGHT : bad ? Ui.RED_LIGHT : Ui.AMBER_LIGHT, ok ? Ui.GREEN : bad ? Ui.RED : Ui.AMBER));
             c.addView(h);
-            c.addView(Ui.kv(this, "Type", LicenseCodec.typeName(l.i("type"))));
             c.addView(Ui.kv(this, "Owner", l.s("owner")));
             c.addView(Ui.kv(this, "Category", LicenseCodec.categoryName(l.i("category"))));
             c.addView(Ui.kv(this, "Crop", "*".equals(l.s("crop")) ? "All crops in category" : l.s("crop")));
@@ -169,7 +168,6 @@ public class LicenseActivity extends BaseActivity {
             c.addView(Ui.kv(this, "Varieties", nv == 0 ? "All varieties of the crop/category" : nv + ": " + vs + (nv > 12 ? "…" : "")));
             c.addView(Ui.kv(this, "Parts", LicenseManager.partList(l.i("modules"))));
             c.addView(Ui.kv(this, "Modules", LicenseManager.moduleList(l.i("modules"))));
-            c.addView(Ui.kv(this, "Jurisdiction", l.s("jurisdiction")));
             c.addView(Ui.kv(this, "Valid", LicenseManager.day(l.l("issue_day")) + " → " + LicenseManager.day(l.l("expiry_day"))));
             String act = l.s("activation_raw");
             if (act != null && act.startsWith(LicenseCodec.MACHINE))
@@ -226,14 +224,12 @@ public class LicenseActivity extends BaseActivity {
         LinearLayout c = Ui.card(this, tabBody);
         c.addView(Ui.chip(this, "✓ Signature verified", Ui.GREEN_LIGHT, Ui.GREEN));
         c.addView(Ui.kv(this, "License ID", l.id));
-        c.addView(Ui.kv(this, "Type", LicenseCodec.typeName(l.type)));
         c.addView(Ui.kv(this, "Owner", l.owner));
         c.addView(Ui.kv(this, "Category", LicenseCodec.categoryName(l.category)));
         c.addView(Ui.kv(this, "Crop", l.crop));
         c.addView(Ui.kv(this, "Varieties", l.varieties.length == 0 ? "All" : l.varieties.length + " variety IDs"));
         c.addView(Ui.kv(this, "Parts", LicenseManager.partList(l.modules)));
         c.addView(Ui.kv(this, "Modules", LicenseManager.moduleList(l.modules)));
-        c.addView(Ui.kv(this, "Jurisdiction", l.jurisdiction));
         c.addView(Ui.kv(this, "Valid", LicenseManager.day(l.issueDay) + " → " + LicenseManager.day(l.expiryDay)));
         if (l.machineBound()) {
             c.addView(Ui.kv(this, "Machine ID", LicenseCodec.groupMachineId(l.machineId)));

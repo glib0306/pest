@@ -41,7 +41,6 @@ public final class LicenseCodec {
         "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAw4yBodKSHqDY0KYqsi0VtFNjBt4pHv7dvre5zSOFlOAagPtbYqjhAi02A7zgHDuAL40K2Hav+x+eAVwkhh2Xfqe/nmy5KzyXFGd62p3omOBn5/Bq+HYHjweuA26k8Rz4vuvHPqxTRG0OwWn8VrPVQSQhJPwkGTdpsNxCLQkKIFm/JAevTZcICF7iSPpM2pKSnPdaPChRARxOj9Q3QFRkhrfGkurPtMSkUaTDWIfwXlkKdgH+oL95rz3zdyDDKxVGyFdJ2cNyHxwdkcG76lTm9IZof5AxMrTSAM53+kRj59HW0fQ/J5Rz6TnBZFglXhGTQX37GaIh6GPtiDLyqhFBTQIDAQAB"
     };
 
-    public static final String[] TYPES = {"Individual", "Farm", "Variety", "Multi-variety", "Research", "Enterprise", "Device", "Trial"};
     /** Category byte. New categories are appended so that older licenses keep their meaning; 4 = all. */
     public static final String[] CATEGORIES = {"Field crops", "Vegetables", "Fruits", "Sericulture", "All categories", "Trees", "Flowers"};
     public static final String[] CATEGORY_CODES = {"crop", "vegetable", "fruit", "sericulture", "*", "tree", "flower"};
@@ -112,7 +111,7 @@ public final class LicenseCodec {
             int version = in.readByte();
             l.keyId = in.readUnsignedByte();
             l.id = in.readUTF();
-            l.type = in.readUnsignedByte();
+            l.type = in.readUnsignedByte();   // licence type: kept in the format, no longer issued or shown
             l.owner = in.readUTF();
             l.category = in.readUnsignedByte();
             l.crop = in.readUTF();
@@ -171,6 +170,5 @@ public final class LicenseCodec {
         return b.toString();
     }
 
-    public static String typeName(int t) { return t >= 0 && t < TYPES.length ? TYPES[t] : "Type " + t; }
     public static String categoryName(int c) { return c >= 0 && c < CATEGORIES.length ? CATEGORIES[c] : "Category " + c; }
 }

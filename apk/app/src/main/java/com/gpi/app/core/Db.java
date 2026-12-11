@@ -38,12 +38,24 @@ public class Db extends SQLiteOpenHelper {
     @Override
     public void onConfigure(SQLiteDatabase db) {
         db.setForeignKeyConstraintsEnabled(true);
+        // One connection, rollback journal: the reference-data merge attaches a second database,
+        // which Android only supports without write-ahead logging.
+        db.disableWriteAheadLogging();
     }
 
     @Override
     public void onCreate(SQLiteDatabase db) {
         for (String s : SCHEMA) db.execSQL(s);
-        Seed.run(ctx, db);
+        // reference data is merged in onOpen (ATTACH is not allowed inside the open transaction)
+    }
+
+    /**
+     * Brings the reference data (crops, varieties, organisms, rules, library) up to the version bundled in
+     * assets/db/gpi_seed.db. Runs on a new install, after an app update and after restoring an older backup.
+     */
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        if (!db.isReadOnly()) Seed.runIfNeeded(ctx, db);
     }
 
     @Override
@@ -70,8 +82,8 @@ public class Db extends SQLiteOpenHelper {
             db.execSQL(TREATMENTS);
             db.execSQL("CREATE INDEX IF NOT EXISTS idx_review_status ON expert_reviews(status, created_at)");
         }
-        // v5: Northeast Asia data (seed 4.1.0); no schema change
-        Seed.run(ctx, db);   // idempotent: adds only what is new
+        // v5: Northeast Asia data (seed 4.1.0); no schema change.
+        // Reference data is versioned separately (assets/db/gpi_seed.version) and merged in onOpen.
     }
 
     static final String VARIETY_REACTIONS = "CREATE TABLE IF NOT EXISTS variety_reactions(id INTEGER PRIMARY KEY AUTOINCREMENT, " +

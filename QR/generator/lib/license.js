@@ -16,7 +16,8 @@ const crypto = require('crypto');
 const fs = require('fs');
 
 const PREFIX = 'GPI1:', ACT_REQ = 'GPI1A:', ACT_RESP = 'GPI1R:', MACHINE = 'GPI1M:';
-const TYPES = ['Individual', 'Farm', 'Variety', 'Multi-variety', 'Research', 'Enterprise', 'Device', 'Trial'];
+/** Licence type byte: no longer chosen by the issuer; the payload keeps the field (always 0) so existing apps parse it. */
+const LICENSE_TYPE = 0;
 const CATEGORIES = ['Field crops', 'Vegetables', 'Fruits', 'Sericulture', 'All categories', 'Trees', 'Flowers'];
 const CATEGORY_CODES = ['crop', 'vegetable', 'fruit', 'sericulture', '*', 'tree', 'flower'];
 const CATEGORY_ALL = 4;
@@ -165,11 +166,13 @@ function verifyText(text, prefix, keyId) {
 }
 
 /** Known bits of the modules field: 6 modules (bits 0-5) + 3 parts (bits 8-10). */
+/** GPI covers Northeast Asia as one region; the payload still carries this field so existing apps parse it. */
+const JURISDICTION = 'Northeast Asia';
 const MODULE_MASK = (1 << MODULES.length) - 1, PART_MASK = PART_PEST | PART_DISEASE | PART_WEED;
 
 /**
  * Checks and normalises a licence request; every error is a sentence the issuer can act on.
- * spec: {keyId, id, type, owner, category, crop, varieties[], modules, jurisdiction, issue, expiry, machineId}
+ * spec: {keyId, id, owner, category, crop, varieties[], modules, issue, expiry, machineId}
  */
 function normalizeSpec(spec) {
   spec = spec || {};
@@ -191,11 +194,9 @@ function normalizeSpec(spec) {
   const varieties = Array.from(new Set((spec.varieties || []).map((v) => intIn(v, 1, 0x7fffffff, 'Variety ID')))).sort((a, b) => a - b);
   if (varieties.length && crop === '*') throw new Error('Choose a crop before limiting the licence to single varieties.');
   if (varieties.length > 400) throw new Error('At most 400 varieties per license (QR size).');
-  const jurisdiction = String(spec.jurisdiction || '').trim();
-  if (jurisdiction.length > 100) throw new Error('Jurisdiction is longer than 100 characters.');
   return {
-    keyId: checkKeyId(spec.keyId), id, type: intIn(spec.type || 0, 0, TYPES.length - 1, 'Licence type'), owner, category, crop,
-    varieties, modules, jurisdiction, issue: addDays(spec.issue, 0), expiry: addDays(spec.expiry, 0), issueDay: issue, expiryDay: expiry,
+    keyId: checkKeyId(spec.keyId), id, owner, category, crop,
+    varieties, modules, issue: addDays(spec.issue, 0), expiry: addDays(spec.expiry, 0), issueDay: issue, expiryDay: expiry,
     machineId: normalizeMachineId(spec.machineId),
   };
 }
@@ -205,9 +206,9 @@ function buildLicense(spec, privateKey) {
   const s = normalizeSpec(spec);
   const w = new JavaWriter();
   w.byte(2); w.byte(s.keyId);
-  w.utf(s.id); w.byte(s.type); w.utf(s.owner); w.byte(s.category); w.utf(s.crop);
+  w.utf(s.id); w.byte(LICENSE_TYPE); w.utf(s.owner); w.byte(s.category); w.utf(s.crop);
   w.short(s.varieties.length); s.varieties.forEach((v) => w.int(v));
-  w.int(s.modules); w.utf(s.jurisdiction);
+  w.int(s.modules); w.utf(JURISDICTION);   // fixed field kept for app compatibility
   w.int(s.issueDay); w.int(s.expiryDay); w.short(1);
   w.utf(s.machineId);
   return PREFIX + signed(w.buffer(), privateKey);
@@ -255,7 +256,7 @@ function qrMatrix(text) {
 }
 
 module.exports = {
-  PREFIX, ACT_REQ, ACT_RESP, MACHINE, TYPES, CATEGORIES, CATEGORY_CODES, CATEGORY_ALL, MODULES,
+  PREFIX, ACT_REQ, ACT_RESP, MACHINE, CATEGORIES, CATEGORY_CODES, CATEGORY_ALL, MODULES,
   PART_PEST, PART_DISEASE, PART_WEED, APP_PUBLIC_KEYS,
   normalizeMachineId, groupMachineId, epochDay, todayYmd, addDays, defaultLicenseId, partsMask, isKeyId, checkKeyId,
   loadPrivateKey, matchingAppKey, KeyRing, verifyText, normalizeSpec, buildLicense, parseActivationRequest, buildActivation, qrMatrix,

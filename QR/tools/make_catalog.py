@@ -1,33 +1,33 @@
-"""Builds QR/generator/catalog.json (crops + varieties with license catalog IDs) from the app's seed data.
+"""Builds QR/generator/catalog.json (crops + varieties with license catalog IDs) from the app's reference database.
 
-The catalog IDs must match Seed.catalogId() in the app: the 5th element of a variety entry when present,
-otherwise cropNo * 1000 + index + 1. Run after changing apk/app/src/main/assets/seed/crops.json, then rebuild
-the generator (see QR/README.md).
+The source is apk/app/src/main/assets/db/gpi_seed.db, the same SQLite file the app ships, so the catalog IDs
+the generator offers are exactly the ones the app knows. Run after rebuilding that file
+(python apk/tools/build_seed_db.py), then rebuild the generator (see QR/README.md).
 """
-import json, os
+import json
+import os
+import sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SEED = os.path.join(ROOT, "apk", "app", "src", "main", "assets", "seed", "crops.json")
+SEED = os.path.join(ROOT, "apk", "app", "src", "main", "assets", "db", "gpi_seed.db")
 OUT = os.path.join(os.path.dirname(HERE), "generator", "catalog.json")
 
 
 def main():
-    crops = json.load(open(SEED, encoding="utf-8"))
-    out, ids = [], set()
-    for c in sorted(crops, key=lambda c: (c.get("cat", ""), c.get("name", ""))):
-        vs = []
-        for j, v in enumerate(c.get("varieties") or []):
-            cid = int(v[4]) if len(v) > 4 and v[4] is not None else c["no"] * 1000 + j + 1
-            if cid in ids:
-                raise SystemExit("duplicate catalog id %s (%s)" % (cid, v[0]))
-            ids.add(cid)
-            vs.append({"id": cid, "name": v[0], "kind": v[1] if len(v) > 1 else ""})
-        out.append({"code": c["code"], "cat": c.get("cat", ""), "name": c.get("name", ""), "varieties": vs})
+    db = sqlite3.connect("file:%s?mode=ro" % SEED.replace("\\", "/"), uri=True)
+    version = db.execute("SELECT value FROM meta WHERE key='seed_label'").fetchone()[0]
+    out, total = [], 0
+    for code, cat, name in db.execute("SELECT code, category, name FROM crops ORDER BY category, name").fetchall():
+        vs = [{"id": cid, "name": vname, "kind": kind or ""}
+              for cid, vname, kind in db.execute("SELECT catalog_id, name, variety_type FROM varieties WHERE crop_code=? ORDER BY rowid", (code,))]
+        total += len(vs)
+        out.append({"code": code, "cat": cat, "name": name, "varieties": vs})
+    db.close()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"source": "apk seed crops.json", "crops": out}, f, ensure_ascii=False, indent=1)
-    print("catalog: %d crops, %d varieties -> %s" % (len(out), len(ids), OUT))
+        json.dump({"source": "apk assets/db/gpi_seed.db " + version, "crops": out}, f, ensure_ascii=False, indent=1)
+    print("catalog: %d crops, %d varieties -> %s" % (len(out), total, OUT))
 
 
 if __name__ == "__main__":

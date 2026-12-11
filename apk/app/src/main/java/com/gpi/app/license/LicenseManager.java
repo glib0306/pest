@@ -281,7 +281,7 @@ public final class LicenseManager {
                 db.insert("license_varieties", x);
             }
             db.w().setTransactionSuccessful();
-            db.audit("license.import", l.id + " (" + LicenseCodec.typeName(l.type) + (l.machineBound() ? ", machine-bound" : "") + ")");
+            db.audit("license.import", l.id + (l.machineBound() ? " (machine-bound)" : ""));
             return id;
         } finally { db.w().endTransaction(); }
     }

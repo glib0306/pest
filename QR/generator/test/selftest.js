@@ -18,8 +18,8 @@ function verify(text, prefix) {
 }
 
 const machine = 'GPI1M:1a2b-3c4d-5e6f-7081-92a3-b4c5-d6e7-f809';
-const text = L.buildLicense({ keyId: 1, id: 'GPI-TEST-1', type: 0, owner: '吉林 Coop', category: 0, crop: 'rice', varieties: [1004, 1005],
-  modules: 63 | L.PART_PEST, jurisdiction: 'Northeast Asia', issue: '2026-12-11', expiry: '2027-12-11', machineId: machine }, key);
+const text = L.buildLicense({ keyId: 1, id: 'GPI-TEST-1', owner: '吉林 Coop', category: 0, crop: 'rice', varieties: [1004, 1005],
+  modules: 63 | L.PART_PEST, issue: '2026-12-11', expiry: '2027-12-11', machineId: machine }, key);
 const p = verify(text, L.PREFIX);
 assert.strictEqual(p[0], 2, 'payload version 2');
 assert.ok(p.slice(p.length - 32).toString('ascii') === '1A2B3C4D5E6F708192A3B4C5D6E7F809', 'machine ID at the end');
@@ -42,7 +42,6 @@ assert.throws(() => L.partsMask('px'), /p, d and w/);
 assert.ok(/^GPI-\d{10}-1A2B$/.test(L.defaultLicenseId(machine)));
 const base = { keyId: 1, id: 'X', owner: 'O', crop: 'rice', varieties: [], modules: 63 | L.PART_WEED, issue: '2026-12-11', expiry: '2027-12-11', machineId: machine };
 assert.throws(() => L.normalizeSpec({ ...base, keyId: 3 }), /Key number/);
-assert.throws(() => L.normalizeSpec({ ...base, type: 99 }), /Licence type/);
 assert.throws(() => L.normalizeSpec({ ...base, category: 7 }), /Category/);
 assert.throws(() => L.normalizeSpec({ ...base, varieties: ['abc'] }), /Variety ID/);
 assert.throws(() => L.normalizeSpec({ ...base, crop: '*', varieties: [5] }), /Choose a crop/);
