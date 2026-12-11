@@ -1,0 +1,72 @@
+# GPI: Pest, Disease & Weed Intelligent Management System
+
+GPI is an offline crop-protection system for **Northeast Asia**: China, Korea, Japan, Taiwan, Mongolia, DPR Korea and the Russian Far East. It has three parts:
+
+- an Android app that identifies **pests, diseases and weeds**, predicts risk and plans control;
+- a low-cost **Arduino sensor network** that feeds field conditions to the app over Bluetooth;
+- the circuit boards and simulation for that hardware.
+
+Everything works **without internet**: the database, the AI models, the maps and the sensor link all run on the phone.
+
+**Workflow:** Search → Detect → Predict → Control.
+
+```
+ camera / AI ─┐
+ symptoms ────┼─► DETECT ─► PREDICT (rules, trap counts, variety reaction, weather) ─► CONTROL (IPM plan, treatments)
+ sensors ─────┘                     ▲
+                                    │ Bluetooth (HC-05)
+              Arduino gateway ══ RS485 ══ sensor nodes (temperature, humidity, soil, light)
+```
+
+> **AI results are preliminary.** Every diagnosis from the camera, AI or field evidence is shown as an assessment. Uncertain cases go to an **expert-verification queue**. Treatment advice must follow the pesticide registrations and labels approved where it is used.
+
+## Repository layout
+
+| Folder | Contents | Start here |
+|---|---|---|
+| [`apk/`](apk/) | Android app (Java, min SDK 23). A ready-built APK is in `apk/release/`. | [apk/README.md](apk/README.md) |
+| [`arduino/`](arduino/) | Firmware for the Nano **gateway** (HC-05 Bluetooth, RS485 Modbus master, RTC, microSD) and the **sensor node**. Includes prebuilt `.hex` files and a PC test console. | [arduino/README.md](arduino/README.md) |
+| [`pcb/`](pcb/) | Altium Designer projects for the gateway and node boards: schematics, netlists, BOMs and pin tables, all generated from `pcb/tools/boards.py`. | [pcb/README.md](pcb/README.md) |
+| [`proteus/`](proteus/) | Proteus simulation of 1 gateway + 2 nodes: firmware, parts, wiring table and test procedure. | [proteus/README.md](proteus/README.md) |
+| [`QR/`](QR/) | Public halves of the **development** licence keys. Varieties are unlocked by a QR licence. | — |
+
+## App features
+
+- **Organisms:** 400 that are present in the region (161 pests, 140 diseases, 99 weeds), with English and Chinese names, plus 31 tagged quarantine threats.
+- **Hosts:** 69 hosts and 463 East Asian varieties in six groups: field crops, vegetables, fruits, trees, flowers and sericulture.
+- **Recognition:** photo + AI with symptom keys, host, and sensor context. Uncertain results are referred to an expert, who records a verdict and can export the case as a PDF with photos.
+- **Field analysis:** leaf damage %, sticky-trap insect counting and weed cover, all done on the device.
+- **Forecast and alerts:** disease and pest risk from weather and sensor data, screening counts and variety resistance.
+- **Control:** an IPM plan of biological, cultural and chemical measures. Treatments go through the stages plan → apply → evaluate, with GPS, pre-harvest interval and efficacy.
+- **Farm map:** measurements and treatments on the map, with GeoJSON export. Reports can also be exported.
+- **Sensors:** a Bluetooth gateway with up to 8 RS485 nodes, offline after pairing.
+
+## Quick start
+
+**App:** install `apk/release/GPI-1.3.1-debug.apk`. This debug build unlocks every variety.
+
+To build it yourself:
+
+```
+cd apk
+set JAVA_HOME=C:\Program Files\Android\Android Studio\jre
+gradlew.bat assembleDebug --offline
+```
+
+**Hardware:**
+1. Flash `arduino/firmware/gpi_gateway_v1.0.0.hex` to the gateway and `gpi_node_v1.0.0.hex` to each node. Open the PROG jumper while uploading.
+2. Set each node's address with its DIP switch.
+3. Pair the phone with `GPI-GW-xxxx`.
+4. In the app, open **Sensors → Connect gateway**.
+
+**Without hardware:**
+- Run `python arduino/tools/gpi_console.py --selftest` to check the protocol code.
+- Follow `proteus/README.md` to simulate the network.
+
+## Status and limitations
+
+- **App:** builds with no lint errors, and the database upgrade path from earlier versions has been tested. The organism and variety data are curated but need review by local experts; see `apk/docs/DATA_REVIEW_NOTES.md`. The image analysis uses colour heuristics, and the AI models must be trained and validated for each crop.
+- **Firmware:** compiles (the gateway uses 91 % of flash and 82 % of RAM), but has **not yet been tested on real boards**.
+- **PCB:** the generated Altium files have **not yet been opened in Altium**. No board layout (`.PcbDoc`) exists yet. Review is required before ordering boards.
+- **Proteus:** the parts list and wiring are documented, but no `.pdsprj` file is included. Draw the schematic once from the wiring table.
+- **Licences:** the keys are for development only. The private keys are not in this repository. Generate new production keys before distributing the app.
