@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>GPI License Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">GPI</div>
+      <div>
+        <div class="title">GPI License Generator</div>
+        <div class="subtitle">Machine-bound QR licenses for GPI — Global Pest Intelligence · offline</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="license" class="active">New license</button>
+      <button data-tab="history">Issued</button>
+      <button data-tab="packages">Update packages</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================= new license -->
+    <section id="tab-license" class="tab active">
+      <div class="grid">
+        <form id="licForm" class="card form" autocomplete="off">
+          <h2>1 · Phone</h2>
+          <div class="field">
+            <label for="machine">Machine ID <span class="hint">from the app: QR License → Device</span></label>
+            <div class="row">
+              <input id="machine" placeholder="GPI1M:XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" spellcheck="false">
+              <button type="button" id="pasteMachine" class="ghost">Paste</button>
+            </div>
+            <div id="machineMsg" class="msg"></div>
+          </div>
+
+          <h2>2 · Scope</h2>
+          <div class="cols">
+            <div class="field"><label for="category">Category</label><select id="category"></select></div>
+            <div class="field"><label for="crop">Crop</label><select id="crop"></select></div>
+          </div>
+          <div class="field">
+            <label>Varieties <span class="hint" id="varHint">none ticked = all varieties of the crop</span></label>
+            <div class="row"><input id="varFilter" placeholder="Filter varieties…"><button type="button" id="varAll" class="ghost small">All</button><button type="button" id="varNone" class="ghost small">None</button></div>
+            <div id="varieties" class="checklist"></div>
+            <div id="cost" class="cost"></div>
+          </div>
+          <div class="field">
+            <label>Parts</label>
+            <div class="chips">
+              <label class="chip pest"><input type="checkbox" id="partPest" checked> Pests</label>
+              <label class="chip disease"><input type="checkbox" id="partDisease" checked> Diseases</label>
+              <label class="chip weed"><input type="checkbox" id="partWeed" checked> Weeds</label>
+            </div>
+          </div>
+          <div class="field"><label>Modules</label><div id="modules" class="chips"></div></div>
+
+          <h2>3 · Validity</h2>
+          <div class="cols three">
+            <div class="field"><label for="issue">Valid from</label><input type="date" id="issue"></div>
+            <div class="field"><label for="expiry">Valid until</label><input type="date" id="expiry"></div>
+            <div class="field"><label for="term">Term</label>
+              <select id="term"><option value="">Custom</option><option value="30">30 days (trial)</option><option value="182">6 months</option><option value="365" selected>1 year</option><option value="730">2 years</option><option value="1095">3 years</option></select></div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary big">Generate QR license</button>
+          </div>
+          <div id="formMsg" class="msg"></div>
+        </form>
+
+        <div class="card preview">
+          <h2>QR license</h2>
+          <div class="canvasWrap"><canvas id="canvas" width="10" height="10"></canvas>
+            <div id="empty" class="empty">Fill in the form and press <b>Generate QR license</b>.<br><br>The license works only on the phone with this Machine ID.</div>
+          </div>
+          <div id="qrInfo" class="muted center"></div>
+          <div class="actions" id="saveActions" hidden>
+            <button id="saveBmp" class="primary">Save .bmp</button>
+            <button id="saveAs" class="ghost">Save as…</button>
+            <button id="copyText" class="ghost">Copy text</button>
+            <button id="showFile" class="ghost">Show in folder</button>
+          </div>
+          <div id="saveMsg" class="msg center"></div>
+          <div class="note">Send the <b>.bmp</b> file to the phone. In the GPI app: <b>QR License → Import → Open QR license file</b>, or tap the file in a file manager. The license is activated on import.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= history -->
+    <section id="tab-history" class="tab">
+      <div class="card">
+        <div class="row spread">
+          <h2>Issued licenses</h2>
+          <div class="row"><span class="muted" id="outDir"></span><button id="chooseOut" class="ghost small">Change folder…</button><button id="openOut" class="ghost small">Open folder</button><button id="exportRecords" class="ghost small">Export records…</button></div>
+        </div>
+        <input id="histFilter" placeholder="Search by license ID, crop or Machine ID…">
+        <div class="tableWrap"><table id="histTable"><thead><tr>
+          <th>Issued</th><th>Kind</th><th>License ID</th><th>Machine ID</th><th>Crop</th><th>Varieties</th><th>Valid until</th><th>File</th><th>Price</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= update packages -->
+    <section id="tab-packages" class="tab">
+      <div class="card form">
+        <h2>Signed update package (.gpipkg)</h2>
+        <p class="muted">For the phone's Data management → Import update package. Revocations block licences; a registration package replaces the registered-product list of one country; knowledge adds or updates library documents; a resistance package replaces the documented resistance cases of earlier packages (of its country, if one is given), and every case needs its source. The sequence number must be higher than the last package of the same kind (and country): the app refuses older packages.</p>
+        <div id="pkgCheck" class="msg"></div>
+        <div class="field"><label for="pkgType">Kind</label>
+          <select id="pkgType"><option value="revocations">Licence revocations</option><option value="registrations">Pesticide registrations (one country)</option><option value="knowledge">Library documents</option><option value="resistance">Documented resistance cases</option></select></div>
+        <div class="field" id="pkgCountryRow"><label for="pkgCountry">Country code</label><input id="pkgCountry" maxlength="4" placeholder="e.g. CN, KR, JP"></div>
+        <div class="field"><label for="pkgSeq">Sequence number</label><input id="pkgSeq" type="number" min="1" step="1" value="1"></div>
+        <div class="field"><label for="pkgValid">Valid until (optional)</label><input id="pkgValid" placeholder="YYYY-MM-DD"></div>
+        <div class="field"><label>Items file</label><div class="row"><button type="button" id="pkgChoose" class="ghost">Choose CSV or JSON…</button><span id="pkgFile" class="muted"></span></div></div>
+        <button type="button" id="pkgBuild">Sign package</button>
+        <div id="pkgMsg" class="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span id="version"></span> · Private keys stay on this computer. Keep them backed up and secret.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

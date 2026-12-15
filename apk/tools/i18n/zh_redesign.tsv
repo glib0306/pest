@@ -1,0 +1,72 @@
+# Redesign (home tiles, pest map, prediction tabs, identification tabs) and package messages
+Crops	作物
+Crops & Varieties	作物与品种
+Candidates	候选
+Context	背景
+& Analytics	与分析
+& Encyclopedia	与百科
+AI Pest Identification	AI 有害生物识别
+Browse & Manage	浏览与管理
+Camera · Gallery · Local AI	相机 · 相册 · 本地 AI
+Conditions now	当前条件
+Control Methods	防治方法
+Crop / Vegetable / Fruit / Sericulture	作物 / 蔬菜 / 果树 / 蚕桑
+Farms · Fields · GPS	农场 · 田块 · GPS
+Field & Crop	田块与作物
+Global Pest Intelligence (GPI)	全球有害生物智能 (GPI)
+IPM · Bio / Organic / Chemical	IPM · 生物 / 有机 / 化学
+No model is active. Detection uses host, symptoms and sensors only.	没有启用的模型。识别仅使用寄主、症状和传感器。
+Offline Agricultural Pest Management	离线农业有害生物管理
+Pest Map	有害生物地图
+Pest Search	有害生物搜索
+Pest classifier	有害生物分类器
+Plan & Alerts	计划与警报
+Recent identifications	最近的识别
+Risk & Outbreak	风险与暴发
+Sensors ›	传感器 ›
+Variety Permission	品种许可
+Your identifications appear here.	您的识别结果将显示在这里。
+●  Offline	●  离线
+🧠  AI Model (Local)	🧠  AI 模型（本地）
+ installed. A map package is an image (PNG or JPEG, for example an exported farm map or satellite view) and a JSON file beside it in\n	 个已安装。地图包是一张图片（PNG 或 JPEG，例如导出的农场地图或卫星图）及其旁边的 JSON 文件，位于\n
+Base map	底图
+Base map image could not be read: 	无法读取底图图片：
+Base map image missing: 	缺少底图图片：
+Base map: 	底图：
+Copy both files by USB. GPS positions are captured from Farms (⋮ → Capture GPS position) and in pest screening; measurements and treatments use a recent GPS fix when one exists. No internet is used.	通过 USB 复制这两个文件。GPS 位置可在农场（⋮ → 获取 GPS 位置）和有害生物调查中获取；测量和处理记录在有近期 GPS 定位时会使用它。不使用互联网。
+No base map	无底图
+Pest map · offline	有害生物地图 · 离线
+All (	全部 (
+ (whole farm)	（整个农场）
+All farms	所有农场
+All risks (	全部风险 (
+Conditions used	使用的条件
+Each point is a forecast saved on this phone (score 0–100). This is the record of past runs, not a projection of the coming days.	每个点是保存在本机的一次预测（得分 0–100）。这是以往运行的记录，不是对未来几天的推测。
+Earlier forecasts (last 90 days)	以往预测（最近 90 天）
+Factors	因素
+Highest risk. Each line is one rule or record that moved the score.	最高风险。每一行是影响得分的一条规则或记录。
+No earlier forecasts yet	尚无以往预测
+Only today's run is stored. Run predictions regularly (or let sensors feed them) to see how the risk has moved.	目前只保存了今天的运行。定期运行预测（或由传感器提供数据）即可查看风险变化。
+Scope	范围
+Top risks	主要风险
+ will be used.	 将被使用。
+Field position 	田块位置 
+Last 24 hours	最近 24 小时
+Use the same unit as before. An untreated check plot corrects for natural changes.	使用与之前相同的单位。未处理的对照区可校正自然变化。
+ · valid until 	 · 有效期至 
+". Update the app.	"。请更新应用。
+) is already installed.	）已安装。
+). Old packages cannot be re-applied.	）。旧包不能重新应用。
+; this one is 	；此包为 
+A newer or equal package of this kind is already installed (sequence 	已安装同类型的较新或相同的包（序号 
+A registration package must name its country.	登记包必须注明国家。
+Empty file.	空文件。
+Not a GPI update package (.gpipkg).	不是 GPI 更新包 (.gpipkg)。
+The package has too many items.	包中条目过多。
+The package manifest is incomplete (id, seq or items missing).	包清单不完整（缺少 id、seq 或 items）。
+The package manifest is not valid JSON.	包清单不是有效的 JSON。
+This package (	此包（
+Unknown package type "	未知的包类型 "
+library documents	资料库文档
+license revocations	许可证吊销
+registered products for 	登记产品： 

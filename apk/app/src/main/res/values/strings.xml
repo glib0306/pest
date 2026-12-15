@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name" translatable="false">GPI</string>
+    <!-- the app translates its texts in code (core/I18n); this is the English default for the layout -->
+    <string name="back">Back</string>
+    <!-- shown in other apps' text-selection and share menus -->
+    <string name="search_in_gpi">Search in GPI</string>
+</resources>

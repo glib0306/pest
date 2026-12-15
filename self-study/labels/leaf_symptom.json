@@ -1,0 +1,8 @@
+[
+  {"id": "healthy",         "title": "Healthy leaf",            "title_zh": "健康叶片"},
+  {"id": "chlorosis",       "title": "Yellowing (chlorosis)",   "title_zh": "黄化（失绿）",     "keywords": "yellowing chlorosis"},
+  {"id": "necrotic_spots",  "title": "Brown or black spots",    "title_zh": "褐色或黑色斑点",   "keywords": "spot lesion necrotic"},
+  {"id": "powdery_coating", "title": "White powdery coating",   "title_zh": "白色粉状物",       "keywords": "powdery mildew"},
+  {"id": "chewing_holes",   "title": "Holes and chewed edges",  "title_zh": "孔洞和缺刻",       "keywords": "holes chewing defoliation"},
+  {"id": "not_a_leaf",      "title": "Not a leaf",              "title_zh": "非叶片"}
+]

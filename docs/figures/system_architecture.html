@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#fff}
+svg{display:block;font-family:"Segoe UI",Arial,sans-serif}
+.t{font-size:23px;fill:#15201A;text-anchor:middle}
+.s{font-size:18.5px;fill:#5F6D64;text-anchor:middle}
+.lay{font-size:20px;text-anchor:end}
+.lab{font-size:17px;fill:#5F6D64}
+</style></head><body>
+<svg width="1960" height="1240" viewBox="0 0 1960 1240" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <marker markerUnits="userSpaceOnUse" id="ag" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#1B7A35"/></marker>
+ <marker markerUnits="userSpaceOnUse" id="ab" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#2457C5"/></marker>
+ <marker markerUnits="userSpaceOnUse" id="ao" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#B7791F"/></marker>
+ <marker markerUnits="userSpaceOnUse" id="ap" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#6B46C1"/></marker>
+ <marker markerUnits="userSpaceOnUse" id="agb" markerWidth="12" markerHeight="12" refX="2" refY="6" orient="auto"><path d="M12,0 L0,6 L12,12 z" fill="#1B7A35"/></marker>
+</defs>
+<text x="980" y="48" font-size="29" fill="#15201A" text-anchor="middle" font-weight="500">GPI — Global Pest Intelligence: system architecture</text>
+
+<!-- layers -->
+<rect x="40" y="80" width="1880" height="240" rx="26" fill="#F6FAF7" stroke="#1B7A35" stroke-width="2"/>
+<text x="1895" y="113" class="lay" fill="#1B7A35">FIELD LAYER</text>
+<rect x="40" y="360" width="1880" height="600" rx="26" fill="#F6FAF7" stroke="#15201A" stroke-width="2"/>
+<text x="1895" y="393" class="lay" fill="#0E4D26">ANDROID APPLICATION (fully offline)</text>
+<rect x="40" y="1000" width="1880" height="200" rx="26" fill="#FAF8FE" stroke="#6B46C1" stroke-width="2"/>
+<text x="1895" y="1033" class="lay" fill="#6B46C1">OFFICE LAYER (offline)</text>
+
+<!-- field boxes -->
+<g fill="#fff" stroke="#1B7A35" stroke-width="2.5">
+ <rect x="80" y="140" width="340" height="148" rx="14"/><rect x="460" y="140" width="340" height="148" rx="14"/>
+ <rect x="840" y="140" width="460" height="148" rx="14"/><rect x="1340" y="140" width="540" height="148" rx="14"/>
+</g>
+<text x="250" y="208" class="t">Smartphone camera</text><text x="250" y="240" class="s">crop / leaf / pest / trap / weed photos</text>
+<text x="630" y="196" class="t">User input</text><text x="630" y="228" class="s">symptoms, counts, notes</text><text x="630" y="255" class="s">farm bird's-eye photo</text>
+<text x="1070" y="195" class="t">Arduino Nano gateway</text><text x="1070" y="227" class="s">HC-05 Bluetooth · RTC · microSD</text><text x="1070" y="254" class="s">DHT22 · soil · LDR</text>
+<text x="1610" y="195" class="t">RS485 sensor nodes (1–8)</text><text x="1610" y="227" class="s">Modbus RTU 9600 8N1</text><text x="1610" y="254" class="s">temperature · RH · soil · light</text>
+<line x1="1304" y1="214" x2="1336" y2="214" stroke="#1B7A35" stroke-width="3" marker-end="url(#ag)" marker-start="url(#agb)"/>
+
+<!-- android: workflow row -->
+<g fill="#E4F2E8" stroke="#1B7A35" stroke-width="2.5">
+ <rect x="90" y="430" width="380" height="140" rx="14"/><rect x="550" y="430" width="380" height="140" rx="14"/>
+ <rect x="1010" y="430" width="380" height="140" rx="14"/><rect x="1470" y="430" width="380" height="140" rx="14"/>
+</g>
+<text x="280" y="481" class="t">Search</text><text x="280" y="513" class="s">400 organisms · notes</text><text x="280" y="540" class="s">EN + 中文 names · voice</text>
+<text x="740" y="481" class="t">Detect</text><text x="740" y="513" class="s">crop · AI + keys + context</text><text x="740" y="540" class="s">field-validation gate</text>
+<text x="1200" y="481" class="t">Predict</text><text x="1200" y="513" class="s">rules · counts · severity index</text><text x="1200" y="540" class="s">measurements · variety</text>
+<text x="1660" y="481" class="t">Control</text><text x="1660" y="513" class="s">IPM plan · registered</text><text x="1660" y="540" class="s">products · treatments</text>
+<g stroke="#1B7A35" stroke-width="3"><line x1="470" y1="500" x2="544" y2="500" marker-end="url(#ag)"/><line x1="930" y1="500" x2="1004" y2="500" marker-end="url(#ag)"/><line x1="1390" y1="500" x2="1464" y2="500" marker-end="url(#ag)"/></g>
+
+<!-- android: second row -->
+<rect x="90" y="610" width="380" height="124" rx="14" fill="#FEF5DF" stroke="#B7791F" stroke-width="2.5"/>
+<g fill="#fff" stroke="#1B7A35" stroke-width="2.5">
+ <rect x="550" y="610" width="380" height="124" rx="14"/><rect x="1010" y="610" width="380" height="124" rx="14"/><rect x="1470" y="610" width="380" height="124" rx="14"/>
+</g>
+<text x="280" y="658" class="t">Field analysis</text><text x="280" y="690" class="s">damage % · traps · cover</text><text x="280" y="716" class="s">incidence · severity index</text>
+<text x="740" y="658" class="t">Monitoring &amp; farm map</text><text x="740" y="690" class="s">screening · sensors · Today</text><text x="740" y="716" class="s">GIS on bird's-eye photo</text>
+<text x="1200" y="658" class="t">Treatments</text><text x="1200" y="690" class="s">plan → applied → evaluated</text>
+<text x="1660" y="658" class="t">Reports &amp; learning</text><text x="1660" y="690" class="s">PDF · CSV · GeoJSON</text><text x="1660" y="716" class="s">PDF and video library</text>
+
+<!-- android: platform row -->
+<rect x="90" y="780" width="820" height="144" rx="14" fill="#E8EFFC" stroke="#2457C5" stroke-width="2.5"/>
+<rect x="950" y="780" width="440" height="144" rx="14" fill="#E8EFFC" stroke="#2457C5" stroke-width="2.5"/>
+<rect x="1430" y="780" width="420" height="144" rx="14" fill="#F1EBFD" stroke="#6B46C1" stroke-width="2.5"/>
+<text x="500" y="833" class="t">Local data layer (SQLite v9)</text><text x="500" y="865" class="s">knowledge base · photos · varieties · licences · screenings · notes</text><text x="500" y="892" class="s">detections · measurements · treatments · sensor logs · farm maps</text>
+<text x="1170" y="833" class="t">On-device models</text><text x="1170" y="865" class="s">TensorFlow Lite CNNs: crop · leaf symptom</text><text x="1170" y="892" class="s">GPI Lite engine · colour analysis</text>
+<text x="1640" y="833" class="t">Licence verifier</text><text x="1640" y="865" class="s">RSA-2048 / SHA-256</text><text x="1640" y="892" class="s">Machine ID · signed packages</text>
+
+<!-- arrows -->
+<path d="M250,288 L250,424" fill="none" stroke="#1B7A35" stroke-width="3" marker-end="url(#ag)"/>
+<path d="M1070,288 L1070,400 L1300,400 L1300,424" fill="none" stroke="#2457C5" stroke-width="3" marker-end="url(#ab)"/>
+<text x="1084" y="392" class="lab">Bluetooth SPP · JSON + CRC-16</text>
+<path d="M660,570 L660,592 L280,592 L280,604" fill="none" stroke="#B7791F" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#ao)"/>
+<text x="460" y="584" class="lab">measure</text>
+<path d="M280,734 L280,756 L970,756 L970,545 L1004,545" fill="none" stroke="#B7791F" stroke-width="3" stroke-dasharray="12 8" marker-end="url(#ao)"/>
+<text x="984" y="597" class="lab">counts and surveys in the forecast</text>
+<path d="M350,1056 L350,990 L1640,990 L1640,930" fill="none" stroke="#6B46C1" stroke-width="3" marker-end="url(#ap)"/>
+<text x="925" y="980" class="lab">licence QR (.bmp) · update packages</text>
+
+<!-- office -->
+<rect x="90" y="1056" width="520" height="116" rx="14" fill="#fff" stroke="#6B46C1" stroke-width="2.5"/>
+<rect x="710" y="1056" width="520" height="116" rx="14" fill="#fff" stroke="#B7791F" stroke-width="2.5"/>
+<rect x="1330" y="1056" width="520" height="116" rx="14" fill="#fff" stroke="#2457C5" stroke-width="2.5"/>
+<text x="350" y="1095" class="t">GPI License Generator</text><text x="350" y="1127" class="s">Electron · signs QR licences and packages</text><text x="350" y="1154" class="s">prices · issue records export</text>
+<text x="970" y="1102" class="t">Self-study training (PC)</text><text x="970" y="1134" class="s">licensed photos → CNN and GPI Lite models</text>
+<text x="1590" y="1102" class="t">Extension / authority</text><text x="1590" y="1134" class="s">registrations · reports · learning material</text>
+</svg></body></html>

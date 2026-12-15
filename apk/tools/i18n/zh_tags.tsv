@@ -1,0 +1,98 @@
+# Organism tags (pests.tags in the reference data) used by 4 or more organisms; rarer tags stay in English like other reference data
+Quarantine	检疫性
+Invasive	入侵
+Polyphagous	多食性
+Annual	一年生
+Airborne	气传
+Vector-borne	介体传播
+Herbicide resistance	抗除草剂
+Major disease	主要病害
+Soil-borne	土传
+Quarantine threat	检疫威胁
+Perennial	多年生
+Seed-borne	种传
+Key pest	主要害虫
+Fungicide resistance	抗杀菌剂
+Defoliator	食叶害虫
+Sericulture	蚕业
+Obligate parasite	专性寄生
+Rice weed	稻田杂草
+Forestry	林业
+Migratory	迁飞性
+Rain-splash	雨溅传播
+Forest	森林
+Resistant	抗性
+Insecticide resistance	抗杀虫剂
+Oomycete	卵菌
+Vascular wilt	维管束萎蔫
+Herbicide-resistant	抗除草剂
+Cosmopolitan	世界性分布
+Sap feeder	吸汁
+Virus vector	病毒介体
+Wood borer	蛀干害虫
+Toxic	有毒
+Parasitic	寄生
+Sucking pest	刺吸式害虫
+Greenhouse	温室
+Winter cereals	冬季谷物
+Resistance	抗性
+Fruit borer	蛀果害虫
+Silkworm disease	蚕病
+Climber	攀援植物
+Rhizomatous	具根状茎
+Races	生理小种
+Quarantine (some countries)	检疫性（部分国家）
+Tropical	热带
+Ornamental	观赏植物
+Whitefly-transmitted	粉虱传播
+Aphid-transmitted	蚜虫传播
+Shrub	灌木
+Tuber-forming	形成块茎
+Sclerotia	菌核
+Residue-borne	病残体传播
+Rain-splash dispersed	雨溅传播
+Propagation-borne	繁殖材料传播
+Nursery weed	苗圃杂草
+Winter weed	冬季杂草
+Sap-sucking	刺吸式
+Fruit fly	实蝇
+Viral	病毒性
+Outbreak	暴发性
+Alternate host	转主寄主
+Regulated	管制性
+Storage	贮藏
+Armoured scale	盾蚧
+Splash-dispersed	雨溅传播
+Forest pathogen	森林病原
+Heteroecious rust	转主寄生锈菌
+EU quarantine pest	欧盟检疫性有害生物
+Wound-invading	伤口侵入
+Tool-transmitted	工具传播
+Planthopper-transmitted	飞虱传播
+Aphid-transmitted (non-persistent)	蚜虫传播（非持久性）
+Contact-transmitted	接触传播
+Summer crops	夏季作物
+Long-lived seed bank	长寿命种子库
+Wind-dispersed	风传
+Root parasite	根寄生
+Forestry weed	林地杂草
+Wheat weed	麦田杂草
+# Variety types (varieties.variety_type) and library categories (knowledge_docs.category)
+F1 hybrid	F1 杂交种
+breed	品系
+clone	无性系
+cultivar	栽培品种
+cultivar group	品种群
+cultivar series	品种系列
+hybrid	杂交种
+hybrid breed	杂交品系
+inbred line	自交系
+landrace	地方品种
+multiline	多系品种
+species	物种
+Guide	指南
+Safety	安全
+Monitoring	监测
+Sensors	传感器
+Biological control	生物防治
+Chemical control	化学防治

@@ -1,0 +1,6 @@
+# GPI self-study: Python 3.7+
+Pillow>=6.0
+# Optional, about 40x faster training (study.py --backend auto uses it when installed):
+# numpy>=1.16
+# Optional, CNN models (cnn.py):
+# tensorflow-cpu==2.11.0

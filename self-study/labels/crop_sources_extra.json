@@ -1,0 +1,63 @@
+{
+ "_about": "Extra keyword searches for crops whose Commons categories hold mostly produce or aerial photos. Checked by eye before training.",
+ "commons": {
+  "license_filter": "public domain, CC0, CC BY, CC BY-SA",
+  "queries": {
+   "maize": [
+    "maize leaf",
+    "corn leaf blight",
+    "Zea mays leaf",
+    "maize plants field",
+    "corn seedlings",
+    "maize streak virus",
+    "Spodoptera frugiperda maize",
+    "northern corn leaf blight",
+    "maize tassel plant",
+    "corn plant leaves"
+   ],
+   "sugarcane": [
+    "sugarcane leaf",
+    "sugarcane plantation",
+    "sugarcane field India",
+    "sugar cane plants",
+    "sugarcane rust",
+    "Saccharum officinarum leaf",
+    "sugarcane crop",
+    "sugarcane farm"
+   ],
+   "pepper": [
+    "pepper plant leaves",
+    "chili plant",
+    "Capsicum annuum plant",
+    "bell pepper plant",
+    "chilli field",
+    "pepper seedlings"
+   ],
+   "apple": [
+    "apple leaves",
+    "apple tree leaves",
+    "apple scab leaves",
+    "Malus domestica leaf",
+    "apple orchard trees",
+    "apple leaf disease",
+    "apple fruit on tree"
+   ],
+   "grape": [
+    "grape leaves",
+    "grapevine leaf",
+    "vineyard vines",
+    "grape downy mildew",
+    "Vitis vinifera leaf",
+    "grapevine canopy"
+   ],
+   "mulberry": [
+    "mulberry leaves",
+    "Morus leaves",
+    "mulberry plantation sericulture",
+    "mulberry tree leaves",
+    "Morus alba leaf",
+    "mulberry garden silkworm"
+   ]
+  }
+ }
+}

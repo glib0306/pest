@@ -1,0 +1,2294 @@
+# GPI interface texts: English<TAB>Simplified Chinese<TAB>kind (full | frag). Built by apk/tools/i18n_build.py.
+  The export works offline: send it by Bluetooth, USB or Nearby Share, or keep it for when a connection is available.	  导出可离线进行：可通过蓝牙、USB 或附近分享发送，或保存至有网络连接时再发送。	full
+  ·  Generated offline 	  ·  离线生成于 	frag
+  · License 	  · 许可证 	frag
+  ✓ Licensed	  ✓ 已授权	frag
+ (%.0f%%) · data quality 	（%.0f%%）· 数据质量 	full
+ (%.1f %s vs %.1f). 	 （%.1f %s，阈值 %.1f）。 	full
+ (%.1f per day)	 （每天 %.1f 头）	full
+ (data quality)	 （数据质量）	frag
+ (entry no longer in the data)	（数据中已无此条目）	frag
+ (for AI self-study).\n\nFolder: 	（用于 AI 自学习）。\n\n文件夹：	full
+ (no longer in the data)	（已不在数据中）	frag
+ (no viewer app installed)	 （未安装查看器应用）	full
+ (not this phone)	 (非本机)	frag
+ (older than 6 h)	 (超过 6 h)	frag
+ (set your country in Settings)	 （请在设置中选择您的国家）	frag
+ (summary; full reference not yet added)	（摘要；完整文献尚未补充）	frag
+ (this phone)	 (本机)	frag
+ (whole farm)	（整个农场）	frag
+ (x right, y up, 0..1); not degrees	（x向右，y向上，0..1）；不是经纬度	frag
+ (★ = recorded on this crop)	 （★ = 本作物有记录）	full
+ (★ on this crop)	 （★ 本作物有记录）	frag
+ AI models (	 个 AI 模型（	full
+ Activate it on this device next.	 请接下来在本设备上激活。	frag
+ Evaluated 	 已评估 	frag
+ activated.	 已激活。	frag
+ active model(s); retrain with the self-study project	 个模型已启用；可用自学习项目重新训练	frag
+ active)	 个已启用）	full
+ are always visible.\n• Details, detection results, predictions and control plans open for licensed varieties.\n• A license can cover one variety, several varieties, a whole crop or category, and Pests, Diseases and/or Weeds.	 的名称始终可见。\n• 已授权品种可查看详情、检测结果、预测和防治方案。\n• 一个许可证可涵盖一个品种、多个品种、整个作物或类别，以及虫害、病害和/或杂草。	frag
+ are deleted from GPI/AI/SelfStudy. Models already trained keep what they learnt.	 将从 GPI/AI/SelfStudy 删除。已训练的模型保留其所学内容。	frag
+ are installed from the national registration package.	 通过国家登记数据包安装。	frag
+ completed	 已完成	full
+ could not be read	 无法读取	frag
+ day ago	 天前	frag
+ days ago	 天前	frag
+ days: earliest harvest 	 天: 最早采收 	frag
+ diagnoses wait	 条诊断等待	full
+ diagnosis waits	 条诊断等待	full
+ entries (updated by offline packages)	 条 (通过离线数据包更新)	frag
+ features saved to:\n	 个要素已保存至：\n	full
+ field	 个田块	full
+ fields	 个田块	full
+ fields drawn on the map.	 个田块已在地图上绘制。	frag
+ fields saved to:\n	 块田已保存到：\n	frag
+ for expert verification	专家核验	full
+ found in 	 个，检测窗口 	frag
+ group (as published, e.g. 2)	 组（按公布的编号，例如 2）	frag
+ h ago	 小时前	frag
+ in the Encyclopedia	 条（百科）	frag
+ in this field.	 发生于本田块。	frag
+ in use	 在用	full
+ inputs (temperature, humidity, soil, recent counts or photo measurements, fresh sensor data).	 项输入（温度、湿度、土壤、近期计数或照片测量、最新传感器数据）。	frag
+ inputs (temperature, humidity, soil, recent counts, fresh sensor data).	 项输入（温度、湿度、土壤、近期虫量、最新传感器数据）。	full
+ installed. A map package is an image (PNG or JPEG, for example an exported farm map or satellite view) and a JSON file beside it in\n	 个已安装。地图包是一张图片（PNG 或 JPEG，例如导出的农场地图或卫星图）及其旁边的 JSON 文件，位于\n	full
+ is locked. Each variety is unlocked with its own GPI QR license. Open QR License now?	 已锁定。每个品种需使用其专属的 GPI 二维码许可证解锁。现在打开二维码许可证？	frag
+ is not on this device. Import the license first.	 不在本设备上。请先导入许可证。	frag
+ is not responding.	 无响应。	full
+ items applied from 	 项已应用，来自 	frag
+ left out: it could not be opened	 未采用：无法打开	frag
+ left out: quality 	 未采用：质量 	frag
+ measurements located. Larger circles = higher risk, damage, trap catch or weed cover. Tap a point for details.	 个测量点已定位。圆圈越大表示风险、为害、诱捕量或杂草覆盖度越高。点击点位查看详情。	full
+ methods of unlicensed entries are hidden. Scan a variety QR license to open them.	 种未获许可条目的防治方法已隐藏。扫描品种二维码许可证即可查看。	frag
+ min ago	 分钟前	frag
+ more to be learnt	 张后即可学习	frag
+ of 	 / 	full
+ of the crop	 （本作物）	frag
+ of this crop	 （本作物）	frag
+ of this crop with rules	 （本作物，有预测规则）	frag
+ on this farm.	 发生于本农场。	frag
+ or more photos of an organism to measure the model.	 张或更多照片，以便评估模型。	frag
+ or more, about one in five is kept aside to measure the model.	 张或更多时，约五分之一留作评估模型之用。	frag
+ outputs but 	 个输出，但有 	frag
+ photos added from your identifications.	 张照片已从您的识别记录中加入。	frag
+ photos added to 	 张照片已加入 	frag
+ photos is the most GPI combines.	 张是 GPI 可合并的上限。	frag
+ photos of an organism first.	 张某种生物的照片。	frag
+ photos per organism; with 	 张照片；达到 	frag
+ photos?	 张照片吗？	frag
+ real field photos, accuracy 	 张真实田间照片上验证，准确率 	frag
+ record	 条记录	full
+ recorded yet	 记录	frag
+ records	 条记录	full
+ records in 	 条记录，文件 	full
+ registered products for 	 个已登记产品，适用于 	frag
+ requires a license	 需要许可证	frag
+ resistance record	 条抗性记录	frag
+ risk in 	 风险，地块 	frag
+ risk: act now with the IPM steps below, non-chemical methods first.	 风险：请立即按以下综合防治(IPM)步骤行动，优先采用非化学方法。	frag
+ rows exported to 	 行已导出至 	frag
+ s sent.	 秒已发送。	frag
+ saved.	 已保存。	frag
+ screening records	 条调查记录	frag
+ screenings and 	 次调查和 	full
+ stopped answering on the RS485 bus. Check cable, power and address switch.	 已停止在 RS485 总线上应答。请检查线缆、电源和地址开关。	frag
+ times after a warm-up; the middle value is shown. The result is for this phone only.	 次（先预热一次），显示中间值。结果只代表这部手机。	frag
+ to open identification, 	 品种的QR许可证，以开启鉴定、 	frag
+ trained and active	 已训练并启用	frag
+ training examples (photos, mirror images and background)	 个训练样本（照片、镜像图和背景）	frag
+ treatment	 次防治	full
+ treatments	 次防治	full
+ unread alerts · 	 条未读预警 · 	frag
+ varieties	 个品种	full
+ variety	 个品种	full
+ variety IDs	 个品种ID	frag
+ weed cover	 杂草覆盖度	frag
+ will be used.	 将被使用。	full
+ windows	 个	full
+ wrong attempts	 次错误尝试	frag
+ · %.0f weeds in quadrat	 · 样方内杂草 %.0f 株	full
+ · activated on this device	 · 已在本设备激活	frag
+ · activation needed	 · 需要激活	frag
+ · all hosts	 · 全部寄主	frag
+ · dev build	 · 开发版	frag
+ · follow-up due	 · 待复查	full
+ · for Read aloud	 · 用于朗读	frag
+ · foreign key issues: 	 · 外键问题: 	frag
+ · last risk 	 · 上次风险 	frag
+ · most severe	 · 最严重	frag
+ · on top of the phone's font size	 · 在手机字体大小基础上	frag
+ · status: 	 · 状态: 	full
+ · the first 500 are shown; type more to narrow the search	 · 仅显示前 500 条，请输入更多文字以缩小范围	full
+ · trend: 	 · 趋势: 	frag
+ · valid until 	 · 有效期至 	frag
+ · 🗺 farm map	 · 🗺 农场地图	frag
+ · 🗺 mapped	 · 🗺 已标绘	full
+". Update the app.	"。请更新应用。	frag
+% green cover	% 绿色覆盖度	full
+% leaf area	% 叶面积	full
+% leaf damage	% 叶片为害	full
+% severity index	% 病情指数	full
+% weed cover	% 杂草覆盖度	full
+%.0f %% RH on %s (limit %.0f %%). Humid conditions can favour some pests and diseases.	相对湿度 %.0f %%，位置：%s（上限 %.0f %%）。潮湿条件可能有利于某些病虫害。	full
+%.1f insects per trap per day	每个诱捕器每天 %.1f 头昆虫	full
+%.1f °C on %s (limit %.0f °C).	%.1f °C，位置：%s（限值 %.0f °C）。	full
+%s %.0f cm (≥ 10), %s %.1f °C (> 10), %s %.1f mm (≥ 10).	%s %.0f 厘米（≥ 10），%s %.1f °C（> 10），%s %.1f 毫米（≥ 10）。	full
+%s: %s %.1f °C, %d h ≥ 90 %% RH.	%s：%s %.1f °C，%d 小时相对湿度 ≥ 90 %%。	full
+& Analytics	与分析	full
+& Encyclopedia	与百科	full
+) is already installed.	）已安装。	frag
+), not of this variety.	），并非该品种本身。	frag
+). Licensed modules are paused until it is corrected.	)。许可模块已暂停，直至修正。	frag
+). Old packages cannot be re-applied.	）。旧包不能重新应用。	frag
+). Share it now to keep a copy off this phone.	）。请立即分享，在本机以外保留一份副本。	frag
+). Update the app.	)。请更新应用。	frag
+, JPEG saved locally)	，JPEG 已保存到本地)	frag
+, but this phone's Machine ID is 	，但本机设备ID为 	frag
+, fk issues 	，外键问题 	frag
+, monitoring, prediction and control for this 	、监测、预测和防治功能，适用于此 	frag
+, not confirmed	，未确认	full
+, one folder per organism code, so the self-study project on a PC can use them too.	，每种生物代码一个文件夹，电脑上的自学习项目也可使用。	frag
+, sensor readings 	，传感器读数 	full
+,"warning":"little plant tissue found: fill the frame with the leaf on a plain background"}	,"warning":"植物组织过少：请在纯色背景上让叶片充满画面"}	full
+. Ask your license provider for a license made for this phone.	。请向许可证提供方申请为本机生成的许可证。	frag
+. Connect the gateway for live conditions.	。连接网关以获取实时环境数据。	frag
+. Copy them to USB or SD card.	。请将其复制到 U 盘或 SD 卡。	full
+. Do not base control decisions on this result alone.	。请勿仅凭此结果作出防治决策。	full
+. GPI shows only general mode-of-action guidance and never invents product names or doses.	。GPI 仅提供一般性作用机理指导，绝不编造产品名称或剂量。	frag
+. Package installation is scheduled for Phase 22.	。数据包安装计划在第 22 阶段实现。	full
+. Rainfall and leaf wetness are not used by the bundled rules.	。内置规则不使用降雨量和叶面湿润时间。	full
+. Share it to the other GPI device. SHA-256 for checking the transfer: 	。请分享到另一台 GPI 设备。用于校验传输的 SHA-256：	full
+. The bundled rules do not use rainfall or leaf wetness; the published warning rules below do.	。内置规则不使用降雨量和叶面湿润时数，下方已发表的预警规则会使用。	full
+. The symptom adds evidence to candidates whose description mentions it.	。该症状会为描述中提到它的候选对象增加证据。	frag
+. Top results are combined with the field evidence below.	。排名靠前的结果已与下方田间证据综合。	frag
+. Train again after adding photos.	。添加照片后请重新训练。	frag
+. Update the app.	。请更新应用。	frag
+. Used as the crop when at least 50% and you did not choose one. The variety is never read from the photo.	。当置信度不低于 50% 且您未选择作物时用作作物。品种从不根据照片判断。	full
+. When you did not choose a crop, its best crop answer is used and marked "please check" unless it is Likely. The variety is never read from the photo.	。若您未选择作物，将使用其最佳作物答案，除非达到“很可能”，否则标为“请核对”。品种从不由照片读取。	frag
+. Without an untreated check plot this includes natural changes; use Henderson–Tilton with a check plot for trials.	。未设不施药对照区时，该值包含自然变化；试验请设置对照区并使用 Henderson–Tilton 公式。	full
+. You can change the values.	。可以修改这些数值。	frag
+.\n\nFolder: 	。\n\n文件夹: 	full
+/<Type>/<ModelId>/\n\nRequired files: model.gpim (GPI Lite) and metadata.json (id, name, version, type, labels, dataset, metrics, thresholds, references, checksum = SHA-256 of model.gpim). Train them with the self-study project. Types: 	/<Type>/<ModelId>/\n\n必需文件：model.gpim（GPI Lite）和 metadata.json（id、名称、版本、类型、标签、数据集、指标、阈值、参考文献、校验和 = model.gpim 的 SHA-256）。可用自学习项目训练。类型：	frag
+/<Type>/<ModelId>/\n\nRequired files: model.gpim and metadata.json (id, name, version, labels, dataset, metrics, checksum = SHA-256 of model.gpim). Types that run during Identify: 	/<类型>/<模型ID>/\n\n必需文件：model.gpim 和 metadata.json（id、name、version、labels、dataset、metrics、checksum = model.gpim 的 SHA-256）。识别时运行的类型：	full
+1 year	1 年	full
+1. Add a bird's-eye photo of the farm: a drone or aerial photo, a satellite screenshot, or a photo from a hill or roof. 	1. 添加农场鸟瞰照片：无人机或航拍照片、卫星截图，或从山坡、屋顶拍摄的照片。	full
+1. Hold the sensor in dry air → capture DRY.\n2. Put it in water up to the line → capture WET.\nRelative moisture % = (dry − raw) / (dry − wet) × 100.	1. 将传感器置于干燥空气中 → 采集“干”。\n2. 将其放入水中至标线 → 采集“湿”。\n相对湿度 % = (干 − 原始值) / (干 − 湿) × 100。	full
+1. Power the GPI gateway.\n2. Pair it in Android Bluetooth settings (default name HC-05 or GPI-GW-xxxx).\n3. Tap Connect gateway and choose it.\nReadings are stored on this phone and work fully offline.	1. 打开GPI网关电源。\n2. 在Android蓝牙设置中配对（默认名称HC-05或GPI-GW-xxxx）。\n3. 点击“连接网关”并选择该设备。\n读数保存在本手机上，可完全离线使用。	full
+1. Show this request QR to the license administrator (GPI License Studio).\n2. The Studio checks the device limit and returns a signed activation QR.\n3. Scan it here. Everything stays offline.	1. 向许可证管理员 (GPI License Studio) 出示此请求二维码。\n2. Studio 检查设备数量上限，并返回已签名的激活二维码。\n3. 在此扫描。全程离线。	full
+100% local operation	100% 本地运行	full
+1st instar	1龄	full
+24 hours	24 小时	full
+2nd instar	2龄	full
+3 or more	3 次及以上	frag
+3. Choose a layer: fields are coloured by the latest screening, the risk forecast, the crop or the treatments.\n\n	3. 选择图层：田块按最近一次调查、风险预测、作物或防治记录着色。\n\n	frag
+30 days	30 天	full
+3rd instar	3龄	full
+4th instar	4龄	full
+5th instar	5龄	full
+6 hours	6 小时	full
+7 days	7 天	full
+90 days	90 天	full
+: enter a whole number.	：请输入整数。	frag
+: metadata.json missing	: 缺少metadata.json	frag
+: monitoring is usually enough. Act only if action thresholds are exceeded.	: 通常只需监测即可。仅在超过防治阈值时采取行动。	frag
+: no data	: 无数据	frag
+: record the pest level after treatment	：记录防治后的有害生物水平	frag
+: scout more often and use preventive measures early.	: 增加巡查频次，并及早采取预防措施。	frag
+: tap the corners of the field on the photo.	：在照片上点击田块的各个角点。	frag
+: weights and bias differ	：权重与偏置不一致	frag
+; this app has 	；本应用为 	frag
+; this one is 	；此包为 	frag
+?  Inconclusive: needs a sample or lab test	?  无法确定：需要采样或实验室检测	full
+? Inconclusive	? 无法确定	full
+A license is bought per crop variety. It opens that variety's pests, diseases and weeds, with screening, prediction, sensors, reports and the farm map. Send your Machine ID (Import tab) to your license provider to get one. Your own records always stay viewable and exportable.	许可证按作物品种购买，可开放该品种的害虫、病害和杂草信息，以及调查、预测、传感器、报告和农场地图功能。将本机设备ID（“导入”页）发送给许可证提供方即可获取。您自己的记录始终可查看和导出。	full
+A newer or equal package of this kind is already installed (sequence 	已安装同类型的较新或相同的包（序号 	frag
+A record of important actions such as license imports, backups, restores and model changes, kept for checking and troubleshooting.	记录许可证导入、备份、恢复和模型更改等重要操作，供核查和排查问题使用。	full
+A registration package must name its country.	登记包必须注明国家。	full
+A: standalone Bluetooth device (gateway only)\nB: gateway + up to 8 RS485 nodes (addresses 1–8 by DIP switch)\nC: several gateways and networks; connect to one gateway at a time.	A：独立蓝牙设备（仅网关）\nB：网关 + 最多8个RS485节点（地址1–8，由DIP开关设置）\nC：多个网关和网络；每次连接一个网关。	full
+AI %.1f%% · chosen by user · preliminary	AI %.1f%% · 用户选定 · 初步	full
+AI Model Management	AI 模型管理	full
+AI Pest Identification	AI 有害生物识别	full
+AI and field-evidence results are preliminary assessments. Uncertain cases are referred to a plant-protection expert, who confirms or corrects them on this device or from an exported case file.	AI 和田间证据结果均为初步评估。不确定的病例将转交植保专家，由其在本设备上或通过导出的病例文件进行确认或更正。	full
+AI image confidence is not high (	AI 图像置信度不高 (	full
+AI models	AI 模型	full
+AI results are preliminary and run only on this phone.	AI 结果为初步结果，且仅在本手机上运行。	full
+AI results are preliminary · uncertain cases go to expert review	AI 结果为初步结果 · 不确定的情况将提交专家审核	full
+AI results are preliminary; confirm with field evidence.	AI 结果仅供初步参考，请结合田间证据确认。	full
+Abbott: compared with the untreated check plot after treatment; assumes both plots started at the same level.	Abbott 公式：与处理后的不施药对照区比较；假设两个小区起始水平相同。	full
+About	关于	full
+Acceptable	可接受	frag
+Acknowledge	确认	full
+Acknowledge all	全部确认	full
+Acknowledge all alerts?	确认所有预警？	full
+Action	措施	full
+Action threshold	防治阈值	full
+Action threshold (regional guideline, same unit)	防治阈值（地区指导值，单位相同）	full
+Action threshold reached for 	已达到防治阈值：	full
+Activate	激活	frag
+Activate on this device	在本设备上激活	full
+Activation	激活	full
+Activation data is malformed.	激活数据格式错误。	full
+Activation rejected	激活被拒绝	full
+Activation text	激活文本	full
+Active	已激活	full
+Active ingredient	有效成分	frag
+Active ingredient (optional)	有效成分（可选）	full
+Active version	当前版本	full
+Active ✓	已激活 ✓	frag
+Active: My organisms v	已启用：我的生物 v	frag
+Add a bird's-eye photo of the farm in Farm Map first; then you can mark spots on it. Open Farm Map now?	请先在“农场地图”中添加农场俯视照片，然后即可在上面标记位置。现在打开农场地图吗？	full
+Add a documented case	添加一条有据可查的记录	full
+Add a farm and its fields first. Then add a bird's-eye photo of the farm and draw each field on it.	请先添加农场及其田块，然后添加农场鸟瞰照片并在上面绘制每个田块。	full
+Add a photo of the same plant	添加同一植株的照片	full
+Add another scientific name	添加其他学名	full
+Add bird's-eye photo	添加鸟瞰照片	frag
+Add farm	添加农场	full
+Add monitoring record	添加监测记录	full
+Add observation	添加观察记录	full
+Add photos	添加照片	full
+Add photos of the pests, diseases and weeds you meet, or use the identifications where you chose an organism. 	添加您遇到的害虫、病害和杂草的照片，或使用您已选定生物的识别记录。	full
+Add plot	添加小区	full
+Add training PDFs and videos (MP4, 3GP, WebM, MKV): import them here, or copy them over USB to Android/data/com.gpi.app/files/GPI/Learning. They open offline.	添加培训用的 PDF 和视频（MP4、3GP、WebM、MKV）：在此导入，或通过 USB 复制到 Android/data/com.gpi.app/files/GPI/Learning。可离线打开。	full
+Added by 	添加者 	frag
+Added to Learning materials	已添加到学习资料	full
+Adding photos of 	正在添加照片：	frag
+Address	地址	full
+Admin	管理员	full
+Admin PIN	管理员PIN	full
+Advice	建议	full
+Affected	发病数	full
+Affected part	受害部位	full
+Africa	非洲	full
+After	施药后	full
+Agent / action (e.g. Trichogramma release, pruning)	防治物/措施（如释放赤眼蜂、修剪）	full
+Agent or action (e.g. pruning)	防治物或措施（如修剪）	frag
+Agronomist	农艺师	full
+Air	空气	full
+Airborne	气传	full
+Alerts	预警	full
+Alerts & events	警报与事件	full
+All	全部	full
+All 	全部 	frag
+All (	全部 (	frag
+All are draft summaries for general use: check that a method applies in your region, and record your own field results in GPI.	以下均为通用草稿摘要：请确认方法适用于您所在地区，并在 GPI 中记录您自己的田间结果。	frag
+All categories	所有类别	full
+All crops	全部作物	full
+All crops in category	该类别下所有作物	frag
+All crops ▾	全部作物 ▾	frag
+All entries	全部条目	full
+All farms	所有农场	frag
+All farms (optional)	全部农场（可选）	frag
+All fields	全部田块	frag
+All fields of this farm and their monitoring records are deleted too. Screening records are kept without a location.	该农场的所有田块及其监测记录也会被删除。调查记录会保留，但不再关联位置。	frag
+All hosts	所有寄主	full
+All hosts ▾	所有寄主 ▾	full
+All modules	全部模块	full
+All nodes	全部节点	frag
+All organisms	全部有害生物	full
+All organisms ▾	全部有害生物 ▾	frag
+All pests	全部病虫害	full
+All pests ▾	全部病虫害 ▾	full
+All risks (	全部风险 (	frag
+All sensors OK	所有传感器正常	full
+All three conditions are met: a primary infection is possible. Not every such period leads to infection.	三项条件均满足：可能发生初侵染。并非每次满足都会发生侵染。	frag
+All time ▾	全部时间 ▾	frag
+All varieties of the crop/category	该作物/类别的所有品种	frag
+All ›	全部 ›	full
+All: pests, diseases, weeds	全部：病虫草害	full
+Also called 	又称 	full
+Alternate host	转主寄主	full
+Always follow the label: dose, PPE, re-entry interval, pre-harvest interval. Rotate IRAC/FRAC mode-of-action groups.	务必遵守标签说明：剂量、个人防护装备、再进入间隔期、安全间隔期。轮换使用 IRAC/FRAC 作用机理组别。	full
+Always follow the label: dose, PPE, re-entry interval, pre-harvest interval. Rotate IRAC/FRAC/HRAC mode-of-action groups.	务必遵守标签：剂量、个人防护装备、再进入间隔期、采收前间隔期。轮换 IRAC/FRAC/HRAC 作用机理组。	full
+An infection period: ascospores can infect. Lesions appear days later.	属侵染期：子囊孢子可侵染。病斑数日后出现。	frag
+Analyse again	重新分析	full
+Analyse this photo again	重新分析这张照片	full
+Analysing on the device…	正在设备上分析…	full
+Analysis steps	分析步骤	full
+Analyze anyway	仍然分析	full
+Anamorph name	无性型名称	full
+Annual	一年生	full
+Answers come only from documents stored on this device, with their sources. GPI does not generate scientific references or pesticide instructions.	答案仅来自本机存储的文档，并附出处。GPI 不生成科学文献或农药使用说明。	full
+Any	任意	frag
+Any part	任意部位	full
+Aphid-transmitted	蚜虫传播	full
+Aphid-transmitted (non-persistent)	蚜虫传播（非持久性）	full
+App lock	应用锁	full
+App version	应用版本	full
+Applied	已施用	full
+Applied 	施用于 	frag
+Apply	应用	full
+Apply 	施用 	frag
+Apply or cancel the crop first.	请先应用或取消裁剪。	full
+Aquatic weeds	水生杂草	full
+Area	面积	full
+Area (ha)	面积（公顷）	full
+Area (hectares)	面积（公顷）	full
+Armoured scale	盾蚧	full
+Asia	亚洲	full
+Ask or search: e.g. resistance, traps, silkworm hygiene	提问或搜索：如抗性、诱捕器、蚕室卫生	full
+Assess	评估	full
+Assessment	评估	full
+Assessment is based on damage only because no action thresholds were entered. 	由于未输入防治阈值，评估仅基于为害程度。	full
+Assign to field	分配到田块	full
+Audit entries	审计记录	full
+Author	作者	full
+Average count per sampling unit	每取样单元平均数量	full
+Average counts per day	每日平均虫量	full
+Average temperature during that wet period (°C)	该湿润期的平均气温（°C）	full
+Avg count	平均虫量	full
+Avoid these groups where a registered alternative exists, and rotate groups between applications.	在有登记替代产品时应避免这些分组，并在各次施药间轮换分组。	full
+Awaiting review. Expert: please reply with the confirmed or corrected identification, your name and organisation, and any notes.	等待审核。专家：请回复确认或更正后的鉴定结果、您的姓名和单位，以及任何备注。	full
+Back	返回	full
+Backup failed: 	备份失败: 	frag
+Backup password	备份密码	full
+Backup password (min. 6 characters)	备份密码（至少 6 个字符）	full
+Backup saved	备份已保存	full
+Backup saved: 	备份已保存: 	full
+Backups are encrypted with your password (AES-256-GCM) and kept in GPI's Backups folder. Use Share to keep a copy on a computer, USB stick or another phone; a backup left only on this phone is lost with the phone.	备份使用您的密码加密（AES-256-GCM），保存在 GPI 的备份文件夹中。请用“分享”把副本保存到电脑、U 盘或另一部手机；只留在本机的备份会随手机一起丢失。	full
+Backups are encrypted with your password (AES-256-GCM) and saved to 	备份使用您的密码加密（AES-256-GCM），保存至 	full
+Bacterial diseases	细菌性病害	full
+Bark	树皮	full
+Base map	底图	full
+Base map image could not be read: 	无法读取底图图片：	full
+Base map image missing: 	缺少底图图片：	full
+Base map: 	底图：	full
+Before	施药前	full
+Below action thresholds or no thresholds entered: continue monitoring. 	低于防治阈值或未输入阈值：继续监测。	full
+Below the hours needed for infection at this temperature.	低于该温度下侵染所需时数。	frag
+Biological	生物防治	full
+Biological control	生物防治	full
+Biology	生物学特性	frag
+Bird's-eye photo of 	鸟瞰照片：	frag
+Bird's-eye view · Field boundaries · Pest layers	鸟瞰图 · 田块边界 · 病虫害图层	full
+Bird's-eye · Fields · Pest layers	鸟瞰图 · 田块 · 病虫害图层	full
+Birds	鸟类	full
+Block height shows the forecast risk.	方块高度表示预测风险。	full
+Block height shows the number of treatments.	方块高度表示防治次数。	full
+Block height shows the pest pressure of the latest screening.	方块高度表示最近一次调查的有害生物压力。	full
+Blocks show the crop of each field.	方块显示各田块的作物。	full
+Bluetooth Classic SPP to Arduino Nano + HC-05; RS485 nodes	蓝牙经典 SPP 连接 Arduino Nano + HC-05；RS485 节点	full
+Both days meet the criteria: a blight risk period. Check the crop and your region's blight warnings.	两天均满足判据：属晚疫病风险期。请检查作物并关注本地晚疫病预警。	full
+Both photos give the same top answer.	两张照片给出相同的首选结果。	full
+Boundary saved.	边界已保存。	full
+Boundary: %d corners, %.1f %% of the photo.	边界：%d 个角点，占照片的 %.1f %%。	full
+Broadleaf weeds	阔叶杂草	full
+Browse & Manage	浏览与管理	full
+Bud break	萌芽	full
+Bud formation	花芽形成	full
+Build toolchain	构建工具链	full
+Built-in GPI Lite engine, on this device only · 	内置 GPI Lite 引擎，仅在本设备运行 · 	frag
+Bulb	鳞茎	full
+Bundled pest, crop and variety records are draft summaries with citations and must be reviewed by qualified experts before operational use. Risk rules are draft heuristics. GPI does not invent pesticide recommendations: use only products registered in your country and follow the label. Always confirm critical identifications with your national plant protection or extension service.	内置的害虫、作物和品种记录为附有引用来源的草稿摘要，正式使用前须经合格专家审核。风险规则为草拟的经验规则。GPI 不会自行编造农药推荐：仅使用在您所在国家登记的产品，并遵守标签说明。关键鉴定结果请务必向本国植保或农技推广部门确认。	full
+Bundled records are concise summaries written for this app, with citations. They are drafts until reviewed by a qualified entomologist or plant protection officer.	内置记录为本应用编写的简要摘要，附有引文。在经合格的昆虫学家或植保人员审核之前，均为草稿。	full
+Calibration	校准	full
+Camera	相机	full
+Camera diagnosis	拍照诊断	full
+Camera · AI · Sensors · Field evidence	相机 · AI · 传感器 · 田间证据	full
+Camera · Gallery · Local AI	相机 · 相册 · 本地 AI	full
+Cancel	取消	full
+Candidates	候选	full
+Cannot create 	无法创建 	frag
+Cannot open file	无法打开文件	full
+Capture DRY	采集“干”	full
+Capture GPS position	获取 GPS 位置	full
+Capture WET	采集“湿”	full
+Capture → Identify → Screen → Monitor → Analyze → Predict → Prevent → Control → Evaluate.	采集 → 识别 → 调查 → 监测 → 分析 → 预测 → 预防 → 防治 → 评估。	full
+Case not found.	未找到病例。	full
+Catalog no.	目录编号	full
+Category	类别	full
+Category 	类别 	frag
+Change	变化	full
+Change photo	更换照片	frag
+Check plot	对照区	full
+Check plot after (optional)	对照区处理后（可选）	full
+Check plot before (optional)	对照区处理前（可选）	full
+Check plot level before (untreated)	对照区处理前水平（不施药）	full
+Check the crop.	请核对作物。	full
+Check the identification keys and tap ✔ Choose on the right candidate to confirm it.	请对照识别要点，在正确的候选项上点击 ✔ 选择 以确认。	full
+Checksum mismatch: file is damaged or was modified	校验和不匹配: 文件已损坏或被修改	full
+Checksum verified (SHA-256)	校验和已验证（SHA-256）	full
+Checksum verified (SHA-256) · runs on this device	校验和已验证（SHA-256）· 可在本设备运行	full
+Checksum verified, but the model cannot run in GPI: 	校验和已验证，但模型无法在 GPI 中运行：	frag
+Chemical	化学防治	full
+Chemical control	化学防治	full
+China	中国	frag
+Chinese names (中文名)	中文名	full
+Choose a .gpibk file made with Create encrypted backup.	请选择用“创建加密备份”生成的 .gpibk 文件。	full
+Choose a crop…	选择作物…	full
+Choose a host, then a variety. Each variety is unlocked with its QR license.	先选择寄主，再选择品种。每个品种需通过其QR许可证解锁。	full
+Choose crop, tree or flower…	选择作物、树木或花卉…	full
+Choose it under Field evidence: a photo cannot show the variety	请在“田间证据”中选择：照片无法显示品种	full
+Choose one…	请选择…	full
+Choose pest from list	从列表选择害虫	full
+Choose pest, disease or weed…	选择害虫、病害或杂草…	full
+Choose pest…	选择病虫害…	full
+Choose the crop.	请选择作物。	frag
+Choose the farm.	请选择农场。	full
+Choose the field.	请选择田块。	frag
+Choose the growth stage.	请选择生育期。	frag
+Choose the organism to let this measurement count in its risk forecast.	请选择有害生物，使该测量计入其风险预测。	frag
+Choose the target organism.	选择防治对象。	full
+Choose your variety	选择您的品种	full
+Choose…	选择…	full
+Chosen by user · preliminary	用户选定 · 初步	frag
+Chosen by you	由您选择	full
+Class	纲	full
+Clear search history?	清除搜索历史？	full
+Climber	攀援植物	full
+Clock error	时钟错误	full
+Clock error; 	时钟错误；	full
+Close	关闭	full
+Cocoon yield (kg or count)	蚕茧产量（千克或粒数）	full
+Colour-based estimate made offline. Check the overlay; for official assessments use the standard rating method for the crop.	基于颜色的离线估算。请检查叠加图层；正式评估请使用该作物的标准分级方法。	full
+Combined from	合并自	full
+Combines pest-specific environmental rules, recent screening counts and data quality. The bundled rules are DRAFT summaries and must be validated locally; use results as monitoring guidance, not as a treatment decision.	综合有害生物特定的环境规则、近期调查虫量和数据质量。内置规则为草稿摘要，必须经本地验证；结果仅作监测参考，不作为防治决策依据。	full
+Common names	常用名	full
+Compare with related species	与近缘种比较	full
+Conditions	条件	full
+Conditions met	条件满足	frag
+Conditions now	当前条件	full
+Conditions used	使用的条件	full
+Confidence	置信度	full
+Connect the gateway for live conditions.	连接网关以获取实时环境数据。	frag
+Connect the sensors or record a pest count to estimate today's risk.	连接传感器或记录虫口数量，以估算今日风险。	frag
+Connected (offline Bluetooth)	已连接（离线蓝牙）	frag
+Connecting…	正在连接…	frag
+Consider control options under IPM (non-chemical first; registered products only). 	请在综合防治(IPM)框架下考虑防治措施（优先非化学方法；仅使用已登记产品）。	full
+Contact-transmitted	接触传播	full
+Context	背景	full
+Contrast enhanced	已增强对比度	full
+Control	防治	full
+Control Methods	防治方法	full
+Control action	防治措施	full
+Control advice	防治建议	full
+Control effectiveness report	防治效果报告	full
+Control plan locked	防治方案已锁定	full
+Cool: insect activity and development are slow, so pressure builds slowly.	气温偏低：昆虫活动和发育缓慢，虫口压力上升较慢。	full
+Copied	已复制	full
+Copied.	已复制。	full
+Copy	复制	full
+Copy both files by USB. GPS positions are captured from Farms (⋮ → Capture GPS position) and in pest screening; measurements and treatments use a recent GPS fix when one exists. No internet is used.	通过 USB 复制这两个文件。GPS 位置可在农场（⋮ → 获取 GPS 位置）和有害生物调查中获取；测量和处理记录在有近期 GPS 定位时会使用它。不使用互联网。	full
+Copy request text	复制请求文本	full
+Copy result	复制结果	full
+Copy the model folder by USB or SD card to:\n	通过USB或SD卡将模型文件夹复制到：\n	frag
+Corrected	已更正	full
+Cosmopolitan	世界性分布	full
+Could not copy the file.	无法复制文件。	full
+Could not open the image.	无法打开图像。	full
+Could not remove 	无法删除 	frag
+Count	数量	full
+Count %.1f %s (n=%d)%s	数量 %.1f %s (n=%d)%s	full
+Count before and after recorded control actions	防治措施记录前后的虫量	full
+Country (as in national registration package)	国家（与国家登记数据包一致）	full
+Country / jurisdiction	国家/管辖区	full
+Country or region	国家或地区	full
+Counts	虫量	full
+Counts cannot be negative.	数量不能为负数。	full
+Create encrypted backup	创建加密备份	full
+Critical	危急	full
+Crop	作物	full
+Crop & variety	作物与品种	full
+Crop *	作物 *	full
+Crop / Vegetable / Fruit / Sericulture	作物 / 蔬菜 / 果树 / 蚕桑	full
+Crop / host	作物 / 寄主	full
+Crop / variety	作物/品种	full
+Crop classifier	作物分类模型	frag
+Crop details	作物详情	full
+Crop recognition (	作物识别（	frag
+Crop recognition skipped: no active CropClassifier model	已跳过作物识别：没有启用的作物分类模型	frag
+Crop to the pest or damaged area for the best result, then analyze.	裁剪至害虫或受害部位以获得最佳效果，然后进行分析。	full
+Crops	作物	full
+Crops & Varieties	作物与品种	full
+Cultivars, hybrids, inbred lines, landraces, strains and races are listed separately. A license opens variety-specific advice.	栽培品种、杂交种、自交系、地方品种、品系和生理小种分别列出。授权后可查看品种专属建议。	full
+Cultural	农业防治	full
+Current risk	当前风险	full
+Current soil raw	当前土壤原始值	full
+DHT22 on %s is not responding.	%s 上的 DHT22 无响应。	full
+DRAFT model: monitoring guidance only	草稿模型: 仅供监测参考	full
+DRAFT rule-based model. Validate against local pest-specific models before making treatment decisions.	基于规则的草稿模型。做出防治决策前，请与本地特定有害生物模型进行对比验证。	full
+Daily sensor summary (UTC days)	每日传感器汇总（UTC日）	full
+Damage	为害	full
+Damage %	为害 %	full
+Damage analysis	为害分析	full
+Damage severity	为害严重度	full
+Damage: 	为害：	full
+Damaged leaf area. Photograph one leaf (or leaflet) filling the frame, on a plain background, in diffuse light. Yellowing, brown and necrotic tissue is measured against healthy green tissue. Holes are not counted.	叶片受害面积。拍摄一片叶片（或小叶）使其充满画面，使用纯色背景和柔和散射光。以健康绿色组织为参照，测量黄化、褐变和坏死组织。孔洞不计入。	full
+Dark theme	深色主题	full
+Dashboard	仪表盘	full
+Data & backup	数据与备份	full
+Data Management	数据管理	full
+Data quality	数据质量	full
+Data quality: 	数据质量: 	frag
+Data too short to be a signed GPI record.	数据过短，不是已签名的 GPI 记录。	full
+Database	数据库	full
+Database restored.	数据库已恢复。	full
+Date	日期	full
+Date & time	日期与时间	full
+Dates	日期	full
+Days the trap was exposed (for insects/day)	诱捕器放置天数（用于计算每天虫量）	frag
+Decreasing	下降	frag
+Decrypted file is not a SQLite database	解密后的文件不是 SQLite 数据库	full
+Defoliator	食叶害虫	full
+Delete	删除	full
+Delete 	删除 	frag
+Delete this identification?	删除此识别记录？	full
+Delete this name	删除此名称	full
+Delete this name?	删除此名称？	full
+Delete this record	删除此记录	full
+Delete this record?	删除此记录？	full
+Delete treatment	删除处理	full
+Depends on product. Check the national label.	视产品而定。请查阅国家登记标签。	full
+Describe: e.g. yellow spots, holes, white powder, wilting…	描述：如黄斑、孔洞、白粉、萎蔫…	full
+Description	描述	full
+Details	详情	full
+Details are locked	详细信息已锁定	full
+Details ›	详情 ›	full
+Detect	检测	full
+Detect (AI + sensors)	检测（AI + 传感器）	full
+Detected	已检出	full
+Detection from symptoms and conditions only. 	仅根据症状和条件进行检测。 	frag
+Detection history	检测记录	full
+Detection records	检测记录	full
+Development build: all varieties are open. 🔒 marks varieties that need a license in the release build.	开发版：所有品种均已开放。🔒 标记的品种在正式版中需要许可证。	full
+Development build: modules are unlocked for testing	开发版本：模块已解锁以供测试	full
+Device	设备	full
+Device activation	设备激活	full
+Device clock	设备时钟	full
+Device limit	设备数量上限	full
+Device: 	设备: 	frag
+Devices	设备	full
+Diagnose a plant	诊断植物	full
+Differences reflect your own records only and are not validated susceptibility ratings.	差异仅反映您自己的记录，并非经验证的感病性评级。	full
+Disable	停用	full
+Disabled	已停用	frag
+Discard	放弃	full
+Discard this plan?	放弃此方案？	full
+Discard this screening?	放弃本次病虫调查？	full
+Disconnect	断开连接	full
+Disease cycle	病害循环	frag
+Disease details	病害详情	full
+Diseases	病害	full
+Distribution	分布	full
+Documented resistance	已记录抗性	full
+Documented resistance cases	有记录的抗性案例	full
+Dormancy	休眠	full
+Dose	剂量	full
+Dose / rate (as on the label)	剂量/用量（按标签）	full
+Draft environmental rule	环境规则草案	full
+Draft record: needs expert review	草稿记录: 需专家审核	full
+Draft record: not yet reviewed	草稿记录：尚未审核	full
+Draft rule-based estimates. Validate locally before use in treatment decisions.	基于规则的草稿估算。用于防治决策前请进行本地验证。	full
+Drag to move · pinch to zoom · twist two fingers to rotate · slide two fingers up or down to tilt · double-tap for the whole farm.	拖动可移动 · 双指缩放 · 双指旋转可转动 · 双指上下滑动可倾斜 · 双击查看整个农场。	full
+Draw at least one field first.	请先至少绘制一个田块。	full
+Draw boundary	绘制边界	frag
+Draw which field?	绘制哪个田块？	full
+Drawing	正在绘制	full
+Drawing 	正在绘制 	frag
+Dry air: infection risk is lower now. Keep monitoring.	空气干燥：目前侵染风险较低，请持续监测。	full
+Dry soil	土壤干燥	full
+Dry soil (relative %)	干燥土壤（相对 %）	full
+Dry soil: soil-applied (pre-emergence) herbicides need moisture to work (check the label). Hand weeding is easier in moist soil.	土壤干燥：土壤处理（芽前）除草剂需要一定湿度才能起效（请查看标签）。土壤湿润时人工除草更容易。	full
+EPPO code	EPPO 代码	full
+EU quarantine pest	欧盟检疫性有害生物	full
+Each box is a part of the photo where the model sees the symptom (sliding windows). Look closely at these areas; boxes are a guide, not a measurement.	每个框是模型在照片上看到该症状的区域（滑动窗口）。请仔细查看这些区域；框仅供参考，并非测量结果。	full
+Each point is a forecast saved on this phone (score 0–100). This is the record of past runs, not a projection of the coming days.	每个点是保存在本机的一次预测（得分 0–100）。这是以往运行的记录，不是对未来几天的推测。	frag
+Earlier forecasts (last 90 days)	以往预测（最近 90 天）	full
+Effectiveness	防效	full
+Egg (incubation)	卵（孵化期）	full
+Egg batch (batch code / quantity)	蚕种批次（批次编号 / 数量）	full
+Egg batches, rearing and cocoon production records, stored locally.	蚕种批次、饲养及蚕茧生产记录，保存在本地。	full
+Empty	空	full
+Empty file.	空文件。	full
+Emulator: these times describe the computer running it, not a phone.	模拟器：这些时间反映的是运行它的电脑，而不是手机。	full
+Encyclopedia	百科	frag
+Encyclopedia search ("rice")	百科搜索（"rice"）	full
+English. Translation packs can be added offline.	英语。可离线添加翻译包。	full
+Enhance	增强	full
+Ensemble members differ in outputs	集成模型成员的输出数量不一致	full
+Ensemble without members	集成模型没有成员	full
+Enter 10 to 3600 seconds.	请输入 10 到 3600 秒。	frag
+Enter a number	请输入数字	full
+Enter a number.	请输入数字。	full
+Enter a percentage from 0 to 100.	请输入 0 到 100 之间的百分比。	frag
+Enter a temperature from −40 °C.	请输入不低于 −40 °C 的温度。	frag
+Enter a temperature up to 70 °C.	请输入不超过 70 °C 的温度。	frag
+Enter a value from 0.	请输入不小于 0 的数值。	frag
+Enter the admin PIN to continue.	请输入管理 PIN 以继续。	full
+Enter the exposure days for a daily rate	请输入放置天数以计算日均值	frag
+Enter the number of specimens in at least one grade: nothing was examined.	请至少在一个级别中输入样本数：尚未调查任何样本。	full
+Enter the threshold from your local extension service. Leave empty if unknown.	请填写当地农技推广部门的阈值。未知可留空。	full
+Enterprise	企业	full
+Environment	环境	full
+Environmental / sensor history	环境 / 传感器历史	full
+Error code 	错误代码 	frag
+Error: 	错误: 	frag
+Estimated share of plant tissue (or plants) visibly damaged.	可见受害植株组织（或植株）的估计比例。	full
+Europe	欧洲	full
+Evaluate 	评估 	frag
+Evaluate effectiveness	评估防效	frag
+Evaluated	已评估	full
+Every analysed photo is kept here. Tap an entry to open it again or delete it.	每张分析过的照片都保存在这里。点击条目可再次打开或删除。	full
+Every analysed photo is kept here. Touch and hold an entry to delete it.	每张分析过的照片都保存在这里。长按条目可删除。	full
+Evidence	证据	full
+Evidence score	证据评分	full
+Evidence score %.0f%%	证据评分 %.0f%%	full
+Examine a sample of specimens (for example 20 plants along a W walk) and count how many fall in each severity grade of the scale you use; grade 0 is healthy. 	调查一组样本（例如按W形路线取20株），按所用分级标准统计每一级的样本数；0级为健康。	full
+Examined	调查数	full
+Example	示例	full
+Example from another crop, for orientation only:	其他作物的示例，仅供参考：	full
+Exchange export failed: 	交换文件导出失败: 	full
+Exchange file created	已创建交换文件	full
+Expert	专家	full
+Expert 	专家 	full
+Expert case #	专家病例 #	full
+Expert name and organisation	专家姓名和单位	full
+Expert review	专家审核	full
+Expert verdict	专家结论	full
+Expert verification recommended: 	建议专家审核: 	full
+Expired	已过期	full
+Expired: will be stored but not active	已过期：将被保存但不会生效	full
+Explore	探索	full
+Export complete	导出完成	full
+Export failed: 	导出失败: 	frag
+Export pending records to exchange file	将待导出记录导出到交换文件	full
+Export screening, counts, predictions and sensors	导出调查、计数、预测和传感器数据	full
+Export screening, counts, predictions, sensors and detections	导出调查、计数、预测、传感器和识别记录	full
+Extra large	特大	full
+F1 hybrid	F1 杂交种	full
+Factors	因素	full
+Family	科	full
+Farm	农场	full
+Farm / Location	农场 / 地点	full
+Farm / Location *	农场/地点 *	full
+Farm / location	农场 / 地点	full
+Farm Map	农场地图	full
+Farm map	农场地图	full
+Farm map · GeoJSON	农场地图 · GeoJSON	full
+Farm map · bird's-eye GIS	农场地图 · 鸟瞰 GIS	full
+Farm, field, crop and growth stage are required.	农场、田块、作物和生育期为必填项。	full
+Farm: 	农场: 	full
+Farms & fields	农场与田块	full
+Farms · Fields · GPS	农场 · 田块 · GPS	full
+Fast	快	full
+Favourite	收藏	full
+Favourites	收藏	full
+Fertilizer applied	已施肥	full
+Fewer than 10 specimens: the result is very uncertain. Examine more where you can.	样本少于10个：结果很不确定。请尽量多调查一些。	full
+Field	田块	full
+Field & Crop	田块与作物	full
+Field & Greenhouse Environment Monitoring	田间与温室环境监测	full
+Field (weeds)	田间 (杂草)	full
+Field / Plot	田块 / 地块	full
+Field / Plot *	田块/地块 *	full
+Field / plot	田块 / 地块	full
+Field Monitoring	田间监测	full
+Field User	田间用户	full
+Field analysis	田间分析	full
+Field boundaries are kept; they are drawn on a plain sheet until a new photo is added.	田块边界会保留；在添加新照片之前，它们绘制在空白底图上。	full
+Field context	田间情况	full
+Field crops	大田作物	full
+Field position 	田块位置 	full
+Field scouting	田间巡查	full
+Field validation	田间验证	full
+Field · Vegetable · Fruit	大田 · 蔬菜 · 果树	full
+Field: 	田块: 	full
+Fields inside a farm and their monitoring records are deleted too. Screening records are kept without a location.	农场内的田块及其监测记录也将被删除。调查记录将保留，但不含位置信息。	full
+Fields · Pest layers · 3D	田块 · 病虫害图层 · 3D	full
+File not found	找不到文件	full
+Files (.gpipkg) from your license provider with license revocations, the national list of registered pesticide products, or library updates. Each package is checked against the app's signing keys before anything changes, and an older package cannot replace a newer one.	来自许可证提供方的文件（.gpipkg），包含许可证吊销列表、国家登记农药产品清单或知识库更新。任何更改之前都会用应用的签名密钥检查每个更新包，旧的更新包不能替换较新的更新包。	full
+Find a crop, tree, flower or variety…	查找作物、树木、花卉或品种…	full
+Finish or cancel the drawing first.	请先完成或取消绘制。	full
+Firmware	固件	full
+First recorded (year)	首次记录年份	full
+Flower	花	full
+Flowering	开花	full
+Flowering / heading	开花/抽穗	full
+Flowers	花卉	full
+Folder: 	文件夹: 	frag
+Follow the integrated plan below and keep monitoring.	请按以下综合方案执行并持续监测。	full
+Follow the registered label: PPE, re-entry interval and pre-harvest interval.	遵守登记标签：个人防护装备、再进入间隔期和安全间隔期。	full
+Follow-up	复查	full
+Follow-up in 	复查间隔 	frag
+Follow-up was due 	复查已逾期 	frag
+Follow-ups due	待复查	full
+For each field and pest, consecutive screenings are compared. A control action recorded in Field Monitoring between them is listed. Change = later count vs earlier count.	按田块和有害生物比较相邻两次调查，并列出两次调查之间在田间监测中记录的防治措施。变化 = 后一次虫量对比前一次虫量。	full
+For the reviewing expert: compare the photo and evidence with the identification keys, then record the verdict. It is saved with your name and time.	审核专家请注意：将照片和证据与鉴定检索表进行比对，然后记录结论。结论将连同您的姓名和时间一并保存。	full
+Forest	森林	full
+Forest pathogen	森林病原	full
+Forestry	林业	full
+Forestry weed	林地杂草	full
+Former name	曾用名	full
+Found	发现	full
+Free modules	免费模块	full
+From gallery	从相册选择	full
+From the GPI/Maps folder (copied by USB)	来自 GPI/Maps 文件夹（通过 USB 复制）	full
+From the gallery (drone, aerial or satellite picture)	来自相册（无人机、航拍或卫星图片）	full
+From the sensor reading of 	来自传感器读数，时间 	frag
+Fruit	果实	full
+Fruit borer	蛀果害虫	full
+Fruit development	果实发育	full
+Fruit fly	实蝇	full
+Fruit set	坐果	full
+Fruiting / head or bulb formation	结果/结球或鳞茎形成	full
+Fruits	果树	full
+Fungal diseases	真菌性病害	full
+Fungicide resistance	抗杀菌剂	full
+GIS layer exported	GIS 图层已导出	full
+GPI Lite model	GPI Lite 模型	full
+GPI Machine ID	GPI 设备ID	full
+GPI activation request	GPI 激活请求	full
+GPI analyses each photo and combines them into one result. Crop and rotate apply to the first photo only.	GPI 逐张分析并合并为一个结果。裁剪和旋转只作用于第一张照片。	frag
+GPI calculates the disease incidence and the severity index. Incidence alone is not yield loss.	GPI 计算发病率和病情指数。仅凭发病率不能代表产量损失。	frag
+GPI combines the photo, your crop and variety, the symptoms and the live sensor conditions to rank pests, diseases and weeds. Everything runs on this phone.	GPI 综合照片、作物与品种、症状及实时传感器条件，对病虫草害进行排序。所有运算均在本机完成。	full
+GPI expert verification case #	GPI 专家审核病例 #	full
+GPI farm map · 	GPI 农场地图 · 	frag
+GPI field data	GPI 田间数据	full
+GPI is locked	GPI 已锁定	full
+GPI license request	GPI 许可证申请	full
+GPI ranks candidates from your crop, the affected part, your description and the sensor conditions.	GPI 根据作物、受害部位、您的描述及传感器条件对候选结果进行排序。	frag
+GPI seed catalog 	GPI种子目录 	full
+GPI speed check	GPI 速度检查	full
+GPI user guide	GPI 用户指南	full
+GPI — Global Pest Intelligence	GPI — 全球有害生物智能	full
+GPI — Global Pest Intelligence · 	GPI — 全球有害生物智能 · 	frag
+GPS is switched off. Enable Location (GPS) in system settings.	GPS 已关闭。请在系统设置中开启定位 (GPS)。	full
+Gallery	相册	full
+Gateway	网关	frag
+Gateway 	网关 	frag
+Gateway error	网关错误	full
+Gateway sensors	网关传感器	frag
+Gateway/node	网关/节点	full
+General. Check applicability for your region.	通用。请核实是否适用于您所在地区。	full
+Generate report	生成报告	full
+Generated offline by GPI. AI diagnoses are preliminary assessments and must be verified by an expert before control decisions where the result is uncertain.	由 GPI 离线生成。AI 诊断结果为初步评估，在结果不确定的情况下，须经专家审核后方可作出防治决策。	full
+Generated offline by GPI. Reference data is draft until verified by local experts. Use only pesticide products registered in your country.	由GPI离线生成。参考数据为草稿，需经当地专家审核。请仅使用在您所在国家登记的农药产品。	full
+Genus	属	full
+GeoJSON exported	GeoJSON 已导出	full
+Geographic Pest Map	病虫害地理分布图	full
+Geographic maps	地理地图	full
+Global Pest Intelligence	全球有害生物智能	full
+Global Pest Intelligence (GPI)	全球有害生物智能 (GPI)	full
+Good	良好	full
+Good afternoon	下午好	full
+Good evening	晚上好	full
+Good match	匹配良好	frag
+Good morning	早上好	full
+Good night	晚安	full
+Grade 	级别 	frag
+Grade 0 · healthy	0级 · 健康	frag
+Grain	籽粒	full
+Grain or boll filling	籽粒或棉铃充实	full
+Grass weeds	禾本科杂草	full
+Greenhouse	温室	full
+Growing season	生长季	full
+Growth stage	生育期	full
+Growth stage *	生育期 *	full
+Guide	指南	full
+Harvest	收获	full
+Harvest (cut flowers)	采收（切花）	full
+Harvest / rotation	收获/轮作	full
+Help · user guide	帮助 · 用户指南	full
+Henderson–Tilton: corrected with the untreated check plot before and after treatment.	Henderson–Tilton 公式：用不施药对照区处理前后的水平校正。	full
+Herbicide resistance	抗除草剂	full
+Herbicide-resistant	抗除草剂	full
+Heteroecious rust	转主寄生锈菌	full
+Hide audit history	隐藏审计记录	full
+High	高	full
+High (4)	高 (4)	full
+High contrast · for bright daylight	高对比度 · 适合强光下使用	full
+High humidity	湿度过高	full
+High humidity (%)	高湿度 (%)	full
+High risk: 	高风险：	full
+High temperature	温度过高	full
+High temperature (°C)	高温 (°C)	full
+High/critical	高/严重	full
+Highest risk. Each line is one rule or record that moved the score.	最高风险。每一行是影响得分的一条规则或记录。	full
+History	历史	full
+History requested	已请求历史数据	full
+History ›	历史 ›	full
+Home	首页	full
+Host	寄主	full
+Hosts	寄主	full
+Hot: if a spray is needed, apply early morning or evening to reduce drift and evaporation and to protect pollinators.	高温：如需喷药，请在清晨或傍晚施用，以减少飘移和蒸发并保护传粉昆虫。	full
+How it works	使用方法	full
+How licenses work	许可证说明	full
+Human safety	人员安全	full
+Humid: infection conditions are present. Protective measures work best before infection; improve air flow and avoid overhead irrigation.	湿度高：已具备侵染条件。保护性措施在侵染前效果最佳；请改善通风并避免喷灌。	full
+Humidity	湿度	full
+Humidity (%)	湿度 (%)	full
+Hutton criteria	Hutton 标准	full
+Hutton criteria, AHDB Potatoes national warning system for Great Britain (2017), from Dancey, Skelsey and Cooke, James Hutton Institute. Replaced the Smith Period.	Hutton 标准，AHDB Potatoes 英国全国预警系统（2017），来自 Dancey、Skelsey 和 Cooke，James Hutton Institute。取代了 Smith Period。	full
+ID keys	识别要点	full
+IPM · Bio / Organic / Chemical	IPM · 生物 / 有机 / 化学	full
+IPM · Bio · Chemical	IPM · 生物 · 化学	full
+Identification characteristics	鉴定特征	full
+Identification history	鉴定历史	full
+Identifications	鉴定记录	full
+Identified	已识别	full
+Image error: 	图片错误: 	frag
+Image is dark. Use more light or avoid shade, or tap ☀ Light before identifying.	图像偏暗。请增加光线或避开阴影，或在识别前点击 ☀ 光线。	full
+Image is dark. Use more light or avoid shade.	图像偏暗。请增加光照或避开阴影。	full
+Image is over-exposed. Avoid direct glare, or tap ☀ Light before identifying.	图像过曝。请避免强光直射，或在识别前点击 ☀ 光线。	full
+Image is over-exposed. Avoid direct glare.	图像过曝。请避免强光直射。	full
+Image looks blurred. Hold steady and tap to focus.	图像模糊。请保持稳定并点击对焦。	full
+Image preprocessing (	图像预处理 (	frag
+Image quality	图像质量	full
+Image quality: 	图像质量: 	frag
+Impact	影响	frag
+Import	导入	full
+Import a GPI license	导入 GPI 许可证	full
+Import a license	导入许可证	full
+Import failed: 	导入失败：	frag
+Import update package	导入更新包	full
+In Detect, use "Request expert verification" for any result you are not sure about. Low-confidence results are flagged automatically.	在识别中，对任何不确定的结果请使用“请求专家审核”。低置信度结果会被自动标记。	full
+Incidence	发病率	full
+Incidence %.1f%% · severity index %.1f%% · %d %s	发病率 %.1f%% · 病情指数 %.1f%% · %d %s	full
+Incidence & severity	发病率与病情指数	full
+Incidence = 100 × affected ÷ examined. Severity index (McKinney) = 100 × Σ(specimens × grade) ÷ (examined × 	发病率 = 100 × 发病数 ÷ 调查数。病情指数（McKinney）= 100 × Σ(样本数 × 级别) ÷ (调查数 × 	frag
+Increase scouting to every 2–3 days, check traps and economic thresholds before acting.	将巡查频率提高到每2–3天一次，采取措施前检查诱捕器和经济阈值。	full
+Increasing	上升	full
+Individual	个人	full
+Inference	推理	full
+Inference history	推理记录	full
+Infestation before treatment	施药前发生程度	full
+Infestation level	发生程度	full
+Infestation levels	发生程度	full
+Info	信息	full
+Information is organised by variety: resistance, risk and control advice depend on it. A variety opens after its GPI QR license is scanned.	信息按品种组织：抗性、风险和防治建议均取决于品种。扫描品种的GPI二维码许可证后即可打开。	full
+Insect counting. Photograph a yellow or blue sticky trap straight from above, filling the frame. Dark insects on the board are counted; each counted insect is boxed in red so you can check.	昆虫计数。从正上方拍摄黄色或蓝色粘虫板，使其充满画面。板上的深色昆虫将被计数；每只计数的昆虫都会用红框标出，便于核对。	full
+Insecticide resistance	抗杀虫剂	full
+Insects	昆虫	full
+Inspect fields now. Action threshold is exceeded: choose control options under IPM, non-chemical first, then registered products only.	立即检查田块。已超过防治阈值: 按IPM选择防治方案，优先非化学方法，其次仅使用已登记产品。	full
+Install a model (offline)	安装模型（离线）	full
+Install update package	安装更新包	full
+Installed models (	已安装模型 (	frag
+Installing	正在安装	full
+Insufficient data	数据不足	full
+Integrated Pest Management	综合防治(IPM)	full
+Integrated Pest Management: prevention and non-chemical options first. Chemical control: registered products in your country only.	综合防治(IPM)：优先采用预防和非化学措施。化学防治：仅使用在您所在国家登记的产品。	full
+Integrity check	完整性检查	full
+Interval 	间隔 	frag
+Invasive	入侵	full
+Irrigation	灌溉	full
+It is kept on this phone only.\n2. Draw each field: tap its corners on the photo, then Save. Pinch to zoom for precise corners; double-tap to see the whole farm.\n	照片只保存在本手机上。\n2. 绘制每块田：在照片上依次点击田块的各个角，然后保存。双指缩放可精确定位；双击可查看整个农场。\n	frag
+It keeps the screens of this app closed until the PIN is entered. It does not encrypt the database on the phone, 	在输入 PIN 之前，本应用的界面保持关闭。它不会加密手机上的数据库，	full
+It keeps the screens of this app closed until the PIN is entered. It does not encrypt the database on the phone, so it does not protect the data from someone who can read the phone's storage. Use the phone's own screen lock for that, and keep backups, which carry their own password.	在输入 PIN 前，它会封闭本应用的界面。它不会加密手机上的数据库，因此无法防止能够读取手机存储的人获取数据。这一点请使用手机自带的锁屏，并保留带有各自密码的备份。	full
+Its monitoring records are deleted too. Screening records are kept without a location.	其监测记录也会被删除。调查记录会保留，但不再关联位置。	frag
+Its plots and their monitoring records are deleted too. Screening records are kept without a location.	其小区及监测记录也会被删除。调查记录会保留，但不再关联位置。	frag
+Japan	日本	frag
+Jurisdiction	管辖区域	full
+Keep editing	继续编辑	full
+Key 	密钥 	frag
+Key 1 (current), key 2 (next) · RSA-2048	密钥 1 (当前)，密钥 2 (下一个) · RSA-2048	full
+Key features, recommended action, sample sent to lab…	关键特征、建议措施、已送检样品…	full
+Key pest	主要害虫	full
+Kingdom	界	full
+Knowledge	知识库	full
+Knowledge Center	知识中心	full
+LDR out of range; 	光敏电阻超出范围；	full
+Language	语言	full
+Large	大	full
+Last 	最近 	frag
+Last 24 hours	最近 24 小时	full
+Last data 	最近数据 	frag
+Last error: 	最近错误: 	frag
+Last screening	最近调查	full
+Last seen	最后在线	full
+Last seen 	最后在线 	frag
+Last update	最后更新	full
+Last updated	最后更新	full
+Latest	最新	full
+Latest reading is older than 10 minutes. Connect the gateway first.	最新读数已超过10分钟。请先连接网关。	full
+Latest risk	最新风险	full
+Layer	图层	full
+Leaf	叶片	full
+Leaf damage	叶片为害	full
+Leaf harvest	采叶	full
+Leaf state	叶片状态	full
+Leaf symptom	叶片症状	full
+Leaf symptom analysis (	叶片症状分析（	frag
+Leaf symptom analysis skipped: no active LeafSymptom model	已跳过叶片症状分析：没有已启用的 LeafSymptom 模型	frag
+Leaf wetness	叶面湿润	full
+Leaf wetness, continuous (hours)	连续叶面湿润时数（小时）	full
+Learning	学习	full
+Leave empty if unknown	未知可留空	full
+Leaves sampled on this plant (optional)	该植株的取样叶片数（可选）	frag
+Level after treatment	施药后发生程度	full
+Library	资料库	full
+Library documents	资料库文档	full
+License	许可协议	full
+License 	许可证 	frag
+License ID	许可证ID	full
+License data is malformed.	许可证数据格式错误。	full
+License information	许可证信息	full
+License rejected	许可证被拒绝	full
+License text	许可协议全文	full
+Licensed modules	许可模块	full
+Licenses	许可证	full
+Licensing	许可	full
+Life cycle	生活史	frag
+Light	光线	full
+Light index	光照指数	full
+Light theme	浅色主题	full
+Lighting corrected: white balance, brightness and contrast	已校正光线：白平衡、亮度和对比度	full
+Likely	较可能	full
+Likely: top ≥ 80% and ≥ 20 points ahead of the 2nd.\nPossible: top 50–80%, verify.\nUnknown: below 50% or 'other' class: manual identification.\nAn installed model can bring its own limits.	很可能：最高值 ≥ 80% 且领先第2名 ≥ 20 个百分点。\n可能：最高值 50–80%，需核实。\n未知：低于50%或属于“其他”类：需人工鉴定。\n已安装的模型可以使用自己的阈值。	full
+Lines received 	已接收行数 	frag
+Linked to screening #	已关联调查 #	frag
+Little plant tissue found: fill the frame with the leaf on a plain background.	检测到的植物组织较少：请在纯色背景上让叶片充满画面。	full
+Live	实时	full
+Livestock pests	畜禽害虫	full
+Loading…	加载中…	full
+Local AI · Offline · Camera analysis	本地 AI · 离线 · 相机分析	full
+Local record	本地记录	full
+Local runtime	本地运行时	full
+Local runtime ready	本地运行时就绪	full
+Local user	本地用户	full
+Location	位置	full
+Location permission needed. Allow it and try again.	需要定位权限。请授权后重试。	full
+Long-lived seed bank	长寿命种子库	full
+Looking for	查找对象	full
+Looking for confirmed identifications…	正在查找已确认的识别记录…	full
+Low	低	full
+Low (2)	低 (2)	full
+Low contrast. Place the pest against a plain background.	对比度低。请将有害生物置于纯色背景上。	full
+Low resolution. Move closer or use a higher camera resolution.	分辨率低。请靠近拍摄或提高相机分辨率。	full
+Low risk.	低风险。	full
+Low temperature	温度过低	full
+Low temperature (°C)	低温 (°C)	full
+Low.	低。	full
+Low. Conserves natural enemies.	低。可保护天敌。	full
+Machine	设备	full
+Machine ID	设备ID	full
+Machine ID QR	设备ID二维码	full
+Machine ID copied	设备ID已复制	full
+Major	主要	full
+Major disease	主要病害	full
+Manual	手动	frag
+Manual ID	手动鉴定	frag
+Many pests and diseases cause this symptom on different crops, so GPI does not name one yet. Choose the crop above: the list then shows only that crop's own pests and diseases.	许多病虫害在不同作物上都会引起这种症状，因此 GPI 暂不指名。请在上方选择作物：列表将只显示该作物自身的病虫害。	frag
+Mark on the farm map	在农场地图上标记	full
+Marked	已标记	full
+Marked on the farm map. It appears there as a dot in the colour of the risk level.	已在农场地图上标记。地图上将以风险等级颜色的圆点显示。	frag
+Mature stand	成熟林分	full
+Maturity / harvest	成熟/收获	full
+Mean damage	平均为害	full
+Mean efficacy	平均防效	full
+Mean humidity	平均湿度	full
+Measured against the user's own labels, not reference identifications: capped at Possible.	按用户自己的标注测量，而非参考鉴定：最高为“可能”。	full
+Measured the day before yesterday	前天测得	full
+Mechanical	机械防治	full
+Medium	中	frag
+Method	方法	full
+Methods without a status are draft summaries for general use: check that a method applies in your region, and record your own field results in GPI.	未标状态的方法为通用草稿摘要：请确认方法适用于您所在地区，并在 GPI 中记录您自己的田间结果。	frag
+Metric (°C, %, ha). Values are stored in metric.	公制（°C、%、公顷）。数值以公制存储。	full
+Migratory	迁飞性	full
+Mites	螨类	full
+MoA group	作用机理组	full
+Mode-of-action group (IRAC / FRAC / HRAC)	作用机理组（IRAC / FRAC / HRAC）	full
+Model 	模型 	frag
+Model expects 	模型需要 	frag
+Model file 	模型文件 	frag
+Model has 	模型有 	frag
+Model input is 	模型输入为 	frag
+Model management ready; runtime planned (manual identification active)	模型管理已就绪；运行时计划中（当前为人工识别）	full
+Model metadata	模型元数据	full
+Model needs features 	模型需要特征版本 	frag
+Model: 	模型: 	frag
+Models trained or re-trained with the GPI self-study project run on this device with the built-in GPI Lite engine. Copy the model folder by USB or SD card to:\n	用 GPI 自学习项目训练或重新训练的模型，通过内置 GPI Lite 引擎在本设备运行。请通过 USB 或 SD 卡将模型文件夹复制到：\n	full
+Moderate	中	full
+Moderate (3)	中 (3)	full
+Moderate damage (5–15%)	中度为害 (5–15%)	frag
+Module	模块	full
+Modules	模块	full
+Mollusks	软体动物	full
+Mongolia	蒙古	frag
+Monitoring	监测	full
+Monitoring & forecast	监测与预测	full
+Monitoring methods	监测方法	full
+Month	月份	full
+Monthly activity	月度活动	full
+More	更多	full
+More photos of the same plant	同一植株的更多照片	full
+More ›	更多 ›	full
+Moth	蛾	full
+Multi-variety	多品种	full
+My note	我的笔记	full
+My organisms	我的生物	frag
+My organisms (self-study on this phone)	我的生物（本机自学习）	full
+Name	名称	full
+Name or scientific name, e.g. aphid, Spodoptera	名称或学名，例如 蚜虫、Spodoptera	full
+Name used in the literature	文献中使用的名称	full
+Names are shown below. Scan this variety's QR license to open details, detection, prediction and control.	下方仅显示名称。扫描该品种的QR许可证以开启详情、检测、预测和防治。	full
+Needed to evaluate efficacy later. Use a count, % damage or % cover, and the same unit after treatment.	用于后续评估防效。请使用数量、为害 % 或覆盖度 %，施药后使用相同单位。	full
+Nematodes	线虫	full
+Network	网络	full
+Never	从未	full
+New 	新建 	frag
+New admin PIN (4–8 digits, empty = remove)	新管理员PIN（4–8位数字，留空 = 移除）	full
+New farm	新建农场	full
+New field	新建田块	full
+New greenhouse	新建温室	full
+New photo	重新拍照	full
+New plot	新建小区	full
+New screening	新建调查	full
+New treatment	新建防治方案	frag
+Next 	未来 	frag
+Next  ›	下一页  ›	full
+Next: Assess  →	下一步: 评估  →	full
+Next: Observe pests  →	下一步: 观察害虫  →	full
+Next: Record  →	下一步: 记录  →	full
+Next: measure how much damage there is (or count the insects on a trap), then forecast the risk and plan control.	下一步：测量受害程度（或统计诱虫板上的虫数），然后预测风险并制定防治方案。	full
+No 	暂无 	frag
+No AI model is active, so no model was timed.	没有启用的 AI 模型，因此未对模型计时。	full
+No GPI QR code was found in the image. For a photo: hold the phone steady, fill the frame with the QR code and avoid glare.	图像中未找到 GPI 二维码。拍照时请保持手机稳定，让二维码充满画面并避免反光。	full
+No GPS fix within 90 s. Move to open sky and try again.	90 秒内未获取到 GPS 定位。请移至开阔处后重试。	full
+No GPS position	无 GPS 位置	full
+No GPS, map service or internet is used. Photos can also be copied by USB into 	不使用 GPS、地图服务或互联网。照片也可以通过 USB 复制到 	frag
+No QR code found	未找到二维码	full
+No active model ran on this photo, so the image gives no evidence. 	没有已启用的模型分析此照片，因此图像不提供证据。	frag
+No alerts.	无预警。	full
+No app can share this file.	没有可分享此文件的应用。	full
+No app on this phone can open this file. Share it to another app or device, or copy it over USB from:	本机没有可打开此文件的应用。请分享到其他应用或设备，或通过 USB 从以下位置复制：	full
+No base map	无底图	full
+No bird's-eye photo yet: add one below. Until then fields are drawn on a plain sheet.	尚无鸟瞰照片：请在下方添加。在此之前，田块绘制在空白底图上。	full
+No camera app found on this device.	本设备未找到相机应用。	full
+No cases waiting	暂无待处理病例	full
+No control methods recorded for this organism.	该生物没有记录防治方法。	full
+No crop set	未设置作物	frag
+No data	无数据	frag
+No data in this period	此时段无数据	full
+No date planned	未计划日期	frag
+No earlier forecasts yet	尚无以往预测	full
+No established threshold is recorded. Use local extension recommendations.	未记录既定防治阈值。请参考当地农技推广建议。	frag
+No farm photo yet	尚无农场照片	full
+No farms yet.	暂无农场。	full
+No field	未指定田块	frag
+No fields yet. Add them under Farms & fields, or tap "Draw a field" and create one.	还没有田块。请在“农场与田块”中添加，或点击“绘制田块”新建。	full
+No file picker on this phone.	本机没有文件选择器。	full
+No file picker on this phone. Copy the files over USB instead.	本手机没有文件选择器。请改用 USB 复制文件。	full
+No forecast	无预测	full
+No forecasts yet. Run Predict for a crop and variety: it combines sensor conditions, variety resistance and the organism's biology.	暂无预测。请针对作物和品种运行预测：将综合传感器条件、品种抗性及有害生物的生物学特性。	full
+No gateway connected.	未连接网关。	full
+No gateways registered. A gateway is registered automatically the first time it connects.	尚未登记网关。网关首次连接时会自动登记。	full
+No harvest before 	此日期前不得收获：	frag
+No identification model is installed. You can still capture photos, check their quality and identify pests manually with the encyclopedia.	未安装识别模型。您仍可拍摄照片、检查照片质量，并借助百科手动识别病虫害。	full
+No identifications saved yet.	尚未保存识别记录。	full
+No identifications yet. Every photo you analyse in Detect is kept here.	尚无识别记录。您在“检测”中分析的每张照片都会保存在这里。	full
+No identified pests with control references. Continue monitoring.	没有附带防治参考的已识别害虫。请继续监测。	full
+No internet permission. No cloud, no external accounts, no analytics.	无联网权限。无云端、无外部账户、无数据分析。	full
+No license is waiting for activation.	没有待激活的许可证。	full
+No licenses on this device.	本设备上没有许可证。	full
+No located farms or observations yet	暂无已定位的农场或观测记录	full
+No match.	无匹配结果。	full
+No methods match. Clear the search or choose another crop or type.	没有匹配的方法。请清除搜索，或选择其他作物或类型。	full
+No model folders found.	未找到模型文件夹。	full
+No model is active. Detection uses host, symptoms and sensors only.	没有启用的模型。识别仅使用寄主、症状和传感器。	full
+No model result	无模型结果	frag
+No model trained yet.	尚未训练模型。	frag
+No models installed. Until a validated model is installed, use manual identification. GPI does not claim species recognition without a validated model.	未安装模型。在安装经验证的模型之前，请使用人工鉴定。没有经验证的模型时，GPI不提供物种识别结论。	full
+No national pesticide registration package is installed	未安装国家农药登记数据包	frag
+No new identifications with a chosen organism and a photo.	没有新的含已选生物和照片的识别记录。	frag
+No nodes yet.	暂无节点。	full
+No notes yet. Open a pest, disease or weed and tap 📝 to write one. Notes stay on this phone and are kept when the reference data is updated.	还没有笔记。打开一种害虫、病害或杂草，点 📝 即可记录。笔记只保存在本手机上，参考数据更新时会保留。	full
+No organism matches "	没有匹配的生物："	frag
+No organism of your crops matches the current conditions.	当前条件下，您的作物没有匹配的有害生物。	frag
+No other scientific name is recorded here. Search also finds an organism by the names listed in this card.	此处未记录其他学名。搜索也能通过本卡片列出的名称找到该生物。	full
+No packages installed. Signed packages (.gpipkg: knowledge, AI models, maps, varieties, licenses, revocations) are installed from 	未安装数据包。已签名的数据包（.gpipkg：知识库、AI 模型、地图、品种、许可证、吊销列表）从以下位置安装 	full
+No packages installed. Signed packages (.gpipkg: knowledge, AI models, varieties, licenses, revocations) are installed from 	尚未安装数据包。签名数据包（.gpipkg：知识库、AI 模型、品种、许可证、吊销列表）从以下位置安装：	full
+No paired devices	无已配对设备	full
+No pests observed in this screening.	本次调查未观察到害虫。	full
+No pests observed. 	未发现有害生物。	full
+No pests observed. Record overall damage below, or go back to add observations.	未观察到害虫。可在下方记录总体为害情况，或返回添加观察记录。	full
+No pests recorded yet. If none are found, continue: a clean result is also a valid screening.	尚未记录害虫。如未发现，请继续：无虫结果同样是有效的调查。	full
+No photo	无照片	full
+No photos kept aside yet: add 	尚无留作评估的照片：请添加 	frag
+No photos yet.	还没有照片。	full
+No pre-treatment level: efficacy cannot be calculated.	无施药前基数：无法计算防效。	full
+No pre-treatment or check-plot level: efficacy cannot be calculated.	没有处理前水平或对照区水平：无法计算防效。	full
+No readings yet.	暂无读数。	full
+No records yet.	暂无记录。	full
+No records.	无记录。	full
+No resistance case is recorded here for this organism. That is not evidence that none exists: this list holds only cases from an installed package or added by you. The control methods above may still describe resistance in their text.	此处没有该生物的抗性记录。这并不表示不存在抗性：本列表仅包含已安装数据包中的记录或您自行添加的记录。上方的防治方法文字中仍可能描述了抗性情况。	full
+No resistance record (treated as susceptible)	无抗性记录（按感病处理）	frag
+No resistance record for this variety. Treat it as susceptible until local trials show otherwise.	该品种无抗性记录。在当地试验证明之前，按感病品种对待。	full
+No screening	无调查	full
+No screenings yet. Tap ＋ to start one.	暂无调查。点击 ＋ 开始。	full
+No sensor data	无传感器数据	full
+No sensor data. Connect the GPI gateway (Sensors) so detection can use temperature, humidity and soil moisture.	无传感器数据。请连接 GPI 网关 (传感器)，以便检测时利用温度、湿度和土壤湿度。	full
+No sensor readings for this farm or field. Link a gateway to a field, or enter the conditions.	本农场或田块没有传感器读数。请将网关关联到田块，或手动输入环境条件。	frag
+No sensor readings stored.	未存储传感器读数。	full
+No separate symptom area found: no part of the photo shows a symptom more clearly than the whole.	未发现单独的症状区域：照片的任何部分都不比整张照片更清楚地显示症状。	full
+No soil reading from this node yet.	该节点尚无土壤读数。	full
+No speech recogniser on this phone. Install one, with its offline language pack, to search by voice.	本手机没有语音识别程序。请安装语音识别程序及其离线语言包，即可语音搜索。	full
+No text-to-speech engine on this phone. Install one in Android settings (Accessibility → Text-to-speech).	本手机没有文字转语音引擎。请在安卓设置中安装（无障碍 → 文字转语音）。	full
+No treatment	无防治	full
+No treatments here. Plan one from a Control recommendation or with the button above.	此处暂无处理。可从防治建议中制定，或使用上方按钮。	full
+No varieties are recorded for this crop yet. Add a local variety from the crop page (ℹ️).	该作物尚未记录品种。可在作物页面（ℹ️）添加当地品种。	full
+No verified model ran on this photo, so the image gives no species evidence. 	本照片未经已验证模型分析，因此图像不提供物种证据。 	full
+No visible symptoms (0)	无可见症状 (0)	full
+Node 	节点 	frag
+Non-chemical methods first (IPM). Chemical control is shown as a reference only: use products registered in your country.	优先采用非化学方法（IPM综合防治）。化学防治仅供参考: 请使用在您所在国家登记的产品。	full
+None	无	full
+None / trace	无 / 微量	full
+None active	无已启用模型	full
+None identified	未识别	full
+None recorded for	尚无记录：	full
+None yet.	暂无。	full
+Normal	标准	full
+North America	北美洲	full
+Not a GPI Lite model (format 	不是 GPI Lite 模型（格式 	frag
+Not a GPI backup	不是 GPI 备份	full
+Not a GPI backup file	不是 GPI 备份文件	full
+Not a GPI update package (.gpipkg).	不是 GPI 更新包 (.gpipkg)。	full
+Not activated	未激活	full
+Not all three conditions are met.	三项条件未全部满足。	frag
+Not assigned	未分配	frag
+Not confirmed	未确认	full
+Not connected	未连接	frag
+Not device-bound	未绑定设备	frag
+Not enough data	数据不足	full
+Not enough data. This rule needs the hours of continuous leaf wetness and the average temperature during that wet period.	数据不足。本规则需要连续叶面湿润时数以及该湿润期的平均气温。	full
+Not enough data. This rule needs: 	数据不足。本规则需要：	full
+Not enough data: this rule needs hourly temperature and humidity from a connected sensor over the last two whole days.	数据不足：本规则需要已连接传感器在最近两个完整日内的逐小时气温和湿度。	full
+Not enough evidence yet. Choose the crop, the affected part, or describe what you see.	证据尚不足。请选择作物、受害部位，或描述您观察到的情况。	full
+Not identified	未识别	full
+Not indicated by current data	当前数据未显示	frag
+Not licensed	未获许可	frag
+Not met	不满足	frag
+Not predicted yet	尚未预测	frag
+Not recorded	未记录	full
+Not recorded in the region: quarantine threat	本地区未有记录: 检疫性威胁	full
+Not recorded: quarantine threat	未有记录：检疫性威胁	frag
+Not saved: 	未保存：	frag
+Not screened yet	尚未调查	frag
+Not set	未设置	frag
+Not specified	未指定	frag
+Not specified: choose it under Field evidence	未指定：请在“田间证据”中选择	full
+Not started	未开始	full
+Not valid Base64 data.	不是有效的 Base64 数据。	full
+Not validated on real field photos: results capped at "Possible", no symptom areas	未在真实田间照片上验证：结果最高为“可能”，不显示症状区域	full
+Not yet valid	尚未生效	full
+Note	备注	full
+Note (optional)	备注（可选）	full
+Note deleted	笔记已删除	frag
+Note saved	笔记已保存	frag
+Notes	备注	full
+Notes & history	笔记与历史	full
+Nothing here yet	暂无内容	full
+Nothing identified	未识别出	full
+Nothing in the photo points to one pest, disease or weed of this crop. If you see damage, choose the affected part or describe it in the Context tab; otherwise keep monitoring.	照片中没有迹象指向该作物的某一种害虫、病害或杂草。若发现危害，请选择受害部位或在“背景”选项卡中描述；否则继续监测。	frag
+Nothing is due today.	今天没有待办事项。	full
+Nothing is due. Keep scouting on your usual schedule.	暂无到期事项。请按常规计划继续调查。	full
+Nothing on this phone can receive the file.	本机没有可以接收此文件的应用。	full
+Nothing recorded on this crop has prediction rules yet.	本作物上记录的有害生物尚无预测规则。	full
+Nothing to choose yet.	暂无可选项。	full
+Nothing to export.	无可导出内容。	full
+Nothing was changed: 	未作任何更改：	frag
+Nursery / seedling	育苗/幼苗	full
+Nursery weed	苗圃杂草	full
+OK	确定	full
+Obligate parasite	专性寄生	full
+Observations	观测记录	full
+Observations (	观察记录 (	frag
+Observe	观察	full
+Oceania	大洋洲	full
+Off	关闭	full
+Offline	离线	frag
+Offline Agricultural Pest Management	离线农业有害生物管理	full
+Offline RSA-2048 / SHA-256 QR verification	离线 RSA-2048 / SHA-256 二维码验证	full
+Offline map packages	离线地图包	full
+Offline model · Field-based · Weather and sensors	离线模型 · 基于田间 · 天气与传感器	full
+Offsets	偏移量	full
+On this device only. Never sent to any server.	仅保存在本设备，绝不发送到任何服务器。	full
+On · asks for the PIN after 	开启 · 离开应用	full
+On · the PIN is asked for after	开启 · 离开	full
+On · the PIN is asked for as soon as GPI is left	开启 · 一离开 GPI 即要求输入 PIN	full
+On, after	开启，离开	full
+On, as soon as GPI is left	开启，一离开 GPI 即锁定	full
+One-photo identification, computing only:	单张照片识别（仅计算）：	full
+Online	在线	frag
+Only PDF and video files (MP4, 3GP, WebM, MKV) can be added.	只能添加 PDF 和视频文件（MP4、3GP、WebM、MKV）。	full
+Only the resistance record is deleted.	仅删除该抗性记录。	full
+Only this backup file is deleted.	只删除这个备份文件。	full
+Only this name is deleted, not the organism.	只删除此名称，不删除该生物。	full
+Only today's run is stored. Run predictions regularly (or let sensors feed them) to see how the risk has moved.	目前只保存了今天的运行。定期运行预测（或由传感器提供数据）即可查看风险变化。	frag
+Only verified models can be activated.	只能激活已验证的模型。	full
+Oomycete	卵菌	full
+Open	打开	full
+Open Bluetooth in the phone's Settings.	请在手机“设置”中打开蓝牙。	full
+Open Bluetooth settings	打开蓝牙设置	full
+Open QR License	打开二维码许可证	full
+Open farm map	打开农场地图	full
+Open the identified organism	打开已鉴定的生物	full
+Operator	操作人	full
+Optional, for the published warning rules. The bundled environmental rules do not use these values.	可选，用于已发表的预警规则。内置环境规则不使用这些数值。	full
+Optional. Add a bird's-eye photo of the farm in Farm Map to mark where you scout. No GPS or internet is used.	可选。在“农场地图”中添加农场俯视照片后即可标记调查位置。不使用 GPS 或互联网。	frag
+Optional. Tap below to mark the spot on the farm photo; this field is not drawn on the map yet.	可选。点按下方在农场照片上标记位置；该田块尚未在地图上绘制。	frag
+Optional. The field outline on the farm map is used; tap below to mark the exact spot.	可选。将使用农场地图上的田块轮廓；点按下方可标记确切位置。	frag
+Optional. Type what you measured, or use the latest sensor reading.	可选。输入测量值，或使用最新的传感器读数。	frag
+Optional. Uses satellite GPS (no internet).	可选。使用卫星GPS（无需网络）。	full
+Optional: add one or two more photos of the same plant, for example another leaf, the other side or a closer view. 	可选：再添加一到两张同一植株的照片，例如另一片叶、叶背或近景。	full
+Optional: add one or two more photos of the same plant, for example another leaf, the other side or a closer view. GPI analyses each photo and combines them into one result. Crop and rotate apply to the first photo only.	可选：再添加一到两张同一植株的照片，例如另一片叶、叶背或近景。GPI 逐张分析并合并为一个结果。裁剪和旋转只作用于第一张照片。	full
+Optional: tap to mark where you measured	可选：点按标记测量位置	full
+Optional: the same level on an untreated check plot. It corrects efficacy for natural changes (Henderson–Tilton).	可选：不施药对照区的同一指标。用于校正自然变化对防效的影响（Henderson–Tilton）。	full
+Order	目	full
+Organism	有害生物	full
+Organism (optional)	有害生物（可选）	full
+Organism / strain	生物/菌株	frag
+Origin	原产地	full
+Ornamental	观赏植物	full
+Other (background photos)	其他（背景照片）	frag
+Other (not taught)	其他（未学习）	full
+Other candidates	其他候选	full
+Other scientific names	其他学名	full
+Outbreak	暴发性	full
+Outbreak period	发生高峰期	full
+Overview	概览	full
+Owner	所有者	full
+PDF report	PDF 报告	full
+Package installed	更新包已安装	full
+Package not accepted	更新包未被接受	full
+Package not installed	更新包未安装	full
+Pair the GPI gateway first: Android Settings → Bluetooth → pair new device (HC-05 default PIN 1234; change it during setup).	请先配对GPI网关：Android设置 → 蓝牙 → 配对新设备（HC-05默认PIN为1234；请在设置时修改）。	full
+Paired devices	已配对设备	full
+Parasitic	寄生	full
+Parasitic weeds	寄生性杂草	full
+Parts	部位	full
+Password	密码	full
+Passwords differ	密码不一致	full
+Pending	待审核	full
+Perennial	多年生	full
+Period	时段	full
+Period: 	时段: 	frag
+Pest	病虫害	full
+Pest ID	有害生物ID	full
+Pest Map	有害生物地图	full
+Pest Prediction	病虫预测	full
+Pest Prediction Report	病虫预测报告	full
+Pest Risk Prediction	病虫害风险预测	full
+Pest Screening	病虫调查	full
+Pest Screening Report	病虫调查报告	full
+Pest Search	有害生物搜索	full
+Pest classifier	有害生物分类器	frag
+Pest counts	虫口计数	full
+Pest details	害虫详情	full
+Pest detection	害虫检测	full
+Pest detection skipped: no active detector model	已跳过害虫检测：无已启用的检测模型	full
+Pest encyclopedia, pest search, AI identification, knowledge center, data export, settings.	病虫害百科、病虫害搜索、AI 识别、知识中心、数据导出、设置。	full
+Pest map · offline	有害生物地图 · 离线	full
+Pest observations	害虫观测	full
+Pest prediction	病虫害预测	full
+Pest pressure	病虫害压力	full
+Pest screening	病虫调查	full
+Pest screening report	病虫调查报告	full
+Pest, disease and weed reference texts stay in English; Chinese names are shown with each record.	病虫草害资料正文保持英文，每条记录均显示中文名称。	full
+Pest, disease or weed	虫害、病害或杂草	full
+Pests	害虫	full
+Pests (	害虫 (	frag
+Pests observed	观测到的害虫	full
+Pests · Diseases · Weeds	病害 · 虫害 · 杂草	full
+Pests, diseases & weeds	病虫草害	full
+Pests, diseases and weeds	病虫草害	full
+Photo	照片	full
+Photo 	照片 	frag
+Photo + host + sensors → ranked pests, diseases and weeds	照片 + 寄主 + 传感器 → 病虫草害排序	full
+Photo added: what did you find?	已添加照片：您发现了什么？	full
+Photo coordinates of 	照片坐标：	frag
+Photo credit	图片来源	full
+Photo error: 	照片错误：	frag
+Photo guess	照片猜测	frag
+Photo quality check	照片质量检查	full
+Photo quality: Poor	照片质量：差	full
+Photo removed.	照片已删除。	full
+Photo saved. Check that the field outlines still match it; redraw any that moved.	照片已保存。请检查田块轮廓是否仍然吻合；如有偏移请重新绘制。	frag
+Photo saved. Now draw the fields on it.	照片已保存。现在请在上面绘制田块。	frag
+Photo: 	图片：	frag
+Photos are kept in 	照片保存在 	frag
+Photos combined: 	已合并照片：	frag
+Photos of 	照片：	frag
+Phylum	门	full
+Physical	物理防治	full
+Picture	图片	full
+Plan & Alerts	计划与警报	full
+Plan, record and evaluate every intervention. Prefer biological and cultural options; use only registered products and follow the label.	计划、记录并评估每次防治措施。优先采用生物防治和农业防治；仅使用已登记产品并遵守标签。	full
+Planned	已计划	full
+Planned date	计划日期	full
+Planned for 	计划日期 	frag
+Planned for today · 	计划今日 · 	frag
+Planning today…	正在生成今日计划…	full
+Plant part	植株部位	full
+Planthopper-transmitted	飞虱传播	full
+Planting / establishment	种植/定植	full
+Please issue a GPI license for this phone.\nMachine ID: 	请为此手机签发 GPI 许可证。\n设备ID: 	frag
+Pod	荚	full
+Pole stage	杆材期	full
+Pollinator risk	传粉昆虫风险	full
+Polling interval (seconds, 10–3600)	轮询间隔（秒，10–3600）	full
+Polygon	多边形	full
+Polyphagous	多食性	full
+Poor	差	frag
+Population trend report	种群动态报告	full
+Possible	可能	frag
+Possible within the next 	可能在未来 	frag
+Possible, please verify	可能，请核实	full
+Post-harvest	采后	full
+Pre-harvest interval 	安全间隔期 	frag
+Pre-harvest interval (days)	安全间隔期（天）	full
+Pre-harvest interval of 	安全间隔期： 	frag
+Pre-treatment level	施药前基数	full
+Predict	预测	full
+Predict ›	预测 ›	full
+Predicted risks (	预测风险 (	full
+Prediction	预测	full
+Prediction Result	预测结果	full
+Prediction period	预测时段	full
+Prediction report	预测报告	full
+Predictions (	预测 (	frag
+Preinstalled with GPI (baseline, results are preliminary)	GPI 预装（基线模型，结果为初步结果）	full
+Preinstalled with GPI (results are preliminary)	随 GPI 预装（结果仅供参考）	full
+Preliminary	初步	full
+Preliminary diagnosis	初步诊断	full
+Preliminary diagnosis (not final)	初步诊断（非最终结论）	full
+Preliminary results must be confirmed before acting on them	初步结果需经确认后方可据此行动	full
+Prepare the photo (decode, scale to 1600 px)	准备照片（解码，缩放到 1600 像素）	full
+Preparing…	正在准备…	full
+Presence	发生情况	full
+Presence: all	发生情况: 全部	frag
+Presence: all ▾	发生情况: 全部 ▾	full
+Present in the region	本地区已发生	full
+Prevent → monitor → act at thresholds → prefer biological, cultural and physical methods → chemical control as a last resort with registered products → evaluate.	预防 → 监测 → 达到阈值时行动 → 优先采用生物、农业和物理防治 → 化学防治作为最后手段，仅使用已登记产品 → 评估。	full
+Prevention	预防	full
+Product (trade name)	产品（商品名）	frag
+Propagation (seed, cutting, bulb)	繁殖（种子、扦插、鳞茎）	full
+Propagation-borne	繁殖材料传播	full
+Pruning	修剪	full
+Public key error: 	公钥错误: 	frag
+Public keys	公钥	full
+Published warning rules	已发表的预警规则	full
+Pupa	蛹	full
+QR License	QR 许可证	full
+QR error: 	二维码错误: 	frag
+QR license	QR 许可证	full
+Qualitative summary of general literature. DRAFT, not validated.	一般文献的定性总结。草稿，未经验证。	full
+Quarantine	检疫性	full
+Quarantine (some countries)	检疫性（部分国家）	full
+Quarantine status	检疫状态	full
+Quarantine threat	检疫威胁	full
+RS485 node missing; 	RS485 节点缺失；	full
+Races	生理小种	full
+Rain and leaf wetness	降雨与叶面湿润	full
+Rain in 24 h	24 小时降雨量	full
+Rain in the last 24 h (mm)	过去 24 小时降雨量（毫米）	full
+Rain-splash	雨溅传播	full
+Rain-splash dispersed	雨溅传播	full
+Ranked candidates	候选排序	full
+Ranks the pests, diseases and weeds of your crop by how well the conditions suit them now.	按当前条件的适宜程度，对您作物的虫害、病害和杂草进行排序。	full
+Raw value in dry air	干燥空气中的原始值	full
+Raw value in water	水中的原始值	full
+Re-evaluate	重新评估	frag
+Re-scout 	复查 	frag
+Read aloud	朗读	full
+Reading from where you stopped	从上次停止处继续朗读	full
+Reading photos 	正在读取照片 	frag
+Reading speed	朗读速度	full
+Readings	读数	full
+Real-time · Offline · Local data	实时 · 离线 · 本地数据	full
+Rearing note	饲养备注	full
+Reason for referral	转交原因	full
+Recent diagnoses	最近诊断	full
+Recent identifications	最近的识别	full
+Recent measurements	近期测量	full
+Recognises the crop, the leaf symptom and the organism from the photo, then adds your variety and the live sensor conditions. Everything runs on this phone.	从照片识别作物、叶片症状和有害生物，再结合您的品种和实时传感器条件。全部在本机运行。	full
+Recognition	识别	full
+Recommendations	防治建议	full
+Record	记录	full
+Record a field, its crop and what you see: GPI then plans your day from it.	记录田块、作物和所见情况，GPI 将据此安排您的一天。	full
+Record a screening or connect sensors to obtain an estimate.	记录一次调查或连接传感器以获取估算。	full
+Record type	记录类型	full
+Recorded	已记录	full
+Recorded by	记录人	full
+Recorded in 	已记录于：	frag
+Records	记录	full
+Records waiting to be exported to another GPI device by file: 	等待通过文件导出到其他 GPI 设备的记录 : 	full
+Redraw	重新绘制	frag
+Reduction of the infestation level (pre − post) / pre, evaluated 	发生程度减退率 (施药前 − 施药后) / 施药前，评估于 	full
+Reference data	参考数据	full
+Reference data failed: 	参考数据合并失败：	frag
+Reference data missing: 	缺少参考数据：	full
+Reference sources	参考来源	full
+References	参考文献	full
+Region	地区	full
+Registered	已登记	full
+Registered products	已登记产品	full
+Registration	登记	full
+Registration number (from the label)	登记证号（见标签）	full
+Regulated	管制性	full
+Relative humidity (%)	相对湿度 (%)	full
+Relative soil moisture %.0f %% on %s (limit %.0f %%).	土壤相对湿度 %.0f %%，位置：%s（下限 %.0f %%）。	full
+Remove	移除	full
+Remove 	删除 	frag
+Remove all photos of this organism	删除此生物的全部照片	full
+Remove from device	从设备中移除	full
+Remove license 	移除许可证 	frag
+Remove mark	删除标记	full
+Remove photo	移除照片	full
+Remove the photo	删除照片	full
+Remove the photo?	删除照片？	full
+Rename	重命名	full
+Rename node	重命名节点	full
+Reopen	重新打开	full
+Reopen case	重新打开病例	full
+Repeat screening in these fields to track the population trend.	请在这些田块重复调查，以跟踪种群动态。	full
+Repeat the password	再次输入密码	full
+Report failed: 	报告失败: 	frag
+Report saved	报告已保存	full
+Reports	报告	full
+Reports & Analytics	报告与分析	full
+Reports & analytics	报告与分析	full
+Representative	代表性	full
+Representative photo	代表性图片	full
+Republic of Korea	韩国	frag
+Research	研究	full
+Residue-borne	病残体传播	full
+Resistance	抗性	full
+Resistance to this group is documented for the target organism:	已有记录显示靶标生物对该分组产生抗性：	full
+Resistant	抗性	full
+Restore	恢复	full
+Restore 	恢复 	full
+Restore failed	恢复失败	full
+Restore from a file…	从文件恢复…	full
+Restrictions	限制	full
+Result generation	结果生成	full
+Results	结果	full
+Reviewed	已审核	full
+Revised Mills table	修订版 Mills 表	full
+Revised Mills table, minimum wetting hours for ascospore infection. OMAFRA, "Relationship of temperature and moisture to apple scab infection", adapted from Stensvand et al. 1997 (Phytopathology 87:1046-1053) and Carisse 2006 (AAFC 10203E).	修订版 Mills 表，子囊孢子侵染所需的最少湿润小时数。OMAFRA，"Relationship of temperature and moisture to apple scab infection"，改编自 Stensvand et al. 1997（Phytopathology 87:1046-1053）和 Carisse 2006（AAFC 10203E）。	full
+Revocations	吊销记录	full
+Revoked	已吊销	full
+Rhizomatous	具根状茎	full
+Rice weed	稻田杂草	full
+Right on %d photos kept aside: %.0f %%	在 %d 张留存照片上的正确率：%.0f %%	full
+Risk	风险	full
+Risk & Outbreak	风险与暴发	full
+Risk assessment	风险评估	full
+Risk forecast	风险预测	full
+Risk forecast · Offline model · Field-based	风险预测 · 离线模型 · 基于田块	full
+Risk forecasts	风险预测	full
+Risk now	当前风险	full
+Risk rules (draft)	风险规则（草稿）	full
+Rodents	鼠类	full
+Role	角色	full
+Root	根	full
+Root parasite	根寄生	full
+Rotate	旋转	full
+Rotate IRAC/FRAC mode-of-action groups; do not repeat a group on consecutive generations.	轮换使用IRAC/FRAC作用机理组；连续世代不要重复使用同一组。	full
+Rotating mode-of-action groups is the published way to slow resistance; repeating one group selects for it.	轮换作用机理分组是公认的延缓抗性方法；重复使用同一分组会筛选出抗性。	full
+Routine monitoring. Conditions are not favourable at present.	常规监测。当前条件不利于发生。	full
+Rules in this version: Hutton criteria (potato late blight, from sensor history), the 3-10 rule (grape downy mildew) and the revised Mills table (apple scab). Each names its source and is a monitoring aid, not a treatment decision.	本版规则：Hutton 判据（马铃薯晚疫病，依据传感器历史）、3-10 规则（葡萄霜霉病）和修订 Mills 表（苹果黑星病）。每条均注明出处，仅作监测参考，不作为防治决策。	full
+Run speed check	运行速度检查	full
+Running… keep the screen on.	正在运行… 请保持屏幕开启。	full
+Runs on this phone with the built-in GPI Lite engine.	在本机上使用内置 GPI Lite 引擎运行。	full
+Runs on this phone with the built-in GPI Lite engine. Results are preliminary: confirm them with field evidence or an expert.	使用内置 GPI Lite 引擎在本手机上运行。结果为初步结果，请结合田间证据或专家确认。	full
+Runtime	运行时	full
+Runtime not bundled	未内置运行时	full
+Russian Far East	俄罗斯远东	frag
+SD card error; 	SD 卡错误；	full
+SQLite on this device · schema v	本设备上的 SQLite · 架构版本 v	frag
+Safety	安全	full
+Same family or order. Check the identification keys of each before deciding.	同科或同目。判定前请核对各自的鉴定检索表。	full
+Same unit as before	单位与之前相同	full
+Sample farm picture (illustration)	示例农场图片（插图）	full
+Samples inspected	调查样本数	full
+Sampling unit	取样单元	full
+Sap feeder	吸汁	full
+Sap-sucking	刺吸式	full
+Sapling	幼树	full
+Save	保存	full
+Save license	保存许可证	full
+Saved	已保存	full
+Saved %.6f, %.6f (±%.0f m)	已保存 %.6f, %.6f (±%.0f m)	full
+Saved in the identification history.	已保存到识别记录。	full
+Saved reports	已保存报告	full
+Saved to detection history.	已保存至检测历史。	full
+Saved with its spot on the farm map.	已保存，并在农场地图上标记了位置。	frag
+Saved.	已保存。	full
+Saved: 	已保存: 	full
+Say a pest, disease, weed or crop name	请说出害虫、病害、杂草或作物的名称	full
+Scale	分级	full
+Scale 0–	分级 0–	frag
+Scan or import a GPI QR license that includes this module. Everything is verified offline.	扫描或导入包含此模块的 GPI 二维码许可证。所有验证均离线完成。	full
+Scan result	扫描结果	full
+Scan the QR license of a variety of 	扫描 	frag
+Scan the QR license of a variety of a host crop to open the control plan.	扫描寄主作物某一品种的二维码许可证以打开防治方案。	full
+Scanning RS485 bus…	正在扫描RS485总线…	full
+Schedule follow-up	安排复查	full
+Schema version	架构版本	full
+Scientific name	学名	full
+Scientific responsibility	科学责任	full
+Sclerotia	菌核	full
+Scope	范围	full
+Score	评分	full
+Score 	得分 	frag
+Scores combine AI (if any), host, symptoms and conditions. Compare the identification keys before choosing.	得分综合了 AI（如有）、寄主、症状和环境条件。选择前请对照识别要点。	full
+Scores combine AI (if any), host, symptoms and conditions. Confirm by comparing the identification keys; ask an expert when unsure.	得分综合 AI (如有)、寄主、症状和条件。请对照识别要点确认；如不确定，请咨询专家。	full
+Scout weekly and keep traps serviced. Conditions are partly favourable.	每周巡查并维护诱捕器。条件部分有利于发生。	full
+Scouting	田间巡查	full
+Scouting history	巡查记录	full
+Screen this field	调查此田块	full
+Screen this plot	调查此小区	full
+Screened 	最近调查 	frag
+Screening	病虫调查	full
+Screening 	调查 	full
+Screening #	调查 #	frag
+Screening Result	调查结果	full
+Screening history	调查历史	full
+Screening record	调查记录	full
+Screening saved.	调查已保存。	full
+Screening: 	调查: 	frag
+Screenings	调查	full
+Screenings (	调查 (	frag
+Screenings by variety	按品种统计调查	full
+Search	搜索	full
+Search 	搜索 	frag
+Search all	全局搜索	full
+Search crop or variety (e.g. rice, IR64)	搜索作物或品种（如 水稻、IR64）	full
+Search crop, tree, flower or variety (e.g. rice, IR64, rose)	搜索作物、树木、花卉或品种（如 水稻、IR64、月季）	full
+Search name (English / 中文), host, symptom…	搜索名称（English / 中文）、寄主、症状…	full
+Search name, host or symptom…	搜索名称、寄主或症状…	full
+Search organism or method…	搜索有害生物或方法…	full
+Search results	搜索结果	frag
+Search, e.g. resistance or traps	搜索，如 抗药性 或 诱捕器	full
+Searches that led to an entry are listed here and offered under the search box.	打开过条目的搜索会列在这里，并显示在搜索框下方。	full
+Search…	搜索…	full
+Seasonal	季节性	full
+Seasonal report	季节报告	full
+Sedges	莎草	full
+See all 	查看全部 	frag
+See all ›	查看全部 ›	full
+Seed	种子	full
+Seed / nursery	种子/育苗	full
+Seed data failed: 	种子数据加载失败: 	full
+Seed-borne	种传	full
+Seedling / emergence	幼苗/出苗	full
+Select 	选择 	frag
+Select a crop (or a pest).	请选择作物（或有害生物）。	full
+Select a crop first.	请先选择作物。	full
+Select a farm first.	请先选择农场。	full
+Select crop	选择作物	full
+Select image	选择图像	full
+Select variety	选择品种	full
+Selected 	已选 	frag
+Send Machine ID	发送设备ID	full
+Send case to expert	将病例发送给专家	full
+Send interval to connected gateway	向已连接网关发送间隔	full
+Send this Machine ID to your license provider. They create a QR license (.bmp) for this phone only. Open the file here or scan it.	将此设备ID发送给许可证提供方。对方将为本机单独生成二维码许可证 (.bmp)。在此打开该文件或扫描。	full
+Sensitivity: adjust until the overlay matches what you see	灵敏度：调整至叠加图层与实际所见一致	full
+Sensor monitoring	传感器监测	full
+Sensor node offline	传感器节点离线	full
+Sensor readings	传感器读数	full
+Sensor status	传感器状态	full
+Sensors	传感器	full
+Sensors (Arduino Nano)	传感器 (Arduino Nano)	full
+Sensors are offline	传感器离线	full
+Sensors ›	传感器 ›	full
+Sensors: 	传感器: 	frag
+Serial	序列号	full
+Sericulture	蚕业	full
+Sericulture pests	蚕桑害虫	full
+Sericulture records	蚕桑记录	full
+Set an admin PIN first	请先设置管理 PIN	frag
+Set an admin PIN first.	请先设置管理 PIN。	full
+Set area (ha)	设置面积 (ha)	full
+Set crop	设置作物	full
+Set temperature / humidity offsets	设置温度/湿度偏移量	full
+Set this case back to pending?	将此病例重置为待审核？	full
+Set: required to change user, role and thresholds	已设置：更改用户、角色和阈值时需要	frag
+Settings	设置	full
+Severe	严重	full
+Severe damage (15–30%)	严重为害 (15–30%)	frag
+Severity classes: <5% trace · 5–15% light · 15–30% moderate · 30–50% severe · >50% very severe.	严重度分级：<5% 微量 · 5–15% 轻度 · 15–30% 中度 · 30–50% 重度 · >50% 极重。	full
+Severity index	病情指数	full
+Severity scale	严重度分级	full
+Share	分享	full
+Shared photo features (	共享照片特征（	frag
+Shoot	嫩梢	full
+Shoot growth	新梢生长	full
+Shoot length (cm, grapevine)	新梢长度（厘米，葡萄）	full
+Shoots	新梢	full
+Show all 	全部显示 	frag
+Show more	显示更多	full
+Show on farm map	在农场地图上显示	full
+Show the latest 30 actions	显示最近 30 项操作	full
+Showing all	显示全部	frag
+Showing favourites	显示收藏	frag
+Shrub	灌木	full
+Signature check failed: 	签名校验失败: 	frag
+Signature check failed: the record was modified or not issued by GPI License Studio.	签名校验失败：记录已被修改，或并非由 GPI License Studio 签发。	full
+Signature valid (key 	签名有效（密钥 	frag
+Signed with an unknown key (key 	使用未知密钥签名 (密钥 	frag
+Signing key	签名密钥	full
+Signs & symptoms	症状与特征	full
+Silkworm disease	蚕病	full
+Silkworm diseases	蚕病	full
+Size	大小	full
+Slight damage (0–5%)	轻度为害 (0–5%)	frag
+Slow	慢	full
+Small	小	full
+Soil	土壤	full
+Soil %	土壤 %	full
+Soil % is relative after two-point calibration. Light is a relative index (not lux).	土壤 % 为两点校准后的相对值。光照为相对指数（非lux）。	full
+Soil (%)	土壤 (%)	full
+Soil dry / wet	土壤干/湿	full
+Soil moisture	土壤湿度	full
+Soil moisture (relative %)	土壤湿度（相对 %）	full
+Soil moisture is relative (two-point calibration). Light is a relative LDR index, not lux. Raw values are stored next to calibrated values.	土壤湿度为相对值（两点校准）。光照为相对LDR指数，非勒克斯。原始值与校准值一同保存。	full
+Soil moisture suits weed emergence: a stale seedbed or timely weeding now is effective, before weeds set seed.	土壤湿度利于杂草出苗：此时采用诱萌灭草或及时除草效果好，应在杂草结籽前进行。	full
+Soil raw	土壤原始值	full
+Soil sensor out of range; 	土壤传感器超出范围；	full
+Soil-borne	土传	full
+Source	来源	full
+Source:	来源：	full
+Source: 	来源: 	frag
+Source: where the name is given (required)	来源：该名称出自何处（必填）	full
+Source: who documented it (required)	来源：由谁记录（必填）	full
+Sources	来源	full
+Sources: 	来源：	full
+South America	南美洲	full
+Species	物种	full
+Species classification (	物种分类 (	frag
+Species classification skipped: no active PestClassifier model (train one with self-study)	已跳过物种分类：没有已启用的 PestClassifier 模型（可用自学习项目训练）	frag
+Species classification skipped: no verified classifier can run on this build	已跳过物种分类：当前版本无可运行的已验证分类模型	full
+Species, cultivars, hybrids, inbred lines, strains and races are kept distinct. Catalog IDs are shared with GPI License Studio.	物种、栽培品种、杂交种、自交系、品系和品种群均分别记录。目录ID与 GPI License Studio 共用。	full
+Spinning	吐丝结茧	full
+Splash-dispersed	雨溅传播	full
+Spot on the farm map	农场地图上的位置	full
+Sprouting	发芽	full
+Stable	平稳	frag
+Stage	发育阶段	full
+Stages	生育期	full
+Start a pest screening	开始一次病虫调查	full
+Start a scouting round	开始一轮田间调查	full
+Status: 	状态: 	frag
+Status: all	状态: 全部	full
+Status: all ▾	状态: 全部 ▾	full
+Stem	茎	full
+Stem elongation	茎伸长/拔节	full
+Storage	贮藏	full
+Storage pests	仓储害虫	full
+Strong match	高度匹配	frag
+Sucking pest	刺吸式害虫	full
+Suggested	建议	full
+Suggestions come from your records, the sensor data and draft risk rules on this phone. They are preliminary: confirm in the field before acting.	建议来自本机上的记录、传感器数据和草拟的风险规则，仅供初步参考：采取行动前请在田间确认。	full
+Summary	摘要	full
+Summer crops	夏季作物	full
+Supported configurations	支持的配置	full
+Sure answers (≥ 80 %%): %d of %d right	确定答案（≥ 80 %%）：%d 个中 %d 个正确	full
+Symptom areas are shown only for models validated on real field photos.	仅对已在真实田间照片上验证的模型显示症状区域。	full
+Symptom areas could not be shown: 	无法显示症状区域：	frag
+Symptom areas not shown: the model is not yet validated on real field photos	未显示症状区域：该模型尚未在真实田间照片上验证	full
+Symptom areas on the photo (	照片上的症状区域（	frag
+Symptom areas: 	症状区域：	frag
+Symptoms	症状	frag
+Symptoms + sensors	症状 + 传感器	full
+Synonym	异名	full
+System	系统	full
+Taiwan	台湾	frag
+Take a photo (from a hill, roof or tower)	拍照（从山坡、屋顶或塔上）	full
+Take another photo, or analyze this one anyway.	请重新拍照，或仍然分析这张照片。	full
+Take photo	拍照	full
+Tap at least 3 corners.	请至少点击 3 个角点。	full
+Tap the spot where you found it. Pinch to zoom; double-tap to see the whole farm.	点按发现的位置。双指缩放；双击查看整个农场。	frag
+Tap to choose: a photo cannot show the variety	点击选择：照片无法显示品种	full
+Tap to choose: the crop narrows the list to its own pests and diseases	点击选择：选定作物后，只列出该作物自身的病虫害	full
+Tap to manage models ›	点击管理模型 ›	full
+Tap to select	点击选择	frag
+Target	防治对象	full
+Target pest	目标害虫	full
+Taxonomy	分类	full
+Teach GPI	教 GPI 识别	full
+Teach at least 	请至少教 	frag
+Teleomorph name	有性型名称	full
+Temp (°C)	温度 (°C)	full
+Temp / RH offset	温度/湿度偏移	full
+Temp °C	温度 °C	full
+Temperature	温度	full
+Temperature (°C)	温度 (°C)	full
+Temperature range	温度范围	full
+Temperature/humidity sensor fault	温湿度传感器故障	full
+Text size	文字大小	full
+The 3-10 (10:10:24) rule for primary infection, as published by extension services, for example Department of Primary Industries and Regional Development, Western Australia, "Downy mildew of grapevines", and Michigan State University Extension.	初侵染的 3-10（10:10:24）规则，由推广服务机构发布，例如西澳大利亚州 Department of Primary Industries and Regional Development 的 "Downy mildew of grapevines"，以及 Michigan State University Extension。	full
+The Detect summary at the top now shows the forecast and control for this organism. Next: measure how much damage there is (or count the insects on a trap).	顶部的识别摘要现在显示该生物的风险预测和防治方法。下一步：测量危害程度（或统计诱虫板上的虫数）。	full
+The English voice is not installed. Add it in Android settings (Accessibility → Text-to-speech).	未安装英语语音。请在安卓设置中添加（无障碍 → 文字转语音）。	full
+The TensorFlow Lite runtime is not bundled in this build (planned for Phase 07). Models can be installed and verified, but not executed yet.	此版本未内置TensorFlow Lite运行时（计划于第07阶段加入）。模型可安装和验证，但暂不能运行。	full
+The app lock closes GPI's screens until the PIN is entered. It does not encrypt the database on the phone: use the phone's own screen lock for that. A forgotten PIN cannot be recovered.	应用锁会在输入 PIN 前封闭 GPI 的界面。它不会加密手机上的数据库：这一点请使用手机自带的锁屏。忘记 PIN 无法找回。	full
+The crop above is the photo's unsure guess. Tap it to confirm or change it: with a confirmed crop, GPI can match the leaf symptom to that crop's pests and diseases.	上方作物是照片的不确定猜测。点按以确认或更改：作物确认后，GPI 才能将叶片症状与该作物的病虫害匹配。	frag
+The current database will be replaced. A safety copy of the current database is kept in the Backups folder.	当前数据库将被替换。当前数据库的安全副本将保存在 Backups 文件夹中。	full
+The details open with a license for a variety of a host crop.	需有寄主作物品种的授权许可才能查看详情。	full
+The dry-air value must be higher than the value in water (	空气中的读数必须高于水中的读数（	frag
+The evidence is too weak to name an organism. Choose the crop, the affected part and what you are looking for, or describe what you see.	证据不足，无法确定有害生物。请选择作物、受害部位和查找类型，或描述您看到的症状。	frag
+The evidence points clearly to one organism, but AI and field evidence are never a final diagnosis. Check the identification keys before treating; ask an expert if anything does not match.	证据明确指向一种有害生物，但 AI 和田间证据都不能作为最终诊断。防治前请核对识别要点；如有不符，请咨询专家。	full
+The expert's name is required.	必须填写专家姓名。	full
+The file could not be read: 	无法读取文件：	frag
+The file is not a readable image. Use the .bmp (or .png) QR file from the license provider.	该文件不是可读取的图像。请使用许可证提供方提供的 .bmp (或 .png) 二维码文件。	full
+The forecast for this organism now uses this measurement (for 30 days).	该有害生物的预测现已使用此测量（30 天内有效）。	frag
+The group and the source are both needed.	分组和来源均为必填。	full
+The high temperature must be above the low temperature (	高温阈值必须高于低温阈值（	frag
+The image could not be read.	无法读取该图像。	full
+The installed registration package states no pollinator risk for any product. GPI leaves that field empty rather than estimating it; check the label before spraying a flowering crop.	已安装的登记数据包未为任何产品注明传粉昆虫风险。GPI 不作估算而留空；在花期作物上施药前请查看标签。	full
+The last two whole days do not both meet the criteria (10 °C lowest and 6 h at 90 % RH or more).	最近两个完整日并非都满足判据（最低 10 °C 且相对湿度 ≥ 90% 达 6 小时）。	full
+The leaf looks healthy and no pest, disease or weed matches well. Keep monitoring; nothing to control now.	叶片看起来健康，没有明显匹配的害虫、病害或杂草。请继续监测，目前无需防治。	frag
+The license is verified on this phone with the built-in public key. No internet is used.	许可证在本机通过内置公钥验证，无需联网。	full
+The low temperature must be below the high temperature (	低温阈值必须低于高温阈值（	frag
+The name and the source are both needed.	名称和来源均为必填。	full
+The package has too many items.	包中条目过多。	full
+The package manifest is incomplete (id, seq or items missing).	包清单不完整（缺少 id、seq 或 items）。	full
+The package manifest is not valid JSON.	包清单不是有效的 JSON。	full
+The phone learns them with its built-in image features and then suggests them in Identify. Everything stays on this phone. 	手机利用内置的图像特征学习这些生物，并在“识别”中给出建议。所有数据都保留在本机。	frag
+The photo looks more like	照片更像	full
+The photo may be too poor for a reliable result:	照片质量可能不足以得到可靠结果：	full
+The photo may not show a plant. Retake it close to the affected leaf or stem.	照片可能没有拍到植物。请靠近受害叶片或茎秆重新拍摄。	full
+The photo may show	照片可能是	full
+The photo stays on the phone; only this history entry is removed.	照片仍保留在手机上；只删除此记录。	full
+The photos of 	以下生物的照片：	frag
+The plant does not look like one of the main crops the crop model knows. Check the crop.	该植物不像作物模型认识的主要作物之一。请核对作物。	full
+The plant does not look like one of the main crops the crop model knows. Choose the crop yourself.	该植物不像作物模型认识的主要作物之一。请自行选择作物。	full
+The scale needs a highest grade above 0.	分级的最高级必须大于0。	full
+The speed check stopped:	速度检查已停止：	full
+The two passwords are not the same. No backup was made.	两次输入的密码不同，未创建备份。	full
+The value in water must be lower than the dry-air value (	水中的读数必须低于空气中的读数（	frag
+Theme	主题	full
+There is no way to recover a forgotten PIN. The app can be reinstalled, which deletes its data; a backup can then be restored.	忘记 PIN 无法找回。可以重新安装应用，但这会删除其数据；之后可从备份恢复。	full
+They stay in the history.	它们将保留在历史记录中。	full
+This PDF cannot be opened (damaged or password-protected).	无法打开此 PDF（文件损坏或有密码保护）。	full
+This QR holds a Machine ID, not a license. Give it to the license provider; they return a license QR for that phone.	此二维码包含的是设备ID，而非许可证。请将其交给许可证提供方，对方会为该手机返回许可证二维码。	full
+This activation code was issued for a different device.	此激活码是为其他设备签发的。	full
+This device has no Bluetooth.	此设备不支持蓝牙。	full
+This field is not drawn on the farm map yet. Tap the spot anyway, and draw the field in Farm Map later.	该田块尚未在农场地图上绘制。仍可点按标记位置，稍后在农场地图中绘制田块。	frag
+This file could not be read as an image.	无法将此文件读取为图片。	full
+This is a photo of the crop (	这是该作物的照片（	frag
+This is not a GPI activation code (expected prefix GPI1R:).	这不是 GPI 激活码 (应以 GPI1R: 开头)。	full
+This is not a GPI license (expected prefix GPI1:).	这不是 GPI 许可证 (应以 GPI1: 开头)。	full
+This license was issued for Machine ID 	此许可证签发给设备ID 	frag
+This name is already recorded for this organism.	该生物已记录此名称。	full
+This package (	此包（	frag
+This variety is 	该品种为	frag
+This variety is recorded as 	该品种记录为	frag
+This video format cannot be played on this phone.	本手机无法播放此视频格式。	full
+This view plots GPS coordinates without a background map. Base maps will be installed manually as offline packages (MBTiles) in a later phase; no online tile service is used.	此视图仅绘制GPS坐标，不显示底图。底图将在后续阶段以离线包（MBTiles）形式手动安装；不使用任何在线瓦片服务。	full
+Threshold	阈值	full
+Time sent	已发送时间	full
+Times the steps of an identification with the models active on this phone, on a bundled test photo enlarged to 1600 × 1200, and one encyclopedia search. Each step runs 	使用本手机上已启用的模型，在一张放大到 1600 × 1200 的内置测试照片上计时识别的各个步骤，并计时一次百科搜索。每个步骤运行 	frag
+Title	标题	full
+To do (	待办（	frag
+Today	今日	full
+Too many wrong attempts. Try again in	错误次数过多。请在	full
+Tool-transmitted	工具传播	full
+Tools	工具	full
+Top candidate · not confirmed	首选候选 · 未确认	full
+Top risks	主要风险	frag
+Toxic	有毒	full
+Trace	微量	full
+Training	正在训练	full
+Training 	正在训练 	frag
+Training failed: 	训练失败：	frag
+Transplanting / establishment	移栽/定植	full
+Trap count	诱捕器计数	full
+Trap insect count	诱捕虫量	full
+Treated plot after	处理区处理后	frag
+Treatment	防治方案	frag
+Treatment #	防治 #	full
+Treatment not found.	未找到该处理。	full
+Treatments	防治方案	full
+Treatments due	待防治	full
+Trees	树木	full
+Trend	趋势	full
+Trial	试用	full
+Tropical	热带	full
+Tuber	块茎	full
+Tuber-forming	形成块茎	full
+Two-point soil calibration	土壤两点校准	full
+Type	类型	full
+Type 	类型 	full
+Unclear	不明确	full
+Uncorrected reduction (pre − post) / pre. Without an untreated check plot this includes natural changes.	未校正的下降率（处理前 − 处理后）/ 处理前。没有不施药对照区时，该值包含自然变化。	full
+Unidentified	未鉴定	full
+Unidentified (expert review needed)	未识别（需专家审核）	full
+Unidentified (tap to choose)	未识别（点击选择）	frag
+Unidentified pest	未识别害虫	frag
+Unit	单位	full
+Unit (e.g. insects/trap, % leaf area, larvae/plant)	单位（如 头/诱捕器、叶面积 %、幼虫/株）	full
+Unit (e.g. larvae/plant, % leaf area)	单位（如 幼虫/株、% 叶面积）	full
+Unit: 	单位: 	frag
+Units	单位	full
+Unknown	未知	full
+Unknown package type "	未知的包类型 "	frag
+Unlock	解锁	full
+Unnamed	未命名	frag
+Unread alerts	未读预警	full
+Unsupported format version 	不支持的格式版本 	frag
+Update GPS position	更新GPS位置	full
+Use 4–8 digits	请使用4–8位数字	full
+Use at least 	请至少使用 	frag
+Use at least 6 characters.	至少使用 6 个字符。	full
+Use last measurement: 	使用最近测量值: 	frag
+Use only a product registered for this crop and target in your country (national pesticide registration) and follow its label: dose, interval, PHI and protective equipment. Rotate IRAC/FRAC/HRAC groups.	仅使用在您所在国家针对该作物和防治对象登记的产品（国家农药登记），并遵守标签：剂量、施药间隔、安全间隔期和防护装备。轮换使用IRAC/FRAC/HRAC组。	full
+Use only products registered in your country for this crop and pest.	仅使用在您所在国家针对该作物和有害生物登记的产品。	full
+Use the format temp,rh	请使用格式 temp,rh	full
+Use the same unit as before. An untreated check plot corrects for natural changes.	使用与之前相同的单位。未处理的对照区可校正自然变化。	full
+Used until a node has its own two-point calibration (Sensors → Calibration).	在节点完成自身两点校准前使用（传感器 → 校准）。	full
+Valid	有效	full
+Validated on 	已在 	frag
+Value	数值	full
+Value / description	数值 / 描述	full
+Varies with conditions; record your field results in GPI.	因条件而异；请在GPI中记录您的田间结果。	full
+Varieties	品种	full
+Varieties: 	品种: 	frag
+Variety	品种	full
+Variety Permission	品种许可	full
+Variety intelligence	品种情报	full
+Variety intelligence, screening, prediction, sensors, reports, maps. Your own data always stays viewable and exportable.	品种情报、病虫调查、预测、传感器、报告、地图 。您自己的数据始终可查看和导出。	full
+Variety name	品种名称	full
+Variety reaction	品种抗性	full
+Variety-specific report	品种专项报告	full
+Vascular wilt	维管束萎蔫	full
+Vector-borne	介体传播	full
+Vegetables	蔬菜	full
+Vegetative (tillering / leaf growth)	营养生长（分蘖/叶片生长）	full
+Vegetative growth	营养生长	full
+Verdict	结论	full
+Verdict saved.	结论已保存。	full
+Verification	审核	full
+Verified	已核实	full
+Verified as	核实为	full
+Verify	审核	full
+Version 	版本 	frag
+Version not found	未找到版本	full
+Very fast	很快	full
+Very high (5)	很高 (5)	full
+Very low (1)	很低 (1)	full
+Very severe	极严重	full
+Very severe damage (>30%)	极严重为害 (>30%)	frag
+Video	视频	full
+View monitoring records	查看监测记录	full
+Viewer	查看者	full
+Viral	病毒性	full
+Viral diseases	病毒性病害	full
+Virus vector	病毒介体	full
+Visual observation	目测观察	full
+Voice search	语音搜索	full
+Waiting for GPS fix…	正在等待 GPS 定位…	full
+Warning	警告	full
+Weak	弱	frag
+Weather note	天气备注	full
+Weed cover	杂草覆盖度	full
+Weed cover. Photograph bare soil between crop rows (or before crop emergence) from about 1.5 m. Green vegetation cover is measured; add the number of weeds counted in a quadrat for density.	杂草覆盖度。在约 1.5 m 高处拍摄作物行间（或作物出苗前）的裸露土壤。测量绿色植被覆盖度；如需计算密度，请填写样方内统计的杂草数量。	full
+Weed details	杂草详情	full
+Weed species (optional)	杂草种类（可选）	frag
+Weeds	杂草	full
+Weeds counted in quadrat (optional)	样方内杂草数（可选）	frag
+Wet soil: wait until the soil is workable before mechanical weeding or tillage.	土壤过湿：请待土壤适宜耕作后再进行机械除草或耕作。	full
+What this lock does	此锁的作用	full
+What you entered has not been saved.	您输入的内容尚未保存。	full
+Wheat weed	麦田杂草	full
+Where on the photo	在照片上的位置	full
+Which organism?	哪种生物？	full
+Whitefly-transmitted	粉虱传播	full
+Whole farm	整个农场	frag
+Whole plant	整株	full
+Why referred: 	转交原因: 	full
+Wind-dispersed	风传	full
+Winter cereals	冬季谷物	full
+Winter weed	冬季杂草	full
+Wood borer	蛀干害虫	full
+Workflow	工作流程	full
+Wound-invading	伤口侵入	full
+Wrong PIN	PIN错误	full
+Wrong PIN.	PIN 错误。	full
+Wrong device	设备不符	full
+Wrong password or damaged backup file	密码错误或备份文件已损坏	full
+You can import it again later.	您可以稍后再次导入。	full
+Your diagnoses appear here with their verification status.	您的诊断记录及其审核状态将显示在此。	full
+Your diagnoses appear here.	您的诊断记录将显示在这里。	full
+Your identifications appear here.	您的识别结果将显示在这里。	full
+Your model is measured against your own labels, not against expert identifications, so its answers stay at "Possible, please verify". Check them with the identification keys before acting.	您的模型以您自己的标注为准进行评估，而非专家鉴定，因此其结果最高为“可能，请核实”。采取措施前请用检索表核对。	full
+Your name	您的姓名	full
+Your notes are not affected.	您的笔记不受影响。	full
+Your observations, where you saw it, what worked. Leave empty to delete.	您的观察、发现地点、有效措施。留空则删除。	full
+Your own training PDFs and videos (MP4, 3GP, WebM, MKV), opened offline. Import them here or copy them over USB to Android/data/com.gpi.app/files/GPI/Learning.	您自己的培训 PDF 和视频（MP4、3GP、WebM、MKV），可离线打开。在此导入，或通过 USB 复制到 Android/data/com.gpi.app/files/GPI/Learning。	full
+Your records are always exportable, licensed or not.	无论是否获得许可，您的记录始终可以导出。	full
+Your records show this group applied	您的记录显示该分组已施用	full
+\nModel: 	\n模型：	frag
+\nSource: 	\n来源: 	frag
+\n\nCoordinates are positions on the farm photo. Open the photo and this layer together in QGIS; georeference the photo to place both on a real map.	\n\n坐标是农场照片上的位置。在 QGIS 中同时打开照片和此图层；对照片进行地理配准即可将两者放到真实地图上。	frag
+\n\nCopy it by USB or share it to open in QGIS, Leaflet or the GPI desktop application.	\n\n可通过USB复制或分享，在QGIS、Leaflet或GPI桌面应用中打开。	full
+\n\nSource: 	\n\n来源: 	frag
+\n\nThe file contains a SHA-256 below for transfer checks:\n	\n\n文件附有以下 SHA-256 值，用于传输校验:\n	full
+\n\nThis replaces the registered-product list for 	\n\n这将替换以下国家的登记产品清单：	frag
+\n\nThis replaces the resistance cases of earlier packages. Cases you entered yourself are kept.	\n\n这会替换之前数据包中的抗性案例。您自己录入的案例会保留。	frag
+a field	某田块	frag
+a host crop	寄主作物	frag
+air temperature	气温	full
+all records	全部记录	frag
+at an average of	平均气温	full
+at once	立即	full
+attempts left before a pause.	次机会，之后将暂停输入。	full
+away	后要求输入 PIN	full
+boundary drawn	已标绘	frag
+breed	品系	full
+cannot open	无法打开	full
+chosen by you	由您选择	full
+clone	无性系	full
+colour analysis v1 (offline)	颜色分析 v1（离线）	full
+cores	核	full
+corners (at least 3).	个角点（至少 3 个）。	frag
+corners. Tap Save when the outline is complete.	个角点。轮廓完成后点击保存。	frag
+cultivar	栽培品种	full
+cultivar group	品种群	full
+cultivar series	品种系列	full
+development build	开发版	frag
+disease	种病害	full
+disease cycle	病害循环	frag
+diseases	种病害	full
+do not favour it	不利于其发生	frag
+documented resistance cases	有记录的抗性案例	frag
+e.g. 12 moths in trap 3	例如：3号诱捕器12头蛾	full
+e.g. 20	例如 20	full
+e.g. 20 mm drip	例如：滴灌20毫米	full
+e.g. 24.5	例如 24.5	full
+e.g. 3	例如 3	full
+e.g. 40	例如 40	full
+e.g. 50 kg/ha urea	例如：尿素50公斤/公顷	full
+e.g. 75	例如 75	full
+e.g. Dr. Li Wei, Plant Protection Station	例如：李伟博士，植保站	full
+e.g. aphids on 5 of 20 plants	例如：20株中5株有蚜虫	full
+e.g. heavy rain overnight	例如：夜间大雨	full
+e.g. local landrace name	例如：地方农家品种名	full
+e.g. sprayed neem oil	例如：喷施印楝油	full
+entries	条	full
+entry	条	full
+favour it	有利于其发生	frag
+field	田块	full
+field evidence	田间证据	frag
+file too large	文件过大	full
+follow-up due	需复查	full
+fresh sensor data	最新传感器数据	full
+from photo	来自照片	full
+gateway sensors	网关传感器	frag
+graded field count, McKinney index	田间分级调查，McKinney指数	full
+greenhouse	温室	full
+hybrid	杂交种	full
+hybrid breed	杂交品系	full
+inbred line	自交系	full
+insects per trap	头/诱捕器	full
+installed	安装于	full
+is outside the table (1–25.5 °C), so it gives no answer.	超出表格范围（1–25.5 °C），无法给出结论。	full
+items	项	full
+just now	刚刚	full
+landrace	地方品种	full
+last screening 	上次调查 	full
+leave empty to use the temperature above	留空则使用上方气温	full
+library documents	资料库文档	frag
+license revocations	许可证吊销	frag
+life cycle	生活史	frag
+lowest	最低	full
+marked on the farm map	已在农场地图上标记	full
+mean/std size differ	均值/标准差长度不一致	full
+merge script missing in gpi_seed.db	gpi_seed.db 中缺少合并脚本	full
+merge script needs exactly one 	合并脚本只能包含一个 	frag
+metadata.json has no checksum	metadata.json中没有校验和	full
+metadata.json lists no labels	metadata.json 中没有标签	full
+minute	分钟	full
+minutes	分钟	full
+multiline	多系品种	full
+no candidate matched the evidence	无候选结果与证据相符	full
+no pests	未发现病虫	full
+no resistance record	无抗药性记录	frag
+node 	节点 	full
+not confirmed	未确认	full
+not drawn yet	尚未绘制	frag
+not field-validated	未经田间验证	full
+not recorded	未记录	frag
+not specified	未指定	frag
+not stated in the registration package	登记数据包未注明	full
+not sure enough to use it. Choose the crop to confirm.	把握不足，未采用。请选择作物确认。	full
+observation	条观察记录	full
+observations	条观察记录	full
+of	/	full
+of them state a pollinator risk, shown with the product below. GPI repeats what the registration package states and adds nothing.	个产品注明了传粉昆虫风险，见下方产品信息。GPI 仅转述登记数据包的内容，不作任何补充。	full
+partly favour it	部分有利于其发生	frag
+per fruit	每果	full
+per hill	每穴	full
+per kg (storage)	每千克（贮藏）	full
+per larva (silkworm)	每头幼虫（家蚕）	full
+per leaf	每叶	full
+per m²	每平方米	full
+per plant	每株	full
+per trap	每诱捕器	full
+pest	种害虫	full
+pest, disease or weed	病虫草害	frag
+pests	种害虫	full
+pests, diseases and weeds	病虫草害	frag
+photos give the same top answer.	张照片给出相同的首选结果。	full
+photos give this top answer, so it stays below Likely. Check the plant again.	张照片给出此首选结果，因此不会高于“可能”。请再次检查植株。	full
+photos of the same plant	张同一植株的照片	full
+please check	请核对	full
+plot	小区	full
+rain in 24 h	24 小时降雨量	full
+rainfall in the last 24 h	过去 24 小时降雨量	full
+recent counts	近期虫口计数	frag
+recent counts or photo measurements	近期计数或照片测量	full
+registered products for 	登记产品： 	frag
+relative humidity	相对湿度	full
+requested by the user	用户申请	full
+seconds	秒	full
+seconds.	秒后重试。	full
+seed format 	种子数据格式 	frag
+sensor reading 	传感器读数 	full
+sensors connected	个传感器已连接	frag
+sensors offline	个传感器离线	frag
+shoot length	新梢长度	full
+so it does not protect the data from someone who can read the phone's storage. Use the phone's own screen lock for that, and keep backups, 	因此无法防止能读取手机存储的人获取数据。请为此使用手机自身的屏幕锁，并保留备份，	frag
+softmax regression on frozen features (HeadTrainer)	基于冻结特征的 softmax 回归（HeadTrainer）	full
+soil moisture	土壤湿度	full
+species	物种	full
+temp,rh  e.g. -0.5,2	temp,rh  例如 -0.5,2	full
+temperature	气温	full
+temperature scaling on held-out photos	在留出照片上进行温度缩放	full
+the table asks for	表格要求	full
+the user's own photos, labelled by the user on this phone; background photos as 'other'	用户自己的照片，由用户在本手机上标注；背景照片标为“其他”	full
+this disease	此病害	full
+this pest	此害虫	full
+this weed	此杂草	full
+times against this organism on this field in the last year. Repeating one group selects for resistance: rotate to another group where a registered product allows it.	次（最近一年，本田块、同一靶标）。重复使用同一分组会筛选出抗性：在有登记产品的前提下应轮换分组。	full
+top candidate, 	首选候选项，	full
+top candidates are too close to separate	排名靠前的候选结果过于接近，难以区分	full
+unknown author	作者不详	frag
+used last time	上次使用	full
+user record	用户记录	frag
+weak evidence (top score %.0f%%)	证据不足 (最高得分 %.0f%%)	full
+weed	种杂草	full
+weeds	种杂草	full
+which carry their own password.	备份有自己的密码。	frag
+yesterday	昨天	full
+your only licensed	您唯一授权的	full
+your only licensed crop	您唯一授权的作物	full
+your own record	您自行添加的记录	full
+• AI image match %.0f%%	• AI 图像匹配度 %.0f%%	full
+• AI saw 	• AI 发现 	full
+• Affects the 	• 为害部位：	frag
+• Current conditions %s (%.0f%% of rules met)	• 当前条件%s（满足 %.0f%% 的规则）	full
+• Data quality: 	• 数据质量：	frag
+• Favourable: 	• 有利: 	frag
+• Field survey: incidence %.1f%%, severity index %.1f%% (pressure %.2f).	• 田间调查：发病率 %.1f%%，病情指数 %.1f%%（压力 %.2f）。	full
+• Fill the frame with the pest or damaged leaf.\n• Use daylight without harsh glare; avoid shade.\n• Hold steady and tap to focus.\n• Photograph both sides of the leaf and several individuals.\n• Add a coin or ruler for scale when possible.	• 让害虫或受害叶片充满画面。\n• 使用自然光，避免强烈反光和阴影。\n• 保持稳定，点击对焦。\n• 拍摄叶片正反两面及多个个体。\n• 尽量放置硬币或直尺作为比例参照。	full
+• Last count %.1f (no threshold recorded)	• 最近计数 %.1f（未记录阈值）	full
+• Last count %.1f vs action threshold %.1f (%.0f%%)	• 最近计数 %.1f，防治阈值 %.1f（%.0f%%）	full
+• Leaf damage photo: %.1f%% damaged area (pressure %.2f).	• 叶片受害照片：受害面积 %.1f%%（压力 %.2f）。	full
+• Major 	• 主要	frag
+• Matches your description	• 与您的描述相符	full
+• Missing: 	• 缺少：	full
+• Names of 	• 所有 	frag
+• No environmental rule for this organism yet.	• 该有害生物暂无环境规则。	full
+• No resistance record for the selected variety: treated as susceptible.	• 所选品种无抗性记录：按感病品种处理。	full
+• No screening counts recorded for this pest	• 该有害生物暂无调查计数记录	frag
+• Not favourable: 	• 不利: 	frag
+• Recorded on this crop (minor)	• 本作物上有记录（次要）	full
+• The photo does not match it (AI %.0f%%)	• 照片与之不符（AI %.0f%%）	full
+• Trap photo: %.0f insects	• 诱虫板照片：%.0f 头	full
+• Variety 	• 品种	frag
+• Variety reaction: 	• 品种反应：	frag
+• Weed cover photo: %.1f%% cover (pressure %.2f).	• 杂草覆盖照片：覆盖度 %.1f%%（压力 %.2f）。	full
+‹  Previous	‹  上一页	full
+←  Back	←  返回	full
+↺  Undo	↺  撤销	full
+↺ New prediction	↺ 重新预测	full
+⏱ Speed check on this phone	⏱ 本手机速度检查	full
+⏱ Sync time	⏱ 同步时间	full
+⏳ Pending	⏳ 待审核	full
+●  Offline	●  离线	full
+●  Offline-ready	●  支持离线	full
+● Damage	● 为害	full
+● Farm	● 农场	full
+● Trap	● 诱捕器	full
+● Treatment	● 防治	full
+● Weeds	● 杂草	full
+★ = major host. Tap a host for its varieties.	★ = 主要寄主。点击寄主查看其品种。	full
+⚙ Calibration	⚙ 校准	full
+⚠ Chemical control references	⚠ 化学防治参考	full
+⚠ Clock is more than 24 h behind the latest time seen (	⚠ 时钟比最近记录的时间落后超过 24 h (	frag
+⚠ Quarantine	⚠ 检疫	full
+⚠ Quarantine threat	⚠ 检疫性威胁	full
+⚠ Quarantine threats	⚠ 检疫性威胁	full
+⚠ The crop model has not been validated on field photos yet: check the crop.	⚠ 作物模型尚未用田间照片验证：请核对作物。	full
+⚠ This model has not been validated on real field photos yet, so it never says "Likely" and counts for half in the ranking. Check the leaf against the identification keys.	⚠ 该模型尚未在真实田间照片上验证，因此不会给出“较可能”，在排序中只计一半权重。请对照识别要点检查叶片。	full
+⚠ This model has not been validated on real field photos yet, so it never says "Likely" and counts for half in the ranking. Check the leaf yourself or ask an expert.	⚠ 该模型尚未在真实田间照片上验证，因此不会给出“较可能”，在排序中只计一半权重。请亲自检查叶片或咨询专家。	full
+✂  Draw a field	✂  绘制田块	full
+✅  Mark as applied now	✅  标记为已施用	full
+✅ Completed	✅ 已完成	frag
+✅ My organisms v	✅ 我的生物 v	frag
+✎  Correct: choose the right organism	✎  更正：选择正确的有害生物	full
+✎ Corrected	✎ 已更正	full
+✓ Acknowledge	✓ 确认	full
+✓ Issued for this phone: activates on save	✓ 为本机签发：保存即激活	full
+✓ Licensed	✓ 已获许可	frag
+✓ Measurement saved	✓ 测量已保存	full
+✓ Signature verified	✓ 签名已验证	full
+✔  Confirm 	✔  确认 	full
+✔  Done	✔  完成	full
+✔  Save	✔  保存	full
+✔ Choose	✔ 选择	full
+✔ Confirmed	✔ 已确认	full
+✕  Cancel	✕  取消	full
+✨  Teach GPI with your own photos	✨  用您自己的照片教 GPI 识别	full
+➕  Add photos of an organism	➕  添加某种生物的照片	full
+➕  Add to Screening	➕  加入调查	full
+➕  Import PDF or video	➕  导入 PDF 或视频	full
+➕  New treatment plan	➕  新建防治计划	full
+⟲  Whole farm	⟲  整个农场	full
+⬇ Download stored history	⬇ 下载存储的历史数据	full
+⬇ Export CSV	⬇ 导出CSV	full
+＋  Add a documented case	＋  添加一条有据可查的记录	full
+＋  Add another photo	＋  再添加一张照片	full
+＋  Add another scientific name	＋  添加其他学名	full
+＋ Add farm	＋ 添加农场	full
+＋ Add field / greenhouse	＋ 添加田块 / 温室	full
+＋ Add field or greenhouse	＋ 添加田块或温室	full
+＋ Add local variety record	＋ 添加本地品种记录	full
+＋ Add record	＋ 添加记录	full
+＋ New field…	＋ 新建田块…	full
+🌍 Region	🌍 地区	full
+🌡️ Environmental observations	🌡️ 环境观测	full
+🌱  Field evidence	🌱  田间证据	full
+🌿 Weed	🌿 杂草	full
+🌿 Weed cover	🌿 杂草覆盖度	full
+🌿 Weeds	🌿 杂草	full
+🍂 Leaf damage	🍂 叶片为害	full
+🍄 Disease	🍄 病害	full
+🍄 Diseases	🍄 病害	full
+🎓 Learning materials	🎓 学习资料	full
+🎓 Learning materials (	🎓 学习资料（	full
+🎯 Action threshold	🎯 防治阈值	full
+🎯 Action threshold for 	🎯 防治阈值： 	frag
+🎯 Action threshold: 	🎯 防治阈值: 	frag
+🎯 Score	🎯 评分	full
+🏡  Farms & fields	🏡  农场与田块	full
+🐛 Encyclopedia matches (	🐛 百科匹配 (	frag
+🐛 Pest	🐛 害虫	full
+🐛 Pests	🐛 害虫	full
+👤 Local user	👤 本地用户	full
+💲 License price: 	💲 许可证价格：	full
+💲 License: 	💲 授权费：	frag
+💽 Local database	💽 本地数据库	full
+💾  Save	💾  保存	full
+💾  Save measurement	💾  保存测量结果	full
+💾  Save plan	💾  保存计划	full
+💾  Save record	💾  保存记录	full
+💾  Save survey	💾  保存调查	full
+📄 Save report	📄 保存报告	full
+📅 Period	📅 时段	full
+📈  Predict risk	📈  预测风险	full
+📈  Update prediction	📈  更新预测	full
+📈 Full forecast	📈 完整预测	full
+📈 History	📈 历史	full
+📈 Predict	📈 预测	full
+📈 Predict risk	📈 预测风险	full
+📉  Effectiveness	📉  防效	full
+📊  Run prediction (offline)	📊  运行预测（离线）	full
+📋  Detect summary	📋  识别摘要	full
+📋  Fields of 	📋  农场田块：	frag
+📋  Screen this field	📋  调查此田块	full
+📋  Your situation	📋  您的情况	full
+📋 Incidence & severity	📋 发病率与病情指数	full
+📋 Paste activation text	📋 粘贴激活文本	full
+📋 Paste license text	📋 粘贴许可证文本	full
+📋 Screening record	📋 调查记录	full
+📌  Photo tips	📌  拍照提示	full
+📍 Location	📍 位置	full
+📍 Location on the farm map	📍 农场地图上的位置	full
+📍 Recorded present	📍 已有发生记录	full
+📍 Recorded present ▾	📍 已有发生记录 ▾	full
+📏 Default soil calibration	📏 默认土壤校准	full
+📏 Measure damage / trap count	📏 测量受害程度 / 诱虫计数	full
+📖  Use a recommendation from the database	📖  使用数据库中的建议	full
+📖 Details	📖 详情	full
+📖 Documents (	📖 文档 (	frag
+📝  My note	📝  我的笔记	full
+📝  My notes (	📝  我的笔记（	frag
+📟 Devices	📟 设备	full
+📡  Conditions now	📡  当前条件	full
+📡  Connect the field sensors for live conditions  ›	📡  连接田间传感器以获取实时条件  ›	full
+📡 Gateway	📡 网关	full
+📡 Live	📡 实时	full
+📡 Refresh from sensors	📡 从传感器刷新	full
+📡 Use latest sensor data	📡 使用最新传感器数据	full
+📡 Use latest sensor reading	📡 使用最新传感器读数	full
+📤  Export case (PDF + photo)	📤  导出病例（PDF + 照片）	full
+📤 Export (CSV)	📤 导出 (CSV)	full
+📥  Use my confirmed identifications	📥  使用我已确认的识别记录	full
+📦 Offline packages	📦 离线数据包	full
+📦 Signed update packages	📦 签名更新包	full
+📱 Machine ID of this phone	📱 本机设备ID	full
+📷  Camera	📷  相机	full
+📷  Detect now	📷  立即识别	full
+📷  Scan QR license	📷  扫描QR许可证	full
+📷  Take a photo of an organism	📷  拍摄某种生物	full
+📷  Take photo	📷  拍照	full
+📷 Scan QR with camera	📷 用相机扫描二维码	full
+📷 Scan activation QR	📷 扫描激活二维码	full
+🔁 Offline data exchange	🔁 离线数据交换	full
+🔍  Search	🔍  搜索	full
+🔍 Scan & verify models	🔍 扫描并验证模型	full
+🔎 Scan nodes	🔎 扫描节点	full
+🔒 Backup & restore	🔒 备份与恢复	full
+🔒 Details	🔒 详情	frag
+🔒 Forecast and control details for this entry need a license for the crop variety.	🔒 该条目的预测和防治详情需要该作物品种的许可证。	full
+🔒 License needed	🔒 需要许可证	full
+🔒 Locked	🔒 已锁定	frag
+🔒 Variety-specific intelligence requires a license.	🔒 品种专属情报需要许可证。	full
+🔓 Dev	🔓 开发	frag
+🔓 Development build: license check bypassed for 	🔓 开发版：已跳过许可证检查： 	frag
+🔔 Sensor alert thresholds	🔔 传感器报警阈值	full
+🔗 Connect gateway	🔗 连接网关	full
+🔗 Devices	🔗 设备	full
+🔢  Calculate	🔢  计算	full
+🕘  Search history (	🕘  搜索历史（	frag
+🖼  Gallery	🖼  图库	full
+🖼️  Gallery	🖼️  相册	full
+🖼️ QR image from gallery	🖼️ 从相册选择二维码图片	full
+🗂️ Open QR license file (.bmp)	🗂️ 打开二维码许可证文件 (.bmp)	full
+🗂️ Open activation QR file (.bmp)	🗂️ 打开激活二维码文件 (.bmp)	full
+🗑  Clear search history	🗑  清除搜索历史	full
+🗑  Delete	🗑  删除	full
+🗺  Export GIS layer (GeoJSON)	🗺  导出 GIS 图层（GeoJSON）	full
+🗺  Export GeoJSON (fields, screenings, measurements, treatments)	🗺  导出GeoJSON（田块、调查、测量、防治）	full
+🗺  Mark on the farm map	🗺  在农场地图上标记	frag
+🗺  Move the mark	🗺  移动标记	frag
+🗺  Show on the farm map	🗺  在农场地图上显示	full
+🗺  Top view	🗺  俯视图	full
+🛡  Variety reactions	🛡  品种抗性反应	full
+🟠  Uncertain result	🟠  结果不确定	full
+🟢  Preliminary assessment	🟢  初步评估	full
+🤖 Identify with AI screen	🤖 使用AI识别	full
+🧑‍🔬  Expert verdict	🧑‍🔬  专家结论	full
+🧑‍🔬  Expert verification	🧑‍🔬  专家审核	full
+🧑‍🔬  Refer to expert	🧑‍🔬  提交专家	full
+🧑‍🔬  Request expert verification	🧑‍🔬  申请专家审核	full
+🧠  AI Model (Local)	🧠  AI 模型（本地）	full
+🧠  AI image evidence	🧠  AI 图像证据	full
+🧠  Analyze with local AI	🧠  本地 AI 分析	full
+🧠  Train my model	🧠  训练我的模型	full
+🧠  Train now	🧠  立即训练	full
+🧠 AI confidence rules	🧠 AI置信度规则	full
+🧠 Offline model	🧠 离线模型	full
+🧪 All control methods	🧪 全部防治方法	full
+🧪 Control	🧪 防治	full
+🧪 Control plan	🧪 防治方案	full
+🧬  Documented resistance (	🧬  已记录抗性（	frag
+🧬  Taught organisms (	🧬  已学习的生物（	frag
+🧴  Plan a treatment	🧴  制定施药方案	full
+🧴  Treatment management	🧴  防治管理	full
+🧾 Audit history	🧾 审计记录	full
+🧾 Audit history (latest 30)	🧾 审计历史（最近 30 条）	full
+🩺 Check database integrity	🩺 检查数据库完整性	full
+🪤 Trap count	🪤 诱捕器计数	full

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#fff}
+svg{display:block;font-family:"Segoe UI",Arial,sans-serif}
+.t{font-size:22px;fill:#15201A;text-anchor:middle;font-weight:500}
+.s{font-size:18px;fill:#5F6D64;text-anchor:middle}
+.g{fill:#E4F2E8;stroke:#1B7A35;stroke-width:2.5}
+.b{fill:#E8EFFC;stroke:#2457C5;stroke-width:2.5}
+.l{fill:none;stroke:#BFCFC6;stroke-width:3}
+</style></head><body>
+<svg width="1960" height="940" viewBox="0 0 1960 940" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="7" refY="2" orient="0"><path d="M0,14 L7,0 L14,14 z" fill="#BFCFC6"/></marker></defs>
+<text x="980" y="48" font-size="29" fill="#15201A" text-anchor="middle" font-weight="500">Core data model (SQLite schema v9, simplified)</text>
+<!-- reference data -->
+<rect x="62" y="102" width="348" height="102" rx="14" class="g"/><text x="236" y="134" class="t">crops</text><text x="236" y="164" class="s">id · code · name · name_zh</text><text x="236" y="190" class="s">category · family</text>
+<rect x="582" y="102" width="348" height="132" rx="14" class="g"/><text x="756" y="136" class="t">pests</text><text x="756" y="166" class="s">id · code · scientific_name</text><text x="756" y="192" class="s">category (pest/disease/weed)</text><text x="756" y="218" class="s">countries · quarantine</text>
+<rect x="62" y="322" width="348" height="162" rx="14" class="g"/><text x="236" y="357" class="t">varieties</text><text x="236" y="388" class="s">id · crop_id → crops</text><text x="236" y="414" class="s">catalog_id (licence ID)</text><text x="236" y="440" class="s">name · type · origin</text><text x="236" y="466" class="s">licence_price · currency</text>
+<rect x="582" y="332" width="348" height="102" rx="14" class="g"/><text x="756" y="364" class="t">pest_names</text><text x="756" y="394" class="s">pest_id → pests</text><text x="756" y="420" class="s">lang (en/zh) · name</text>
+<rect x="322" y="542" width="348" height="102" rx="14" class="g"/><text x="496" y="574" class="t">pest_hosts</text><text x="496" y="604" class="s">pest_id → pests</text><text x="496" y="630" class="s">crop_id → crops · status</text>
+<rect x="62" y="742" width="348" height="74" rx="14" class="g"/><text x="236" y="772" class="t">variety_reactions</text><text x="236" y="802" class="s">variety · pest · R/MR/MS/S</text>
+<rect x="582" y="742" width="348" height="102" rx="14" class="g"/><text x="756" y="774" class="t">media</text><text x="756" y="804" class="s">kind · key → crop / variety</text><text x="756" y="830" class="s">photo · author · licence</text>
+<path d="M236,322 L236,214" class="l" marker-end="url(#a)"/>
+<path d="M756,332 L756,244" class="l" marker-end="url(#a)"/>
+<path d="M496,542 L496,462 L410,462 L410,214" class="l" marker-end="url(#a)"/>
+<path d="M496,492 L580,492 L580,214" class="l" marker-end="url(#a)"/>
+<!-- user and field data -->
+<rect x="1102" y="102" width="348" height="102" rx="14" class="g"/><text x="1276" y="134" class="t">control_methods</text><text x="1276" y="164" class="s">pest_id · method_type</text><text x="1276" y="190" class="s">IPM/biological/cultural/chemical</text>
+<rect x="1602" y="102" width="328" height="102" rx="14" class="b"/><text x="1766" y="134" class="t">treatments</text><text x="1766" y="164" class="s">planned → applied → evaluated</text><text x="1766" y="190" class="s">PHI · check plot · efficacy</text>
+<rect x="1102" y="332" width="348" height="102" rx="14" class="b"/><text x="1276" y="364" class="t">screenings / field_locations</text><text x="1276" y="394" class="s">farm · field · photo outline</text><text x="1276" y="420" class="s">date · unit · counts · damage %</text>
+<rect x="1602" y="332" width="328" height="102" rx="14" class="b"/><text x="1766" y="364" class="t">field_measurements</text><text x="1766" y="394" class="s">damage · trap · cover · survey</text><text x="1766" y="420" class="s">value · detail · field · photo</text>
+<rect x="1102" y="542" width="348" height="102" rx="14" class="b"/><text x="1276" y="574" class="t">ai_inference_history</text><text x="1276" y="604" class="s">photo · model version · method</text><text x="1276" y="630" class="s">chosen organism · confidence level</text>
+<rect x="1602" y="542" width="328" height="102" rx="14" class="b"/><text x="1766" y="574" class="t">sensor_readings</text><text x="1766" y="604" class="s">gateway · node · T · RH</text><text x="1766" y="630" class="s">soil · light · status bits</text>
+<rect x="1102" y="752" width="348" height="102" rx="14" class="b"/><text x="1276" y="784" class="t">user_notes · search_history</text><text x="1276" y="814" class="s">pest_code → pests · note</text><text x="1276" y="840" class="s">query · uses · last used</text>
+<rect x="1602" y="752" width="328" height="102" rx="14" class="b"/><text x="1766" y="784" class="t">licenses / devices</text><text x="1766" y="814" class="s">licence_id · scope · dates</text><text x="1766" y="840" class="s">machine binding · revocations</text>
+<text x="980" y="910" font-size="17" fill="#5F6D64" text-anchor="middle">Green: reference data, merged from gpi_seed.db by natural key. Blue: user and field data, never changed by a reference merge.</text>
+</svg></body></html>

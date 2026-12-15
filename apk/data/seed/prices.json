@@ -1,0 +1,9 @@
+{
+ "_about": "Licence price of each variety, shown in the app and counted by the QR licence generator. The most specific entry wins: variety (catalog ID) > crop (crop code) > category (crop, vegetable, fruit, tree, flower, sericulture) > default. Edit, then run tools/build_seed_db.py and QR/tools/make_catalog.py. The default below is a placeholder until the price list is decided.",
+ "currency": "USD",
+ "unit": "per variety, per licence",
+ "default": 20,
+ "category": {},
+ "crop": {},
+ "variety": {}
+}

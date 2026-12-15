@@ -1,0 +1,9 @@
+// GPI - Global Pest Intelligence. Toolchain fixed by SRS 25: Gradle 5.4.1 + AGP 3.4.0 (JDK 8).
+buildscript {
+    repositories { google(); mavenCentral(); jcenter() }
+    dependencies { classpath 'com.android.tools.build:gradle:3.4.0' }
+}
+allprojects {
+    repositories { google(); mavenCentral(); jcenter() }
+}
+task clean(type: Delete) { delete rootProject.buildDir }

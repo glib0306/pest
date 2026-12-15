@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark theme (Settings → Theme): GPI sets the night bit itself in I18n.wrap; the phone's own dark mode is not used. -->
+<resources>
+    <color name="gpi_bg">#0F1512</color>
+    <color name="gpi_text">#E4ECE6</color>
+    <color name="gpi_surface">#1A221D</color>
+</resources>

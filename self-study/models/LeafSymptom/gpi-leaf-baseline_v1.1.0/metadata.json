@@ -1,0 +1,184 @@
+{
+  "id": "gpi-leaf-baseline",
+  "name": "GPI leaf symptom baseline",
+  "version": "1.1.0",
+  "type": "LeafSymptom",
+  "labels": [
+    {
+      "id": "healthy",
+      "title": "Healthy leaf",
+      "title_zh": "健康叶片"
+    },
+    {
+      "id": "chlorosis",
+      "title": "Yellowing (chlorosis)",
+      "title_zh": "黄化（失绿）",
+      "keywords": "yellowing chlorosis"
+    },
+    {
+      "id": "necrotic_spots",
+      "title": "Brown or black spots",
+      "title_zh": "褐色或黑色斑点",
+      "keywords": "spot lesion necrotic"
+    },
+    {
+      "id": "powdery_coating",
+      "title": "White powdery coating",
+      "title_zh": "白色粉状物",
+      "keywords": "powdery mildew"
+    },
+    {
+      "id": "chewing_holes",
+      "title": "Holes and chewed edges",
+      "title_zh": "孔洞和缺刻",
+      "keywords": "holes chewing defoliation"
+    },
+    {
+      "id": "not_a_leaf",
+      "title": "Not a leaf",
+      "title_zh": "非叶片"
+    }
+  ],
+  "dataset": {
+    "description": "Synthetic: 600 whole-leaf images and 600 localiser window crops per class (python study.py synth --per-class 600 --windows 600)",
+    "images": 7200,
+    "augmented_variants_per_photo": 3,
+    "classes": {
+      "chewing_holes": 1200,
+      "chlorosis": 1200,
+      "healthy": 1200,
+      "necrotic_spots": 1200,
+      "not_a_leaf": 1200,
+      "powdery_coating": 1200
+    }
+  },
+  "training": {
+    "method": "train",
+    "hidden": 48,
+    "ensemble": 5,
+    "augment": 3,
+    "lr_schedule": "cosine",
+    "backend": "numpy",
+    "epochs_run": 80,
+    "lr": 0.005,
+    "l2": 0.001,
+    "seed": 1,
+    "validation_fraction": 0.2,
+    "seconds": 1478
+  },
+  "thresholds": {
+    "likely": 0.8,
+    "margin": 0.2,
+    "possible": 0.5
+  },
+  "lineage": [],
+  "references": [
+    "GPI self-study project (self-study/README.md)"
+  ],
+  "notice": "AI results are preliminary; confirm with field evidence.",
+  "metrics": {
+    "validation_images": 1393,
+    "accuracy": 0.967,
+    "macro_f1": 0.9669,
+    "per_class": [
+      {
+        "label": "healthy",
+        "support": 231,
+        "precision": 0.9779,
+        "recall": 0.9567,
+        "f1": 0.9672
+      },
+      {
+        "label": "chlorosis",
+        "support": 229,
+        "precision": 0.9783,
+        "recall": 0.9825,
+        "f1": 0.9804
+      },
+      {
+        "label": "necrotic_spots",
+        "support": 249,
+        "precision": 0.9639,
+        "recall": 0.9639,
+        "f1": 0.9639
+      },
+      {
+        "label": "powdery_coating",
+        "support": 237,
+        "precision": 0.9701,
+        "recall": 0.9578,
+        "f1": 0.9639
+      },
+      {
+        "label": "chewing_holes",
+        "support": 211,
+        "precision": 0.9444,
+        "recall": 0.9668,
+        "f1": 0.9555
+      },
+      {
+        "label": "not_a_leaf",
+        "support": 236,
+        "precision": 0.9664,
+        "recall": 0.9746,
+        "f1": 0.9705
+      }
+    ],
+    "levels": {
+      "Likely": {
+        "count": 1068,
+        "accuracy": 0.986
+      },
+      "Possible": {
+        "count": 81,
+        "accuracy": 0.7531
+      },
+      "Unknown": {
+        "count": 244,
+        "accuracy": 0.9549
+      }
+    }
+  },
+  "format": "gpi-lite",
+  "runtime": "GPI Lite (built into the app, plain Java)",
+  "file": "model.gpim",
+  "features": "gpi-feat-v2",
+  "input": "RGB photo, box-averaged to 64x64 and 128x128, 64 colour/texture/lesion features",
+  "architecture": "MLP 64 -> 48 -> 6 x 5 (ensemble, mean of probabilities)",
+  "checksum": "sha256:97164266d2b6549a31df554758f705ab61953c1a574490b04385ba8723b40e00",
+  "created": "2026-12-13 06:28",
+  "validation": {
+    "field": false,
+    "date": "2026-12-13",
+    "images": 41,
+    "accuracy": 0.3415,
+    "macro_f1": 0.257,
+    "likely_correct": 0.4,
+    "likely_count": 20,
+    "data": "41 Wikimedia Commons photos, sorted by eye (not expert-labelled), 2026-12-13",
+    "criteria": {
+      "min_images": 100,
+      "min_accuracy": 0.85,
+      "min_likely": 0.9,
+      "min_per_class": 10
+    }
+  },
+  "validation_history": [
+    {
+      "field": false,
+      "date": "2026-12-13",
+      "images": 41,
+      "accuracy": 0.3415,
+      "macro_f1": 0.257,
+      "likely_correct": 0.4,
+      "likely_count": 20,
+      "data": "41 Wikimedia Commons photos, sorted by eye (not expert-labelled), 2026-12-13",
+      "criteria": {
+        "min_images": 100,
+        "min_accuracy": 0.85,
+        "min_likely": 0.9,
+        "min_per_class": 10
+      }
+    }
+  ]
+}

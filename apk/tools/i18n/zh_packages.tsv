@@ -1,0 +1,21 @@
+ items applied from 	 项已应用，来自 
+Files (.gpipkg) from your license provider with license revocations, the national list of registered pesticide products, or library updates. Each package is checked against the app's signing keys before anything changes, and an older package cannot replace a newer one.	来自许可证提供方的文件（.gpipkg），包含许可证吊销列表、国家登记农药产品清单或知识库更新。任何更改之前都会用应用的签名密钥检查每个更新包，旧的更新包不能替换较新的更新包。
+Import update package	导入更新包
+Install update package	安装更新包
+Nothing was changed: 	未作任何更改：
+Package installed	更新包已安装
+Package not accepted	更新包未被接受
+Package not installed	更新包未安装
+Signature valid (key 	签名有效（密钥 
+The file could not be read: 	无法读取文件：
+\n\nThis replaces the registered-product list for 	\n\n这将替换以下国家的登记产品清单：
+cannot open	无法打开
+file too large	文件过大
+📦 Signed update packages	📦 签名更新包
+Ensemble members differ in outputs	集成模型成员的输出数量不一致
+Ensemble without members	集成模型没有成员
+: weights and bias differ	：权重与偏置不一致
+mean/std size differ	均值/标准差长度不一致
+merge script missing in gpi_seed.db	gpi_seed.db 中缺少合并脚本
+merge script needs exactly one 	合并脚本只能包含一个 
+seed format 	种子数据格式 

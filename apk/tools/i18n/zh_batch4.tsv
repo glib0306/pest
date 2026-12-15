@@ -1,0 +1,60 @@
+Clock error; 	时钟错误；
+LDR out of range; 	光敏电阻超出范围；
+RS485 node missing; 	RS485 节点缺失；
+SD card error; 	SD 卡错误；
+Soil sensor out of range; 	土壤传感器超出范围；
+Cool: insect activity and development are slow, so pressure builds slowly.	气温偏低：昆虫活动和发育缓慢，虫口压力上升较慢。
+Dry air: infection risk is lower now. Keep monitoring.	空气干燥：目前侵染风险较低，请持续监测。
+Dry soil: soil-applied (pre-emergence) herbicides need moisture to work (check the label). Hand weeding is easier in moist soil.	土壤干燥：土壤处理（芽前）除草剂需要一定湿度才能起效（请查看标签）。土壤湿润时人工除草更容易。
+Follow the integrated plan below and keep monitoring.	请按以下综合方案执行并持续监测。
+Hot: if a spray is needed, apply early morning or evening to reduce drift and evaporation and to protect pollinators.	高温：如需喷药，请在清晨或傍晚施用，以减少飘移和蒸发并保护传粉昆虫。
+Humid: infection conditions are present. Protective measures work best before infection; improve air flow and avoid overhead irrigation.	湿度高：已具备侵染条件。保护性措施在侵染前效果最佳；请改善通风并避免喷灌。
+Soil moisture suits weed emergence: a stale seedbed or timely weeding now is effective, before weeds set seed.	土壤湿度利于杂草出苗：此时采用诱萌灭草或及时除草效果好，应在杂草结籽前进行。
+This variety is 	该品种为
+This variety is recorded as 	该品种记录为
+Wet soil: wait until the soil is workable before mechanical weeding or tillage.	土壤过湿：请待土壤适宜耕作后再进行机械除草或耕作。
+Crop details	作物详情
+Backup password (min. 6 characters)	备份密码（至少 6 个字符）
+Data Management	数据管理
+• Affects the 	• 为害部位：
+• Major 	• 主要
+• Matches your description	• 与您的描述相符
+• Recorded on this crop (minor)	• 本作物上有记录（次要）
+• Variety reaction: 	• 品种反应：
+Field Monitoring	田间监测
+Field analysis	田间分析
+Image is dark. Use more light or avoid shade.	图像偏暗。请增加光照或避开阴影。
+Image is over-exposed. Avoid direct glare.	图像过曝。请避免强光直射。
+Image looks blurred. Hold steady and tap to focus.	图像模糊。请保持稳定并点击对焦。
+Low contrast. Place the pest against a plain background.	对比度低。请将有害生物置于纯色背景上。
+Low resolution. Move closer or use a higher camera resolution.	分辨率低。请靠近拍摄或提高相机分辨率。
+Identification history	鉴定历史
+Knowledge Center	知识中心
+ activated.	 已激活。
+ saved.	 已保存。
+QR License	QR 许可证
+Geographic Pest Map	病虫害地理分布图
+No model folders found.	未找到模型文件夹。
+AI Model Management	AI 模型管理
+All modules	全部模块
+＋ Add field or greenhouse	＋ 添加田块或温室
+Reports & Analytics	报告与分析
+• Data quality: 	• 数据质量：
+• No environmental rule for this organism yet.	• 该有害生物暂无环境规则。
+• No resistance record for the selected variety: treated as susceptible.	• 所选品种无抗性记录：按感病品种处理。
+• No screening counts recorded for this pest	• 该有害生物暂无调查计数记录
+• Variety 	• 品种
+Action threshold reached for 	已达到防治阈值：
+Assessment is based on damage only because no action thresholds were entered. 	由于未输入防治阈值，评估仅基于为害程度。
+Below action thresholds or no thresholds entered: continue monitoring. 	低于防治阈值或未输入阈值：继续监测。
+Consider control options under IPM (non-chemical first; registered products only). 	请在综合防治(IPM)框架下考虑防治措施（优先非化学方法；仅使用已登记产品）。
+Damage: 	为害：
+No pests observed. 	未发现有害生物。
+Pest Screening	病虫调查
+Screening Result	调查结果
+Screening history	调查历史
+Humidity (%)	湿度 (%)
+Latest	最新
+Sensors (Arduino Nano)	传感器 (Arduino Nano)
+Soil (%)	土壤 (%)
+Temp (°C)	温度 (°C)

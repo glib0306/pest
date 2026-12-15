@@ -1,0 +1,74 @@
+# Farm map: bird's-eye photo, field boundaries, GIS layers
+Bird's-eye · Fields · Pest layers	鸟瞰图 · 田块 · 病虫害图层
+Farm Map	农场地图
+ fields drawn on the map.	 个田块已在地图上绘制。
+
+1. Add a bird's-eye photo of the farm: a drone or aerial photo, a satellite screenshot, or a photo from a hill or roof. 	1. 添加农场鸟瞰照片：无人机或航拍照片、卫星截图，或从山坡、屋顶拍摄的照片。
+3 or more	3 次及以上
+
+
+: tap the corners of the field on the photo.	：在照片上点击田块的各个角点。
+Add a farm and its fields first. Then add a bird's-eye photo of the farm and draw each field on it.	请先添加农场及其田块，然后添加农场鸟瞰照片并在上面绘制每个田块。
+Add bird's-eye photo	添加鸟瞰照片
+All organisms	全部有害生物
+All organisms ▾	全部有害生物 ▾
+All time ▾	全部时间 ▾
+Bird's-eye photo of 	鸟瞰照片：
+Bird's-eye view · Field boundaries · Pest layers	鸟瞰图 · 田块边界 · 病虫害图层
+Boundary saved.	边界已保存。
+Boundary: %d corners, %.1f %% of the photo.	边界：%d 个角点，占照片的 %.1f %%。
+Change photo	更换照片
+Choose…	选择…
+Draw at least one field first.	请先至少绘制一个田块。
+Draw boundary	绘制边界
+Draw which field?	绘制哪个田块？
+Drawing	正在绘制
+Drawing 	正在绘制 
+Field boundaries are kept; they are drawn on a plain sheet until a new photo is added.	田块边界会保留；在添加新照片之前，它们绘制在空白底图上。
+Found	发现
+From the GPI/Maps folder (copied by USB)	来自 GPI/Maps 文件夹（通过 USB 复制）
+From the gallery (drone, aerial or satellite picture)	来自相册（无人机、航拍或卫星图片）
+GIS layer exported	GIS 图层已导出
+How it works	使用方法
+Last screening	最近调查
+Layer	图层
+Never	从未
+No GPS, map service or internet is used. Photos can also be copied by USB into 	不使用 GPS、地图服务或互联网。照片也可以通过 USB 复制到 
+No bird's-eye photo yet: add one below. Until then fields are drawn on a plain sheet.	尚无鸟瞰照片：请在下方添加。在此之前，田块绘制在空白底图上。
+No crop set	未设置作物
+No fields yet. Add them under Farms & fields, or tap "Draw a field" and create one.	还没有田块。请在“农场与田块”中添加，或点击“绘制田块”新建。
+Not saved: 	未保存：
+Pest pressure	病虫害压力
+Photo error: 	照片错误：
+Photo removed.	照片已删除。
+Photo saved. Check that the field outlines still match it; redraw any that moved.	照片已保存。请检查田块轮廓是否仍然吻合；如有偏移请重新绘制。
+Photo saved. Now draw the fields on it.	照片已保存。现在请在上面绘制田块。
+Picture	图片
+Redraw	重新绘制
+Remove the photo	删除照片
+Remove the photo?	删除照片？
+Take a photo (from a hill, roof or tower)	拍照（从山坡、屋顶或塔上）
+Tap at least 3 corners.	请至少点击 3 个角点。
+
+boundary drawn	已标绘
+corners (at least 3).	个角点（至少 3 个）。
+corners. Tap Save when the outline is complete.	个角点。轮廓完成后点击保存。
+not drawn yet	尚未绘制
+↺  Undo	↺  撤销
+✂  Draw a field	✂  绘制田块
+✔  Save	✔  保存
+✕  Cancel	✕  取消
+＋ New field…	＋ 新建田块…
+🏡  Farms & fields	🏡  农场与田块
+📋  Fields of 	📋  农场田块：
+📋  Screen this field	📋  调查此田块
+🗺  Export GIS layer (GeoJSON)	🗺  导出 GIS 图层（GeoJSON）
+Farm map · bird's-eye GIS	农场地图 · 鸟瞰 GIS
+No screening	无调查
+No forecast	无预测
+No treatment	无防治
+ treatment	 次防治
+ treatments	 次防治
+Crops	作物
+Treatments	防治方案
+Risk forecast	风险预测

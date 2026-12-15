@@ -1,0 +1,22 @@
+{
+  "name": "gpi-license-generator",
+  "productName": "GPI License Generator",
+  "version": "1.0.0",
+  "description": "Offline generator of machine-bound GPI QR licenses (BMP) for the GPI Android app",
+  "main": "main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "selftest": "node test/selftest.js",
+    "cli": "node cli.js",
+    "pack": "node pack.js"
+  },
+  "dependencies": {
+    "qrcode": "1.5.3"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-packager": "15.5.2"
+  }
+}

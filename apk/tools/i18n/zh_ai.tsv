@@ -1,0 +1,85 @@
+ active model(s); retrain with the self-study project	 个模型已启用；可用自学习项目重新训练
+Built-in GPI Lite engine, on this device only · 	内置 GPI Lite 引擎，仅在本设备运行 · 
+ (for AI self-study).\n\nFolder: 	（用于 AI 自学习）。\n\n文件夹：
+Export screening, counts, predictions, sensors and detections	导出调查、计数、预测、传感器和识别记录
+ outputs but 	 个输出，但有 
+; this app has 	；本应用为 
+GPI Lite model	GPI Lite 模型
+Model expects 	模型需要 
+Model has 	模型有 
+Model needs features 	模型需要特征版本 
+Not a GPI Lite model (format 	不是 GPI Lite 模型（格式 
+Leaf symptom analysis (	叶片症状分析（
+Leaf symptom analysis skipped: no active LeafSymptom model	已跳过叶片症状分析：没有已启用的 LeafSymptom 模型
+Runs on this phone with the built-in GPI Lite engine. Results are preliminary: confirm them with field evidence or an expert.	使用内置 GPI Lite 引擎在本手机上运行。结果为初步结果，请结合田间证据或专家确认。
+Species classification skipped: no active PestClassifier model (train one with self-study)	已跳过物种分类：没有已启用的 PestClassifier 模型（可用自学习项目训练）
+. The symptom adds evidence to candidates whose description mentions it.	。该症状会为描述中提到它的候选对象增加证据。
+AI results are preliminary and run only on this phone.	AI 结果为初步结果，且仅在本手机上运行。
+Leaf symptom	叶片症状
+No active model ran on this photo, so the image gives no evidence. 	没有已启用的模型分析此照片，因此图像不提供证据。
+Species	物种
+Unclear	不明确
+\nModel: 	\n模型：
+Checksum verified (SHA-256) · runs on this device	校验和已验证（SHA-256）· 可在本设备运行
+Checksum verified, but the model cannot run in GPI: 	校验和已验证，但模型无法在 GPI 中运行：
+Models trained or re-trained with the GPI self-study project run on this device with the built-in GPI Lite engine. Copy the model folder by USB or SD card to:\n	用 GPI 自学习项目训练或重新训练的模型，通过内置 GPI Lite 引擎在本设备运行。请通过 USB 或 SD 卡将模型文件夹复制到：\n
+/<Type>/<ModelId>/\n\nRequired files: model.gpim and metadata.json (id, name, version, labels, dataset, metrics, checksum = SHA-256 of model.gpim). Types that run during Identify: 	/<类型>/<模型ID>/\n\n必需文件：model.gpim 和 metadata.json（id、name、version、labels、dataset、metrics、checksum = model.gpim 的 SHA-256）。识别时运行的类型：
+Source	来源
+Preinstalled with GPI (baseline, results are preliminary)	GPI 预装（基线模型，结果为初步结果）
+ AI models (	 个 AI 模型（
+ active)	 个已启用）
+• AI saw 	• AI 发现 
+Symptom areas: 	症状区域：
+ found in 	 个，检测窗口 
+Where on the photo	在照片上的位置
+Each box is a part of the photo where the model sees the symptom (sliding windows). Look closely at these areas; boxes are a guide, not a measurement.	每个框是模型在照片上看到该症状的区域（滑动窗口）。请仔细查看这些区域；框仅供参考，并非测量结果。
+No separate symptom area found: no part of the photo shows a symptom more clearly than the whole.	未发现单独的症状区域：照片的任何部分都不比整张照片更清楚地显示症状。
+Symptom areas could not be shown: 	无法显示症状区域：
+ windows	 个
+Symptom areas not shown: the model is not yet validated on real field photos	未显示症状区域：该模型尚未在真实田间照片上验证
+Symptom areas are shown only for models validated on real field photos.	仅对已在真实田间照片上验证的模型显示症状区域。
+Field validation	田间验证
+Not validated on real field photos: results capped at "Possible", no symptom areas	未在真实田间照片上验证：结果最高为“可能”，不显示症状区域
+Validated on 	已在 
+ real field photos, accuracy 	 张真实田间照片上验证，准确率 
+⚠ This model has not been validated on real field photos yet, so it never says "Likely" and counts for half in the ranking. Check the leaf yourself or ask an expert.	⚠ 该模型尚未在真实田间照片上验证，因此不会给出“较可能”，在排序中只计一半权重。请亲自检查叶片或咨询专家。
+All farms (optional)	全部农场（可选）
+All fields	全部田块
+Whole farm	整个农场
+ on this farm.	 发生于本农场。
+No sensor readings for this farm or field. Link a gateway to a field, or enter the conditions.	本农场或田块没有传感器读数。请将网关关联到田块，或手动输入环境条件。
+🧾 Audit history	🧾 审计记录
+A record of important actions such as license imports, backups, restores and model changes, kept for checking and troubleshooting.	记录许可证导入、备份、恢复和模型更改等重要操作，供核查和排查问题使用。
+Hide audit history	隐藏审计记录
+Show the latest 30 actions	显示最近 30 项操作
+License 	许可证 
+  · License 	  · 许可证 
+📍 Recorded present	📍 已有发生记录
+📍 Recorded present ▾	📍 已有发生记录 ▾
+Presence	发生情况
+Recorded in 	已记录于：
+Not recorded: quarantine threat	未有记录：检疫性威胁
+China	中国
+Japan	日本
+Republic of Korea	韩国
+Mongolia	蒙古
+Taiwan	台湾
+Russian Far East	俄罗斯远东
+💲 License price: 	💲 许可证价格：
+Next: measure how much damage there is (or count the insects on a trap), then forecast the risk and plan control.	下一步：测量受害程度（或统计诱虫板上的虫数），然后预测风险并制定防治方案。
+📏 Measure damage / trap count	📏 测量受害程度 / 诱虫计数
+✓ Measurement saved	✓ 测量已保存
+Choose the organism to let this measurement count in its risk forecast.	请选择有害生物，使该测量计入其风险预测。
+The forecast for this organism now uses this measurement (for 30 days).	该有害生物的预测现已使用此测量（30 天内有效）。
+📈 Predict risk	📈 预测风险
+Not specified	未指定
+ (%.1f per day)	 （每天 %.1f 头）
+ inputs (temperature, humidity, soil, recent counts or photo measurements, fresh sensor data).	 项输入（温度、湿度、土壤、近期计数或照片测量、最新传感器数据）。
+• Leaf damage photo: %.1f%% damaged area (pressure %.2f).	• 叶片受害照片：受害面积 %.1f%%（压力 %.2f）。
+• Trap photo: %.0f insects	• 诱虫板照片：%.0f 头
+• Weed cover photo: %.1f%% cover (pressure %.2f).	• 杂草覆盖照片：覆盖度 %.1f%%（压力 %.2f）。
+Runs on this phone with the built-in GPI Lite engine.	在本机上使用内置 GPI Lite 引擎运行。
+Scores combine AI (if any), host, symptoms and conditions. Compare the identification keys before choosing.	得分综合了 AI（如有）、寄主、症状和环境条件。选择前请对照识别要点。
+⚠ This model has not been validated on real field photos yet, so it never says "Likely" and counts for half in the ranking. Check the leaf against the identification keys.	⚠ 该模型尚未在真实田间照片上验证，因此不会给出“较可能”，在排序中只计一半权重。请对照识别要点检查叶片。
+Your diagnoses appear here.	您的诊断记录将显示在这里。
+Draft record: not yet reviewed	草稿记录：尚未审核

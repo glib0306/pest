@@ -1,0 +1,117 @@
+[
+ {
+  "id": "rice",
+  "title": "Rice",
+  "title_zh": "水稻"
+ },
+ {
+  "id": "wheat",
+  "title": "Wheat",
+  "title_zh": "小麦"
+ },
+ {
+  "id": "maize",
+  "title": "Maize",
+  "title_zh": "玉米"
+ },
+ {
+  "id": "soybean",
+  "title": "Soybean",
+  "title_zh": "大豆"
+ },
+ {
+  "id": "cotton",
+  "title": "Cotton",
+  "title_zh": "棉花"
+ },
+ {
+  "id": "potato",
+  "title": "Potato",
+  "title_zh": "马铃薯"
+ },
+ {
+  "id": "barley",
+  "title": "Barley",
+  "title_zh": "大麦"
+ },
+ {
+  "id": "sugarcane",
+  "title": "Sugarcane",
+  "title_zh": "甘蔗"
+ },
+ {
+  "id": "tea",
+  "title": "Tea",
+  "title_zh": "茶"
+ },
+ {
+  "id": "rapeseed",
+  "title": "Rapeseed (canola)",
+  "title_zh": "油菜"
+ },
+ {
+  "id": "tomato",
+  "title": "Tomato",
+  "title_zh": "番茄"
+ },
+ {
+  "id": "cucumber",
+  "title": "Cucumber",
+  "title_zh": "黄瓜"
+ },
+ {
+  "id": "cabbage",
+  "title": "Cabbage",
+  "title_zh": "甘蓝"
+ },
+ {
+  "id": "pepper",
+  "title": "Pepper",
+  "title_zh": "辣椒"
+ },
+ {
+  "id": "eggplant",
+  "title": "Eggplant",
+  "title_zh": "茄子"
+ },
+ {
+  "id": "apple",
+  "title": "Apple",
+  "title_zh": "苹果"
+ },
+ {
+  "id": "citrus",
+  "title": "Citrus",
+  "title_zh": "柑橘"
+ },
+ {
+  "id": "grape",
+  "title": "Grape",
+  "title_zh": "葡萄"
+ },
+ {
+  "id": "strawberry",
+  "title": "Strawberry",
+  "title_zh": "草莓"
+ },
+ {
+  "id": "mulberry",
+  "title": "Mulberry",
+  "title_zh": "桑"
+ },
+ {
+  "id": "banana",
+  "title": "Banana",
+  "title_zh": "香蕉"
+ },
+ {
+  "id": "other_plant",
+  "title": "Other plant (not a listed crop)",
+  "title_zh": "其他植物（非所列作物）"
+ },
+ {
+  "id": "not_a_plant",
+  "title": "Not a plant",
+  "title_zh": "非植物"
+ }
+]

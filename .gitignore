@@ -1,0 +1,43 @@
+# secrets: licence signing private keys must never be published
+QR/dev-keys/*private*
+*.pem
+*.jks
+*.keystore
+
+# QR license generator: dependencies, packaged app (>100 MB, rebuild with npm run pack), issued licenses (customer data)
+node_modules/
+QR/*-win32-x64/
+QR/output/
+
+# local / IDE
+.claude/
+local.properties
+.idea/
+*.iml
+.vscode/
+
+# Android / Gradle build output
+.gradle/
+**/build/
+captures/
+
+# Python
+__pycache__/
+*.pyc
+
+# AI self-study: training images (regenerate with `python study.py synth`; field photos stay local) and feature caches
+self-study/data/
+.gpi-features-*.json
+
+# Altium / Proteus generated output
+**/Project Outputs*/
+**/History/
+*.PrjPcbStructure
+*.SchDocPreview
+*.PcbDocPreview
+*.pdsbak
+*.workspace
+
+# generated output: rendered thesis pages and photo download logs
+render_PHDthesis/
+apk/data/images/fetch_*.log

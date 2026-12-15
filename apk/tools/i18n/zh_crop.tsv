@@ -1,0 +1,31 @@
+# Crop recognition, crop/variety source, feature heroes and sensor tabs
+Check the crop.	请核对作物。
+The photo looks more like	照片更像
+The photo may not show a plant. Retake it close to the affected leaf or stem.	照片可能没有拍到植物。请靠近受害叶片或茎秆重新拍摄。
+The plant does not look like one of the main crops the crop model knows. Choose the crop yourself.	该植物不像作物模型认识的主要作物之一。请自行选择作物。
+from photo	来自照片
+not field-validated	未经田间验证
+used last time	上次使用
+your only licensed	您唯一授权的
+your only licensed crop	您唯一授权的作物
+Crop recognition (	作物识别（
+Crop recognition skipped: no active CropClassifier model	已跳过作物识别：没有启用的作物分类模型
+Crop classifier	作物分类模型
+Local AI · Offline · Camera analysis	本地 AI · 离线 · 相机分析
+Recognises the crop, the leaf symptom and the organism from the photo, then adds your variety and the live sensor conditions. Everything runs on this phone.	从照片识别作物、叶片症状和有害生物，再结合您的品种和实时传感器条件。全部在本机运行。
+. Used as the crop when at least 50% and you did not choose one. The variety is never read from the photo.	。当置信度不低于 50% 且您未选择作物时用作作物。品种从不根据照片判断。
+Choose it under Field evidence: a photo cannot show the variety	请在“田间证据”中选择：照片无法显示品种
+⚠ The crop model has not been validated on field photos yet: check the crop.	⚠ 作物模型尚未用田间照片验证：请核对作物。
+Symptoms	症状
+Offline model · Field-based · Weather and sensors	离线模型 · 基于田间 · 天气与传感器
+Pest Risk Prediction	病虫害风险预测
+Ranks the pests, diseases and weeds of your crop by how well the conditions suit them now.	按当前条件的适宜程度，对您作物的虫害、病害和杂草进行排序。
+Field & Greenhouse Environment Monitoring	田间与温室环境监测
+Real-time · Offline · Local data	实时 · 离线 · 本地数据
+⚙ Calibration	⚙ 校准
+📈 History	📈 历史
+📟 Devices	📟 设备
+📡 Live	📡 实时
+Tap to choose: the crop narrows the list to its own pests and diseases	点击选择：选定作物后，只列出该作物自身的病虫害
+Tap to choose: a photo cannot show the variety	点击选择：照片无法显示品种
+Many pests and diseases cause this symptom on different crops, so GPI does not name one yet. Choose the crop above: the list then shows only that crop's own pests and diseases.	许多病虫害在不同作物上都会引起这种症状，因此 GPI 暂不指名。请在上方选择作物：列表将只显示该作物自身的病虫害。

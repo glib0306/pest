@@ -1,0 +1,47 @@
+{
+ "_about": "Last pass: other_plant and the thinnest crops only. Checked by eye before training.",
+ "commons": {
+  "license_filter": "public domain, CC0, CC BY, CC BY-SA",
+  "queries": {
+   "other_plant": [
+    "wild plants meadow",
+    "garden weeds",
+    "Plantago major",
+    "Echinochloa crus-galli",
+    "houseplant leaves",
+    "shrub leaves",
+    "Urtica dioica"
+   ],
+   "maize": [
+    "maize leaf",
+    "maize plants field",
+    "corn plant leaves"
+   ],
+   "sugarcane": [
+    "sugarcane leaf",
+    "sugarcane plantation",
+    "sugarcane crop"
+   ],
+   "mulberry": [
+    "mulberry leaves",
+    "mulberry plantation sericulture",
+    "Morus alba leaf"
+   ],
+   "apple": [
+    "apple leaves",
+    "apple scab leaves",
+    "apple fruit on tree"
+   ],
+   "grape": [
+    "grape leaves",
+    "grapevine leaf",
+    "vineyard vines"
+   ],
+   "pepper": [
+    "chili plant",
+    "pepper plant leaves",
+    "bell pepper plant"
+   ]
+  }
+ }
+}

@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 28
+    buildToolsVersion "28.0.3"
+    defaultConfig {
+        applicationId "com.gpi.app"
+        minSdkVersion 23
+        targetSdkVersion 28
+        versionCode 6
+        versionName "1.4.0"
+        // Device tests (src/androidTest): a plain JUnit 4 runner, as the AndroidX runner is not in the offline cache
+        testInstrumentationRunner "com.gpi.app.itest.GpiTestRunner"
+    }
+    buildTypes {
+        debug {
+            // Development build: license gating is bypassed (a banner says so on gated screens).
+            buildConfigField "boolean", "DEV_UNLOCK", "true"
+        }
+        release {
+            buildConfigField "boolean", "DEV_UNLOCK", "false"
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    aaptOptions { noCompress "tflite", "pdf" }   // pdf: the user guide is opened from the APK by size (LearnActivity.helpFile)
+    lintOptions { abortOnError false }
+    // JVM unit tests (src/test): Android classes are stubs there, so calls into them return defaults instead of failing
+    testOptions { unitTests.returnDefaultValues = true }
+}
+
+dependencies {
+    // Only libraries available in the local Gradle cache: the build runs with --offline.
+    implementation 'androidx.appcompat:appcompat:1.0.2'
+    implementation 'androidx.recyclerview:recyclerview:1.0.0'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'com.google.zxing:core:3.3.3'
+    // On-device CNN classifiers (DEC-45). Fetched once online, then in the Gradle cache for --offline builds.
+    implementation 'org.tensorflow:tensorflow-lite:2.11.0'
+
+    // JVM unit tests (GPI-DOC-10 NC-02); both in the local Gradle cache. org.json: the real library, Android's is a stub on the JVM.
+    testImplementation 'junit:junit:4.12'
+    testImplementation 'org.json:json:20180813'
+    // Device tests (GPI-DOC-05 TS-DEVICE): JUnit 4 runs on Android too; Android's own org.json is used there
+    androidTestImplementation 'junit:junit:4.12'
+}

@@ -1,0 +1,7 @@
+true \ predicted,healthy,chlorosis,necrotic_spots,powdery_coating,chewing_holes,not_a_leaf
+healthy,23,3,0,0,1,0
+chlorosis,2,5,1,0,0,0
+necrotic_spots,3,0,19,0,1,0
+powdery_coating,0,0,3,4,0,1
+chewing_holes,3,0,0,2,4,0
+not_a_leaf,0,0,0,0,0,34

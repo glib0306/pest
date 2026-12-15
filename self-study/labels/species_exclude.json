@@ -1,0 +1,12 @@
+{
+ "note": "Organisms left out of the species model after looking at contact sheets of their photos (iNaturalist research grade via GBIF).",
+ "exclude": {
+  "BOTSDO": "Photos recorded as Botryosphaeria dothidea show leaf spots on goldenrod-like plants, not the canker and fruit rot of apple and grape that GPI describes (checked 2026-12-14)",
+  "BEMITA": "Only 19 usable photos"
+ },
+ "notes": {
+  "PEROFS": "Mostly downy mildew on lambsquarters (Chenopodium), a relative of spinach; kept",
+  "CHAAFR": "Mostly whole ash trees with dieback; kept (forestry)",
+  "HETEAN": "Fruiting bodies (brackets) at the tree base; kept (forestry)"
+ }
+}

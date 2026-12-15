@@ -1,0 +1,96 @@
+{
+ "base": "split (v1.0.1, seed 1)",
+ "rule": "new photos 20 % test, seed 1; near-duplicates (6 bits) follow the old photo",
+ "added": {
+  "apple": {
+   "new": 23,
+   "test": 5,
+   "train": 18,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "grape": {
+   "new": 31,
+   "test": 6,
+   "train": 25,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "maize": {
+   "new": 25,
+   "test": 5,
+   "train": 20,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "mulberry": {
+   "new": 19,
+   "test": 4,
+   "train": 15,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "other_plant": {
+   "new": 24,
+   "test": 5,
+   "train": 19,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "pepper": {
+   "new": 24,
+   "test": 5,
+   "train": 19,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "potato": {
+   "new": 1,
+   "test": 0,
+   "train": 1,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "sugarcane": {
+   "new": 21,
+   "test": 4,
+   "train": 17,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  },
+  "wheat": {
+   "new": 1,
+   "test": 0,
+   "train": 1,
+   "followed_old": {
+    "train": 0,
+    "test": 0
+   },
+   "dropped_two_labels": 0
+  }
+ }
+}

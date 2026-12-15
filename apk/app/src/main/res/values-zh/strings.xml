@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- only texts the system shows outside GPI; the app's own texts are translated in code (core/I18n) -->
+    <string name="back">返回</string>
+    <string name="search_in_gpi">在 GPI 中搜索</string>
+</resources>

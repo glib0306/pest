@@ -1,0 +1,28 @@
+[Design]
+Version=1.0
+HierarchyMode=0
+ChannelRoomNamingStyle=0
+ReleasesFolder=
+OutputPath=Project Outputs for GPI_Gateway
+LogFolderPath=
+ManagedProjectGUID=
+IncludeDesignatorsInRepository=0
+
+[Document1]
+DocumentPath=GPI_Gateway.SchDoc
+AnnotationEnabled=1
+DoLibraryUpdate=1
+DoDatabaseUpdate=1
+ClassGenCCAutoEnabled=1
+ClassGenCCAutoRoomEnabled=1
+ClassGenNCAutoScope=None
+DItemRevisionGUID=
+GenerateClassCluster=0
+
+[Parameter1]
+Name=ProjectTitle
+Value=GPI Gateway
+
+[Parameter2]
+Name=Revision
+Value=A (generated, not yet reviewed in Altium)

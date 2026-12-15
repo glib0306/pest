@@ -1,0 +1,31 @@
+{
+ "id": "gpi-features",
+ "name": "GPI feature extractor",
+ "version": "1.0.0",
+ "format": "tflite",
+ "file": "model.tflite",
+ "output": "embedding",
+ "dim": 960,
+ "backbone": "MobilenetV3large",
+ "weights": "ImageNet (Keras applications)",
+ "input": {
+  "size": 224,
+  "scale": 1.0,
+  "offset": 0.0,
+  "resize": "whole photo, bilinear, no crop",
+  "channels": "RGB 0..255"
+ },
+ "quantization": "float16",
+ "background": {
+  "file": "background.bin",
+  "photos": 180,
+  "classes": {
+   "healthy": 80,
+   "not_a_leaf": 100
+  },
+  "note": "photos without a pest, disease or weed; the 'other' class of models trained on the phone"
+ },
+ "checksum": "sha256:e0889ea130fb7b873d56fc371bbd914522a124213ab035d08fa37c66e3910f93",
+ "background_checksum": "sha256:45765da453c7cea2cc73b168a9111ad9634459e71c470280fdf4827869ff514f",
+ "created": "2026-12-14 11:41"
+}

@@ -1,0 +1,389 @@
+{
+  "id": "gpi-crop-cnn",
+  "name": "GPI crop recognition",
+  "version": "1.1.0",
+  "type": "CropClassifier",
+  "labels": [
+    {
+      "id": "rice",
+      "title": "Rice",
+      "title_zh": "水稻"
+    },
+    {
+      "id": "wheat",
+      "title": "Wheat",
+      "title_zh": "小麦"
+    },
+    {
+      "id": "maize",
+      "title": "Maize",
+      "title_zh": "玉米"
+    },
+    {
+      "id": "soybean",
+      "title": "Soybean",
+      "title_zh": "大豆"
+    },
+    {
+      "id": "cotton",
+      "title": "Cotton",
+      "title_zh": "棉花"
+    },
+    {
+      "id": "potato",
+      "title": "Potato",
+      "title_zh": "马铃薯"
+    },
+    {
+      "id": "barley",
+      "title": "Barley",
+      "title_zh": "大麦"
+    },
+    {
+      "id": "sugarcane",
+      "title": "Sugarcane",
+      "title_zh": "甘蔗"
+    },
+    {
+      "id": "tea",
+      "title": "Tea",
+      "title_zh": "茶"
+    },
+    {
+      "id": "rapeseed",
+      "title": "Rapeseed (canola)",
+      "title_zh": "油菜"
+    },
+    {
+      "id": "tomato",
+      "title": "Tomato",
+      "title_zh": "番茄"
+    },
+    {
+      "id": "cucumber",
+      "title": "Cucumber",
+      "title_zh": "黄瓜"
+    },
+    {
+      "id": "cabbage",
+      "title": "Cabbage",
+      "title_zh": "甘蓝"
+    },
+    {
+      "id": "pepper",
+      "title": "Pepper",
+      "title_zh": "辣椒"
+    },
+    {
+      "id": "eggplant",
+      "title": "Eggplant",
+      "title_zh": "茄子"
+    },
+    {
+      "id": "apple",
+      "title": "Apple",
+      "title_zh": "苹果"
+    },
+    {
+      "id": "citrus",
+      "title": "Citrus",
+      "title_zh": "柑橘"
+    },
+    {
+      "id": "grape",
+      "title": "Grape",
+      "title_zh": "葡萄"
+    },
+    {
+      "id": "strawberry",
+      "title": "Strawberry",
+      "title_zh": "草莓"
+    },
+    {
+      "id": "mulberry",
+      "title": "Mulberry",
+      "title_zh": "桑"
+    },
+    {
+      "id": "banana",
+      "title": "Banana",
+      "title_zh": "香蕉"
+    },
+    {
+      "id": "other_plant",
+      "title": "Other plant (not a listed crop)",
+      "title_zh": "其他植物（非所列作物）"
+    },
+    {
+      "id": "not_a_plant",
+      "title": "Not a plant",
+      "title_zh": "非植物"
+    }
+  ],
+  "dataset": {
+    "description": "Wikimedia Commons photos (free licences, CREDITS.csv), each checked by eye (REVIEW.csv); train side of data/crop/split_v11 (split of v1.0.1 extended with new photos, extend.json, seed 1); 23 classes: 21 crops, other_plant, not_a_plant; head then fine-tuned last 40 layers",
+    "images": 731,
+    "held_out_images": 118,
+    "classes": {
+      "rice": 39,
+      "wheat": 30,
+      "maize": 18,
+      "soybean": 23,
+      "cotton": 36,
+      "potato": 34,
+      "barley": 21,
+      "sugarcane": 16,
+      "tea": 51,
+      "rapeseed": 39,
+      "tomato": 23,
+      "cucumber": 32,
+      "cabbage": 20,
+      "pepper": 15,
+      "eggplant": 40,
+      "apple": 17,
+      "citrus": 42,
+      "grape": 22,
+      "strawberry": 21,
+      "mulberry": 9,
+      "banana": 29,
+      "other_plant": 67,
+      "not_a_plant": 87
+    },
+    "sources": {
+      "Wikimedia Commons": 731
+    }
+  },
+  "training": {
+    "method": "cnn",
+    "backbone": "MobileNetV3Large",
+    "weights": "ImageNet (Keras applications)",
+    "stage1_epochs": 16,
+    "augment": 8,
+    "dropout": 0.3,
+    "l2": 0.0005,
+    "lr": 0.001,
+    "fine_tune_epochs": 4,
+    "fine_tune_layers": 40,
+    "seed": 1,
+    "seconds": 379
+  },
+  "thresholds": {
+    "likely": 0.8,
+    "margin": 0.2,
+    "possible": 0.5
+  },
+  "lineage": [],
+  "references": [
+    "Howard A. et al. (2019) Searching for MobileNetV3. ICCV 2019. arXiv:1905.02244",
+    "Guo C., Pleiss G., Sun Y., Weinberger K. Q. (2017) On calibration of modern neural networks. ICML 2017. arXiv:1706.04599",
+    "GPI self-study project (self-study/README.md, cnn.py)"
+  ],
+  "notice": "AI results are preliminary; confirm with field evidence.",
+  "format": "tflite",
+  "runtime": "TensorFlow Lite 2.11.0 (TfliteModel.java)",
+  "file": "model.tflite",
+  "input": {
+    "size": 224,
+    "scale": 1.0,
+    "offset": 0.0,
+    "resize": "whole photo, bilinear, no crop",
+    "channels": "RGB 0..255"
+  },
+  "output": "logits",
+  "architecture": "MobileNetV3Large (ImageNet) -> global average pool -> dropout 0.30 -> dense 23",
+  "quantization": "float16",
+  "created": "2026-12-14 09:15",
+  "checksum": "sha256:0ec112df4b2eec42e16fe5c28462b97c69229637d68c1f25676c4b88450b4a89",
+  "calibration": {
+    "method": "temperature scaling",
+    "temperature": 1.9731,
+    "photos": 118,
+    "nll_before": 1.925,
+    "nll_after": 1.5185,
+    "ece_before": 0.1453,
+    "ece_after": 0.1251
+  },
+  "metrics": {
+    "validation_images": 118,
+    "accuracy": 0.6356,
+    "macro_f1": 0.6008,
+    "per_class": [
+      {
+        "label": "rice",
+        "support": 3,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667
+      },
+      {
+        "label": "wheat",
+        "support": 6,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      {
+        "label": "maize",
+        "support": 2,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714
+      },
+      {
+        "label": "soybean",
+        "support": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "cotton",
+        "support": 6,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      {
+        "label": "potato",
+        "support": 5,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6667
+      },
+      {
+        "label": "barley",
+        "support": 7,
+        "precision": 0.75,
+        "recall": 0.8571,
+        "f1": 0.8
+      },
+      {
+        "label": "sugarcane",
+        "support": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "label": "tea",
+        "support": 12,
+        "precision": 0.8462,
+        "recall": 0.9167,
+        "f1": 0.88
+      },
+      {
+        "label": "rapeseed",
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5
+      },
+      {
+        "label": "tomato",
+        "support": 8,
+        "precision": 0.8333,
+        "recall": 0.625,
+        "f1": 0.7143
+      },
+      {
+        "label": "cucumber",
+        "support": 8,
+        "precision": 0.4167,
+        "recall": 0.625,
+        "f1": 0.5
+      },
+      {
+        "label": "cabbage",
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "label": "pepper",
+        "support": 4,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      {
+        "label": "eggplant",
+        "support": 3,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      {
+        "label": "apple",
+        "support": 1,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      {
+        "label": "citrus",
+        "support": 7,
+        "precision": 0.8571,
+        "recall": 0.8571,
+        "f1": 0.8571
+      },
+      {
+        "label": "grape",
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5
+      },
+      {
+        "label": "strawberry",
+        "support": 6,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1": 0.4
+      },
+      {
+        "label": "mulberry",
+        "support": 6,
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857
+      },
+      {
+        "label": "banana",
+        "support": 5,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8
+      },
+      {
+        "label": "other_plant",
+        "support": 12,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      {
+        "label": "not_a_plant",
+        "support": 8,
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875
+      }
+    ],
+    "levels": {
+      "Likely": {
+        "count": 21,
+        "accuracy": 0.8095
+      },
+      "Possible": {
+        "count": 43,
+        "accuracy": 0.7907
+      },
+      "Unknown": {
+        "count": 54,
+        "accuracy": 0.4444
+      }
+    },
+    "note": "held-out training-source photos (used for early stopping and temperature); not a field test"
+  }
+}

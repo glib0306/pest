@@ -1,0 +1,124 @@
+{
+ "_about": "Other scientific names of organisms (DEC-68). Only names stated in GPI's own reference text for the organism, each with the source that text cites. Columns: organism code, name, kind (former | synonym | anamorph | teleomorph | literature), note, source.",
+ "rows": [
+  [
+   "TUTAAB",
+   "Tuta absoluta",
+   "former",
+   "",
+   "EPPO Global Database: GNORAB (taxonomy, distribution)"
+  ],
+  [
+   "TETRUR",
+   "Tetranychus cinnabarinus",
+   "former",
+   "Name formerly used for the red (carmine) forms, now included in the species.",
+   "EPPO Global Database: TETRUR"
+  ],
+  [
+   "PHYLCO",
+   "Phyllactinia corylea",
+   "literature",
+   "Name used in sericulture literature for the mulberry fungus. EPPO lists P. corylea as a synonym of P. guttata, a different fungus of hazel and other trees.",
+   "EPPO Global Database: PHYLGU (Phyllactinia corylea listed as synonym of P. guttata)"
+  ],
+  [
+   "MELIAE",
+   "Meligethes aeneus",
+   "former",
+   "",
+   "EPPO Global Database: MELIAE"
+  ],
+  [
+   "PSILRO",
+   "Psila rosae",
+   "former",
+   "",
+   "EPPO Global Database: PSILRO"
+  ],
+  [
+   "DACUCU",
+   "Bactrocera cucurbitae",
+   "former",
+   "",
+   "EPPO Global Database: DACUCU"
+  ],
+  [
+   "QUADPE",
+   "Quadraspidiotus perniciosus",
+   "synonym",
+   "Widely used.",
+   "EPPO Global Database: QUADPE"
+  ],
+  [
+   "QUADPE",
+   "Diaspidiotus perniciosus",
+   "synonym",
+   "Widely used.",
+   "EPPO Global Database: QUADPE"
+  ],
+  [
+   "SCLORO",
+   "Sclerotium rolfsii",
+   "anamorph",
+   "",
+   "EPPO Global Database: SCLORO"
+  ],
+  [
+   "SCLORO",
+   "Agroathelia rolfsii",
+   "synonym",
+   "",
+   "EPPO Global Database: SCLORO"
+  ],
+  [
+   "GIBBCI",
+   "Gibberella circinata",
+   "teleomorph",
+   "Former name of the sexual stage.",
+   "EPPO Global Database: GIBBCI"
+  ],
+  [
+   "GANOBO",
+   "Ganoderma boninense",
+   "synonym",
+   "Widely used in the oil palm literature.",
+   "EPPO Global Database: GANOBO"
+  ],
+  [
+   "NOMURI",
+   "Nomuraea rileyi",
+   "former",
+   "",
+   "EPPO Global Database: NOMURI"
+  ],
+  [
+   "XANTMN",
+   "Xanthomonas axonopodis pv. manihotis",
+   "former",
+   "",
+   "EPPO Global Database: XANTMN (taxonomy)"
+  ],
+  [
+   "XANTMU",
+   "Xanthomonas campestris pv. musacearum",
+   "former",
+   "",
+   "EPPO Global Database: XANTMU (taxonomy and categorization)"
+  ],
+  [
+   "MATSRE",
+   "Matsucoccus thunbergianae",
+   "synonym",
+   "Name used in Korea.",
+   "EPPO Global Database: MATSRE"
+  ],
+  [
+   "MATSRE",
+   "Matsucoccus resinosae",
+   "synonym",
+   "Red pine scale.",
+   "EPPO Global Database: MATSRE"
+  ]
+ ]
+}

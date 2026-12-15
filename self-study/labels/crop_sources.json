@@ -1,0 +1,148 @@
+{
+ "_about": "Wikimedia Commons searches for the CropClassifier model (one folder per crop code of the GPI database, plus other_plant and not_a_plant). Labels come from the search; check every folder by eye before training.",
+ "commons": {
+  "license_filter": "public domain, CC0, CC BY, CC BY-SA",
+  "queries": {
+   "rice": [
+    "Oryza sativa plants",
+    "rice paddy field plants",
+    "rice plants close-up",
+    "rice leaves"
+   ],
+   "wheat": [
+    "Triticum aestivum field",
+    "wheat plants",
+    "wheat leaves",
+    "young wheat plants"
+   ],
+   "maize": [
+    "Zea mays plants",
+    "maize field",
+    "corn plants leaves",
+    "maize seedlings"
+   ],
+   "soybean": [
+    "Glycine max plants",
+    "soybean field",
+    "soybean leaves",
+    "soybean plant"
+   ],
+   "cotton": [
+    "Gossypium hirsutum plant",
+    "cotton plants field",
+    "cotton leaves",
+    "cotton plant flower"
+   ],
+   "potato": [
+    "Solanum tuberosum plants",
+    "potato plants field",
+    "potato leaves",
+    "potato plant flower"
+   ],
+   "barley": [
+    "Hordeum vulgare field",
+    "barley plants",
+    "barley ears field"
+   ],
+   "sugarcane": [
+    "Saccharum officinarum plants",
+    "sugarcane field",
+    "sugarcane leaves"
+   ],
+   "tea": [
+    "Camellia sinensis plants",
+    "tea plantation bushes",
+    "tea leaves plant"
+   ],
+   "rapeseed": [
+    "Brassica napus field",
+    "rapeseed plants",
+    "canola plants flowering",
+    "rapeseed leaves"
+   ],
+   "tomato": [
+    "Solanum lycopersicum plant",
+    "tomato plants",
+    "tomato leaves",
+    "tomato plant fruit"
+   ],
+   "cucumber": [
+    "Cucumis sativus plant",
+    "cucumber plants",
+    "cucumber leaves",
+    "cucumber vine"
+   ],
+   "cabbage": [
+    "Brassica oleracea var. capitata plants",
+    "cabbage plants field",
+    "cabbage head garden"
+   ],
+   "pepper": [
+    "Capsicum annuum plant",
+    "pepper plants garden",
+    "chili pepper plant",
+    "bell pepper plant"
+   ],
+   "eggplant": [
+    "Solanum melongena plant",
+    "eggplant plants",
+    "aubergine plant leaves"
+   ],
+   "apple": [
+    "Malus domestica leaves",
+    "apple tree leaves",
+    "apple tree branch fruit"
+   ],
+   "citrus": [
+    "Citrus sinensis tree leaves",
+    "orange tree leaves",
+    "citrus leaves",
+    "lemon tree leaves"
+   ],
+   "grape": [
+    "Vitis vinifera leaves",
+    "grapevine leaves",
+    "vineyard grapevine plants"
+   ],
+   "strawberry": [
+    "Fragaria ananassa plants",
+    "strawberry plants",
+    "strawberry leaves"
+   ],
+   "mulberry": [
+    "Morus alba leaves",
+    "mulberry tree leaves",
+    "mulberry plantation"
+   ],
+   "banana": [
+    "Musa plants",
+    "banana plants",
+    "banana leaves plant"
+   ],
+   "other_plant": [
+    "weed seedlings",
+    "Xanthium strumarium",
+    "Amaranthus retroflexus",
+    "Chenopodium album",
+    "Taraxacum officinale leaves",
+    "wild plants meadow",
+    "garden weeds",
+    "Plantago major",
+    "Echinochloa crus-galli",
+    "houseplant leaves",
+    "shrub leaves",
+    "Urtica dioica"
+   ],
+   "not_a_plant": [
+    "soil texture",
+    "gravel",
+    "wooden planks",
+    "garden tools",
+    "farm machinery",
+    "concrete wall",
+    "stone wall texture",
+    "water surface"
+   ]
+  }
+ }
+}

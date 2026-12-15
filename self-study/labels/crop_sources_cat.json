@@ -1,0 +1,128 @@
+{
+ "_about": "Second pass: searches restricted to the species' own Wikimedia Commons categories, which are far cleaner than keyword searches. Every photo is still checked by eye before training (tools/contact_sheet.py, tools/curate.py).",
+ "commons": {
+  "license_filter": "public domain, CC0, CC BY, CC BY-SA",
+  "queries": {
+   "rice": [
+    "incategory:\"Oryza sativa\" leaves",
+    "incategory:\"Oryza sativa\" plant",
+    "incategory:\"Oryza sativa\""
+   ],
+   "wheat": [
+    "incategory:\"Triticum aestivum\" leaves",
+    "incategory:\"Triticum aestivum\" plant",
+    "incategory:\"Triticum aestivum\""
+   ],
+   "maize": [
+    "incategory:\"Zea mays\" leaves",
+    "incategory:\"Zea mays\" plant",
+    "incategory:\"Zea mays\""
+   ],
+   "soybean": [
+    "incategory:\"Glycine max\" leaves",
+    "incategory:\"Glycine max\" plant",
+    "incategory:\"Glycine max\""
+   ],
+   "cotton": [
+    "incategory:\"Gossypium hirsutum\" leaves",
+    "incategory:\"Gossypium hirsutum\" plant",
+    "incategory:\"Gossypium hirsutum\"",
+    "incategory:\"Gossypium\" leaves",
+    "incategory:\"Gossypium\" plant",
+    "incategory:\"Gossypium\""
+   ],
+   "potato": [
+    "incategory:\"Solanum tuberosum\" leaves",
+    "incategory:\"Solanum tuberosum\" plant",
+    "incategory:\"Solanum tuberosum\""
+   ],
+   "barley": [
+    "incategory:\"Hordeum vulgare\" leaves",
+    "incategory:\"Hordeum vulgare\" plant",
+    "incategory:\"Hordeum vulgare\""
+   ],
+   "sugarcane": [
+    "incategory:\"Saccharum officinarum\" leaves",
+    "incategory:\"Saccharum officinarum\" plant",
+    "incategory:\"Saccharum officinarum\""
+   ],
+   "tea": [
+    "incategory:\"Camellia sinensis\" leaves",
+    "incategory:\"Camellia sinensis\" plant",
+    "incategory:\"Camellia sinensis\""
+   ],
+   "rapeseed": [
+    "incategory:\"Brassica napus\" leaves",
+    "incategory:\"Brassica napus\" plant",
+    "incategory:\"Brassica napus\""
+   ],
+   "tomato": [
+    "incategory:\"Solanum lycopersicum\" leaves",
+    "incategory:\"Solanum lycopersicum\" plant",
+    "incategory:\"Solanum lycopersicum\""
+   ],
+   "cucumber": [
+    "incategory:\"Cucumis sativus\" leaves",
+    "incategory:\"Cucumis sativus\" plant",
+    "incategory:\"Cucumis sativus\""
+   ],
+   "cabbage": [
+    "incategory:\"Brassica oleracea var. capitata\" leaves",
+    "incategory:\"Brassica oleracea var. capitata\" plant",
+    "incategory:\"Brassica oleracea var. capitata\""
+   ],
+   "pepper": [
+    "incategory:\"Capsicum annuum\" leaves",
+    "incategory:\"Capsicum annuum\" plant",
+    "incategory:\"Capsicum annuum\""
+   ],
+   "eggplant": [
+    "incategory:\"Solanum melongena\" leaves",
+    "incategory:\"Solanum melongena\" plant",
+    "incategory:\"Solanum melongena\""
+   ],
+   "apple": [
+    "incategory:\"Malus domestica\" leaves",
+    "incategory:\"Malus domestica\" plant",
+    "incategory:\"Malus domestica\"",
+    "incategory:\"Apple trees\" leaves",
+    "incategory:\"Apple trees\" plant",
+    "incategory:\"Apple trees\""
+   ],
+   "citrus": [
+    "incategory:\"Citrus sinensis\" leaves",
+    "incategory:\"Citrus sinensis\" plant",
+    "incategory:\"Citrus sinensis\"",
+    "incategory:\"Citrus reticulata\" leaves",
+    "incategory:\"Citrus reticulata\" plant",
+    "incategory:\"Citrus reticulata\"",
+    "incategory:\"Citrus leaves\" leaves",
+    "incategory:\"Citrus leaves\" plant",
+    "incategory:\"Citrus leaves\""
+   ],
+   "grape": [
+    "incategory:\"Vitis vinifera\" leaves",
+    "incategory:\"Vitis vinifera\" plant",
+    "incategory:\"Vitis vinifera\""
+   ],
+   "strawberry": [
+    "incategory:\"Fragaria × ananassa\" leaves",
+    "incategory:\"Fragaria × ananassa\" plant",
+    "incategory:\"Fragaria × ananassa\""
+   ],
+   "mulberry": [
+    "incategory:\"Morus alba\" leaves",
+    "incategory:\"Morus alba\" plant",
+    "incategory:\"Morus alba\""
+   ],
+   "banana": [
+    "incategory:\"Musa acuminata\" leaves",
+    "incategory:\"Musa acuminata\" plant",
+    "incategory:\"Musa acuminata\"",
+    "incategory:\"Musa × paradisiaca\" leaves",
+    "incategory:\"Musa × paradisiaca\" plant",
+    "incategory:\"Musa × paradisiaca\""
+   ]
+  }
+ }
+}

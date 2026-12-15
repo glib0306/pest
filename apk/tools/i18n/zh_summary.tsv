@@ -1,0 +1,33 @@
+ (%.0f%%) · data quality 	（%.0f%%）· 数据质量 
+, not confirmed	，未确认
+Check the identification keys and tap ✔ Choose on the right candidate to confirm it.	请对照识别要点，在正确的候选项上点击 ✔ 选择 以确认。
+Leaf state	叶片状态
+No control methods recorded for this organism.	该生物没有记录防治方法。
+No resistance record (treated as susceptible)	无抗性记录（按感病处理）
+None identified	未识别
+Not specified: choose it under Field evidence	未指定：请在“田间证据”中选择
+Organism	有害生物
+The Detect summary at the top now shows the forecast and control for this organism. Next: measure how much damage there is (or count the insects on a trap).	顶部的识别摘要现在显示该生物的风险预测和防治方法。下一步：测量危害程度（或统计诱虫板上的虫数）。
+The evidence is too weak to name an organism. Choose the crop, the affected part and what you are looking for, or describe what you see.	证据不足，无法确定有害生物。请选择作物、受害部位和查找类型，或描述您看到的症状。
+The leaf looks healthy and no pest, disease or weed matches well. Keep monitoring; nothing to control now.	叶片看起来健康，没有明显匹配的害虫、病害或杂草。请继续监测，目前无需防治。
+Variety reaction	品种抗性
+chosen by you	由您选择
+top candidate, 	首选候选项，
+📈 Full forecast	📈 完整预测
+📋  Detect summary	📋  识别摘要
+🔒 Forecast and control details for this entry need a license for the crop variety.	🔒 该条目的预测和防治详情需要该作物品种的许可证。
+🧪 All control methods	🧪 全部防治方法
+Preinstalled with GPI (results are preliminary)	随 GPI 预装（结果仅供参考）
+Model input is 	模型输入为 
+metadata.json lists no labels	metadata.json 中没有标签
+ Evaluated 	 已评估 
+Abbott: compared with the untreated check plot after treatment; assumes both plots started at the same level.	Abbott 公式：与处理后的不施药对照区比较；假设两个小区起始水平相同。
+Check plot	对照区
+Check plot after (optional)	对照区处理后（可选）
+Check plot before (optional)	对照区处理前（可选）
+Check plot level before (untreated)	对照区处理前水平（不施药）
+Henderson–Tilton: corrected with the untreated check plot before and after treatment.	Henderson–Tilton 公式：用不施药对照区处理前后的水平校正。
+No pre-treatment or check-plot level: efficacy cannot be calculated.	没有处理前水平或对照区水平：无法计算防效。
+Optional: the same level on an untreated check plot. It corrects efficacy for natural changes (Henderson–Tilton).	可选：不施药对照区的同一指标。用于校正自然变化对防效的影响（Henderson–Tilton）。
+Treated plot after	处理区处理后
+Uncorrected reduction (pre − post) / pre. Without an untreated check plot this includes natural changes.	未校正的下降率（处理前 − 处理后）/ 处理前。没有不施药对照区时，该值包含自然变化。

@@ -1,0 +1,5 @@
+{"_about": "Pass for the two weakest crop classes of v1.1.0 (mulberry 0 of 4, tomato 25 %). Checked by eye before training.",
+ "commons": {"license_filter": "public domain, CC0, CC BY, CC BY-SA",
+  "queries": {
+   "tomato": ["Solanum lycopersicum plant", "tomato plants greenhouse", "tomato plant with fruit", "cherry tomato plant", "tomato field", "tomato plant leaves"],
+   "mulberry": ["Morus alba", "Morus nigra leaves", "Morus rubra leaves", "mulberry tree", "mulberry fruit on tree", "mulberry bush"]}}}

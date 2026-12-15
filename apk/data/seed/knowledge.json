@@ -1,0 +1,68 @@
+[
+ {
+  "title": "How GPI works: Search, Detect, Predict, Control",
+  "cat": "Guide",
+  "src": "GPI user guide",
+  "body": "GPI has three parts: Pests, Diseases and Weeds. Each part is organised by host category (field crops, vegetables, fruits, trees, flowers and sericulture), then by crop and by variety. A variety is unlocked with its own GPI QR licence; names stay visible, details open after the licence is scanned.\n\n1. Search: find any pest, disease or weed by name, symptom, host, region or variety.\n2. Detect: take a photo (or describe the symptoms). GPI combines the AI image result (when a verified model is installed), the crop and variety, the affected plant part, your description and the live sensor conditions, and ranks the candidates with the evidence for each. You confirm the identification.\n3. Predict: the risk for each pest, disease and weed of the crop is estimated from its environmental rules (temperature, humidity, soil moisture, light from the sensor network), recent screening counts and the variety reaction (resistant varieties lower the risk).\n4. Control: an integrated plan for the chosen target, ordered from prevention and non-chemical methods to registered chemical products, with advice adjusted to the variety, the latest risk and the current conditions.\n\nAll bundled records are drafts for expert review. Always confirm identifications and follow your national registrations and product labels."
+ },
+ {
+  "title": "Integrated Pest Management (IPM): principles",
+  "cat": "IPM",
+  "src": "Summary based on FAO IPM principles (citation)",
+  "body": "IPM is the careful consideration of all available control techniques and the integration of appropriate measures that keep pest populations below damaging levels, while minimising risks to people and the environment.\n\n1. Prevention: healthy seed and planting material, resistant varieties, crop rotation, sanitation, balanced fertilisation and irrigation.\n2. Monitoring: regular scouting, traps and records (GPI screening and sensors).\n3. Decision: act only when pests reach locally recommended action or economic thresholds.\n4. Intervention, in order of preference: biological, cultural, physical and mechanical methods; chemical control as a last resort, using registered products, correctly timed, with resistance management.\n5. Evaluation: compare counts and damage before and after actions (GPI control effectiveness report)."
+ },
+ {
+  "title": "Economic threshold and action threshold",
+  "cat": "IPM",
+  "src": "Standard IPM terminology (citation)",
+  "body": "Economic injury level (EIL): the pest density at which the cost of damage equals the cost of control.\nEconomic threshold (ET) or action threshold: the density at which action should be taken to prevent the population from reaching the EIL. It is lower than the EIL.\n\nThresholds depend on crop, growth stage, crop value, control cost and region. They must come from your national extension service or research institute. In GPI, enter the threshold for each pest during screening, in the same unit as your count (for example per plant, per leaf, per trap)."
+ },
+ {
+  "title": "Scouting and sampling methods",
+  "cat": "Monitoring",
+  "src": "General field scouting practice (citation)",
+  "body": "• Walk a W or zig-zag pattern across the field and inspect a fixed number of plants (for example 10 sampling points × 5 plants).\n• Inspect leaf undersides, growing tips, flowers and fruits; use a hand lens for mites and thrips.\n• Field edges often show the first infestations.\n• Yellow sticky traps: aphids, whiteflies, leafminers; blue traps: thrips.\n• Pheromone traps: species-specific moth monitoring (e.g. Helicoverpa, Spodoptera, Tuta, codling moth).\n• Light traps: many night-flying moths and stem borers.\n• Beat or tray method: planthoppers at the base of rice hills.\n• Record counts per sampling unit, damage %, crop stage and weather so trends can be compared."
+ },
+ {
+  "title": "Insecticide and acaricide resistance management",
+  "cat": "Chemical control",
+  "src": "IRAC resistance management principles (citation)",
+  "body": "• Use chemical control only when needed and only with products registered in your country.\n• Rotate products from different IRAC mode-of-action (MoA) groups. Do not treat consecutive generations of a pest with the same MoA group.\n• Use the full label dose and correct application timing; avoid sub-lethal doses.\n• Combine chemical control with non-chemical methods and conserve natural enemies.\n• Record what was applied (Field Monitoring → Control action) to support rotation and evaluation.\n\nGPI does not provide product names or doses unless they come from an imported national registration package."
+ },
+ {
+  "title": "Biological control: conservation, augmentation, classical",
+  "cat": "Biological control",
+  "src": "General biological control literature (citation)",
+  "body": "Conservation: protect existing natural enemies (predators, parasitoids, pathogens) by avoiding broad-spectrum pesticides, keeping flowering field margins and providing shelter.\nAugmentation: release commercially produced natural enemies, for example predatory mites against spider mites or Trichogramma against moth eggs.\nClassical: introduce natural enemies from the pest's native region against invasive pests, done only by national authorities after risk assessment.\nMicrobial biopesticides (Bacillus thuringiensis, baculoviruses, entomopathogenic fungi) are most effective against young stages and must be registered for use."
+ },
+ {
+  "title": "Safe handling of pesticides",
+  "cat": "Safety",
+  "src": "FAO/WHO pesticide management guidance (citation)",
+  "body": "• Read and follow the product label; the label is the legal reference.\n• Wear the personal protective equipment required by the label.\n• Respect the re-entry interval (REI) and pre-harvest interval (PHI).\n• Never spray near water sources, beehives or in wind; protect pollinators.\n• Store pesticides locked, in original containers, away from food, feed and children.\n• Triple-rinse empty containers and dispose of them according to local rules.\n• In sericulture areas, never spray mulberry that will be fed to silkworms without following official waiting periods."
+ },
+ {
+  "title": "Using GPI sensors correctly",
+  "cat": "Sensors",
+  "src": "GPI design decisions DEC-06 to DEC-09",
+  "body": "• Place the DHT22 in a ventilated radiation shield at crop height, out of direct sun and rain; never inside the sealed enclosure.\n• Insert the capacitive soil sensor vertically up to its line in the root zone; avoid air gaps.\n• Calibrate each soil sensor with two points: in dry air (DRY) and in water (WET). GPI then reports relative moisture %.\n• The LDR gives a relative light index, not lux. Install the optional BH1750 for real lux values.\n• The gateway logs readings to its SD card while the phone is away; GPI downloads missed readings on connection.\n• Check node status (Devices tab). A node is marked offline after three missed polling cycles."
+ },
+ {
+  "title": "Using AI identification responsibly",
+  "cat": "AI",
+  "src": "GPI SRS 4 and DEC-20",
+  "body": "• AI results are suggestions, not diagnoses. Confidence words: Likely (≥80% and clearly ahead), Possible (verify), Unknown (identify manually).\n• Models only recognise species they were trained and validated on; anything else should be reported as Unknown.\n• Object counts from images are estimated visual counts, not field population measurements.\n• Leaf symptoms of pests, diseases and nutrient problems can look alike; when evidence is insufficient GPI says so.\n• For quarantine pests or unusual findings, send samples to your national plant protection organisation."
+ },
+ {
+  "title": "Sericulture hygiene and disease prevention",
+  "cat": "Sericulture",
+  "src": "Sericulture manuals (Central Silk Board / CSR&TI) (citation)",
+  "body": "• Disinfect the rearing house, trays and equipment before and after each crop with disinfectants recommended by sericulture authorities.\n• Use certified disease-free layings; pebrine is passed from mother moth to eggs.\n• Keep temperature and humidity within recommended ranges for each instar; avoid overcrowding and wet beds.\n• Feed good-quality mulberry leaf; poor leaf and heat stress favour flacherie.\n• Remove and destroy diseased larvae daily.\n• Exclude uzi flies with nylon nets and ante-rooms; collect uzi maggots and pupae from the floor.\n• Keep Beauveria-based biopesticides and other pesticides away from rearing houses and mulberry used for feeding."
+ },
+ {
+  "title": "Protecting stored grain",
+  "cat": "Storage",
+  "src": "FAO post-harvest guidance (citation)",
+  "body": "• Dry grain to safe moisture for storage before storing (the safe level depends on the grain and climate).\n• Clean stores and remove old residues before new harvest.\n• Hermetic bags or silos stop insect development by lowering oxygen.\n• Do not mix new grain with infested old grain.\n• Monitor with probe traps and by sieving samples; watch for heating spots.\n• Fumigation is hazardous and must be done only by licensed operators."
+ }
+]

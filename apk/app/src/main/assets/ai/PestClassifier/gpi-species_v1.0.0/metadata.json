@@ -1,0 +1,1062 @@
+{
+  "id": "gpi-species",
+  "name": "GPI species recognition",
+  "version": "1.0.0",
+  "type": "PestClassifier",
+  "format": "gpi-head",
+  "file": "head.json",
+  "features": "gpi-features v1.0.0",
+  "labels": [
+    {
+      "id": "ABUTH",
+      "title": "Abutilon theophrasti",
+      "title_zh": "苘麻"
+    },
+    {
+      "id": "ACHAFU",
+      "title": "Lissachatina fulica",
+      "title_zh": "非洲大蜗牛"
+    },
+    {
+      "id": "ACHAJA",
+      "title": "Achaea janata",
+      "title_zh": "飞扬阿夜蛾"
+    },
+    {
+      "id": "AESIN",
+      "title": "Aeschynomene indica",
+      "title_zh": "合萌"
+    },
+    {
+      "id": "AGECON",
+      "title": "Ageratum conyzoides",
+      "title_zh": "藿香蓟"
+    },
+    {
+      "id": "AGRLPL",
+      "title": "Agrilus planipennis",
+      "title_zh": "白蜡窄吉丁"
+    },
+    {
+      "id": "AGROSE",
+      "title": "Agrotis segetum",
+      "title_zh": "黄地老虎"
+    },
+    {
+      "id": "AGROYP",
+      "title": "Agrotis ipsilon",
+      "title_zh": "小地老虎"
+    },
+    {
+      "id": "ALOMY",
+      "title": "Alopecurus myosuroides",
+      "title_zh": "大穗看麦娘"
+    },
+    {
+      "id": "ALRPH",
+      "title": "Alternanthera philoxeroides",
+      "title_zh": "喜旱莲子草"
+    },
+    {
+      "id": "AMAPAL",
+      "title": "Amaranthus palmeri",
+      "title_zh": "长芒苋"
+    },
+    {
+      "id": "AMARE",
+      "title": "Amaranthus retroflexus",
+      "title_zh": "反枝苋"
+    },
+    {
+      "id": "AMATU",
+      "title": "Amaranthus tuberculatus",
+      "title_zh": "糙果苋"
+    },
+    {
+      "id": "AMBART",
+      "title": "Ambrosia artemisiifolia",
+      "title_zh": "豚草"
+    },
+    {
+      "id": "AMBTR",
+      "title": "Ambrosia trifida",
+      "title_zh": "三裂叶豚草"
+    },
+    {
+      "id": "ANOLCN",
+      "title": "Anoplophora chinensis",
+      "title_zh": "星天牛"
+    },
+    {
+      "id": "APESV",
+      "title": "Apera spica-venti",
+      "title_zh": "阿披拉草"
+    },
+    {
+      "id": "APHICR",
+      "title": "Aphis craccivora",
+      "title_zh": "豆蚜"
+    },
+    {
+      "id": "APHIGO",
+      "title": "Aphis gossypii",
+      "title_zh": "棉蚜"
+    },
+    {
+      "id": "APRIJA",
+      "title": "Apriona rugicollis",
+      "title_zh": "桑天牛"
+    },
+    {
+      "id": "AVEFAT",
+      "title": "Avena fatua",
+      "title_zh": "野燕麦"
+    },
+    {
+      "id": "AVEST",
+      "title": "Avena sterilis",
+      "title_zh": "不实野燕麦"
+    },
+    {
+      "id": "BACTDO",
+      "title": "Bactrocera dorsalis",
+      "title_zh": "橘小实蝇"
+    },
+    {
+      "id": "BEAUBA",
+      "title": "Beauveria bassiana",
+      "title_zh": "家蚕白僵病"
+    },
+    {
+      "id": "BECSY",
+      "title": "Beckmannia syzigachne",
+      "title_zh": "菵草"
+    },
+    {
+      "id": "BIDPI",
+      "title": "Bidens pilosa",
+      "title_zh": "鬼针草"
+    },
+    {
+      "id": "BOTRCI",
+      "title": "Botrytis cinerea",
+      "title_zh": "灰霉病"
+    },
+    {
+      "id": "BRCHPI",
+      "title": "Bruchus pisorum",
+      "title_zh": "豌豆象"
+    },
+    {
+      "id": "BROST",
+      "title": "Bromus sterilis",
+      "title_zh": "贫育雀麦"
+    },
+    {
+      "id": "BRVCBR",
+      "title": "Brevicoryne brassicae",
+      "title_zh": "甘蓝蚜"
+    },
+    {
+      "id": "CALGMA",
+      "title": "Laodelphax striatellus",
+      "title_zh": "灰飞虱"
+    },
+    {
+      "id": "CAPBP",
+      "title": "Capsella bursa-pastoris",
+      "title_zh": "荠"
+    },
+    {
+      "id": "CAPURE",
+      "title": "Adoxophyes orana",
+      "title_zh": "苹小卷叶蛾"
+    },
+    {
+      "id": "CARHI",
+      "title": "Cardamine hirsuta",
+      "title_zh": "碎米荠"
+    },
+    {
+      "id": "CERACA",
+      "title": "Ceratitis capitata",
+      "title_zh": "地中海实蝇"
+    },
+    {
+      "id": "CERCMO",
+      "title": "Cercospora moricola",
+      "title_zh": "桑污叶病"
+    },
+    {
+      "id": "CHAAFR",
+      "title": "Hymenoscyphus fraxineus",
+      "title_zh": "白蜡树枯梢病"
+    },
+    {
+      "id": "CHEALB",
+      "title": "Chenopodium album",
+      "title_zh": "藜"
+    },
+    {
+      "id": "CHOODO",
+      "title": "Chromolaena odorata",
+      "title_zh": "飞机草"
+    },
+    {
+      "id": "CIRARV",
+      "title": "Cirsium arvense",
+      "title_zh": "丝路蓟"
+    },
+    {
+      "id": "CLMEP",
+      "title": "Calamagrostis epigejos",
+      "title_zh": "拂子茅"
+    },
+    {
+      "id": "CLOSAC",
+      "title": "Clostera anachoreta",
+      "title_zh": "杨扇舟蛾"
+    },
+    {
+      "id": "CNAPME",
+      "title": "Cnaphalocrocis medinalis",
+      "title_zh": "稻纵卷叶螟"
+    },
+    {
+      "id": "COMBE",
+      "title": "Commelina benghalensis",
+      "title_zh": "饭包草"
+    },
+    {
+      "id": "CONARV",
+      "title": "Convolvulus arvensis",
+      "title_zh": "田旋花"
+    },
+    {
+      "id": "COSMSO",
+      "title": "Cosmopolites sordidus",
+      "title_zh": "香蕉球茎象甲"
+    },
+    {
+      "id": "CRIELI",
+      "title": "Lilioceris lilii",
+      "title_zh": "百合负泥虫"
+    },
+    {
+      "id": "CUSCAM",
+      "title": "Cuscuta campestris",
+      "title_zh": "原野菟丝子"
+    },
+    {
+      "id": "CYDIPO",
+      "title": "Cydia pomonella",
+      "title_zh": "苹果蠹蛾"
+    },
+    {
+      "id": "CYLAFO",
+      "title": "Cylas formicarius",
+      "title_zh": "甘薯蚁象"
+    },
+    {
+      "id": "CYNDAC",
+      "title": "Cynodon dactylon",
+      "title_zh": "狗牙根"
+    },
+    {
+      "id": "CYPDI",
+      "title": "Cyperus difformis",
+      "title_zh": "异型莎草"
+    },
+    {
+      "id": "CYPESC",
+      "title": "Cyperus esculentus",
+      "title_zh": "油莎草"
+    },
+    {
+      "id": "CYPIR",
+      "title": "Cyperus iria",
+      "title_zh": "碎米莎草"
+    },
+    {
+      "id": "CYPROT",
+      "title": "Cyperus rotundus",
+      "title_zh": "香附子"
+    },
+    {
+      "id": "DATST",
+      "title": "Datura stramonium",
+      "title_zh": "曼陀罗"
+    },
+    {
+      "id": "DESSO",
+      "title": "Descurainia sophia",
+      "title_zh": "播娘蒿"
+    },
+    {
+      "id": "DIAACI",
+      "title": "Diaphorina citri",
+      "title_zh": "柑橘木虱"
+    },
+    {
+      "id": "DIGSA",
+      "title": "Digitaria sanguinalis",
+      "title_zh": "马唐"
+    },
+    {
+      "id": "DIPLRO",
+      "title": "Diplocarpon rosae",
+      "title_zh": "月季黑斑病"
+    },
+    {
+      "id": "DPHNPY",
+      "title": "Glyphodes pyloalis",
+      "title_zh": "桑绢野螟"
+    },
+    {
+      "id": "DROSSU",
+      "title": "Drosophila suzukii",
+      "title_zh": "铃木氏果蝇"
+    },
+    {
+      "id": "DUPOFO",
+      "title": "Duponchelia fovealis"
+    },
+    {
+      "id": "ECHCO",
+      "title": "Echinochloa colona",
+      "title_zh": "光头稗"
+    },
+    {
+      "id": "ECHCRU",
+      "title": "Echinochloa crus-galli",
+      "title_zh": "稗"
+    },
+    {
+      "id": "EICCRA",
+      "title": "Pontederia crassipes",
+      "title_zh": "凤眼莲"
+    },
+    {
+      "id": "ELEIND",
+      "title": "Eleusine indica",
+      "title_zh": "牛筋草"
+    },
+    {
+      "id": "EPHHL",
+      "title": "Euphorbia heterophylla",
+      "title_zh": "白苞猩猩草"
+    },
+    {
+      "id": "ERIBO",
+      "title": "Erigeron bonariensis",
+      "title_zh": "香丝草"
+    },
+    {
+      "id": "ERICA",
+      "title": "Erigeron canadensis",
+      "title_zh": "小蓬草"
+    },
+    {
+      "id": "ERYSPI",
+      "title": "Erysiphe pisi",
+      "title_zh": "豌豆白粉病"
+    },
+    {
+      "id": "GALAP",
+      "title": "Galium aparine",
+      "title_zh": "猪殃殃"
+    },
+    {
+      "id": "GASPA",
+      "title": "Galinsoga parviflora",
+      "title_zh": "牛膝菊"
+    },
+    {
+      "id": "HALYHA",
+      "title": "Halyomorpha halys",
+      "title_zh": "茶翅蝽"
+    },
+    {
+      "id": "HELIAR",
+      "title": "Helicoverpa armigera",
+      "title_zh": "棉铃虫"
+    },
+    {
+      "id": "HELIZE",
+      "title": "Helicoverpa zea",
+      "title_zh": "谷实夜蛾"
+    },
+    {
+      "id": "HETEAN",
+      "title": "Heterobasidion annosum sensu lato",
+      "title_zh": "多年异担子菌根腐病"
+    },
+    {
+      "id": "HUMJA",
+      "title": "Humulus scandens",
+      "title_zh": "葎草"
+    },
+    {
+      "id": "HYLLI",
+      "title": "Hydrilla verticillata",
+      "title_zh": "黑藻"
+    },
+    {
+      "id": "HYLOAB",
+      "title": "Hylobius abietis",
+      "title_zh": "欧洲松树皮象"
+    },
+    {
+      "id": "HYPHCU",
+      "title": "Hyphantria cunea",
+      "title_zh": "美国白蛾"
+    },
+    {
+      "id": "IMPCYL",
+      "title": "Imperata cylindrica",
+      "title_zh": "白茅"
+    },
+    {
+      "id": "IPSXTY",
+      "title": "Ips typographus",
+      "title_zh": "云杉八齿小蠹"
+    },
+    {
+      "id": "LANCAM",
+      "title": "Lantana camara",
+      "title_zh": "马缨丹"
+    },
+    {
+      "id": "LAPHEG",
+      "title": "Spodoptera exigua",
+      "title_zh": "甜菜夜蛾"
+    },
+    {
+      "id": "LEPTDE",
+      "title": "Leptinotarsa decemlineata",
+      "title_zh": "马铃薯甲虫"
+    },
+    {
+      "id": "LEPTIV",
+      "title": "Leptocybe invasa",
+      "title_zh": "桉树枝瘿姬小蜂"
+    },
+    {
+      "id": "LIDDU",
+      "title": "Lindernia dubia",
+      "title_zh": "北美母草"
+    },
+    {
+      "id": "LOLRIG",
+      "title": "Lolium rigidum",
+      "title_zh": "硬直黑麦草"
+    },
+    {
+      "id": "LUDUR",
+      "title": "Ludwigia grandiflora",
+      "title_zh": "大花水龙"
+    },
+    {
+      "id": "LYCMDE",
+      "title": "Lycorma delicatula",
+      "title_zh": "斑衣蜡蝉"
+    },
+    {
+      "id": "LYMADI",
+      "title": "Lymantria dispar",
+      "title_zh": "舞毒蛾"
+    },
+    {
+      "id": "MACSRO",
+      "title": "Macrosiphum rosae",
+      "title_zh": "月季长管蚜"
+    },
+    {
+      "id": "MARUTE",
+      "title": "Maruca vitrata",
+      "title_zh": "豆荚野螟"
+    },
+    {
+      "id": "MCRSAL",
+      "title": "Erysiphe alphitoides",
+      "title_zh": "栎白粉病"
+    },
+    {
+      "id": "MELIAE",
+      "title": "Brassicogethes aeneus",
+      "title_zh": "油菜露尾甲"
+    },
+    {
+      "id": "MHTPO",
+      "title": "Marchantia polymorpha",
+      "title_zh": "地钱"
+    },
+    {
+      "id": "MIKAMI",
+      "title": "Mikania micrantha",
+      "title_zh": "薇甘菊"
+    },
+    {
+      "id": "MIMPI",
+      "title": "Mimosa pigra",
+      "title_zh": "刺轴含羞草"
+    },
+    {
+      "id": "MOOVA",
+      "title": "Pontederia vaginalis",
+      "title_zh": "鸭舌草"
+    },
+    {
+      "id": "ORACR",
+      "title": "Orobanche crenata"
+    },
+    {
+      "id": "ORYCRH",
+      "title": "Oryctes rhinoceros",
+      "title_zh": "椰蛀犀金龟"
+    },
+    {
+      "id": "OXACO",
+      "title": "Oxalis corniculata",
+      "title_zh": "酢浆草"
+    },
+    {
+      "id": "PAPRH",
+      "title": "Papaver rhoeas",
+      "title_zh": "虞美人"
+    },
+    {
+      "id": "PASCO",
+      "title": "Paspalum conjugatum",
+      "title_zh": "两耳草"
+    },
+    {
+      "id": "PASSMO",
+      "title": "Passer montanus",
+      "title_zh": "麻雀"
+    },
+    {
+      "id": "PEROFS",
+      "title": "Peronospora effusa",
+      "title_zh": "菠菜霜霉病"
+    },
+    {
+      "id": "PHAMIN",
+      "title": "Phalaris minor",
+      "title_zh": "小籽虉草"
+    },
+    {
+      "id": "PHBPU",
+      "title": "Ipomoea purpurea",
+      "title_zh": "圆叶牵牛"
+    },
+    {
+      "id": "PHERAM",
+      "title": "Phelipanche ramosa",
+      "title_zh": "分枝列当"
+    },
+    {
+      "id": "PHYEVI",
+      "title": "Phyllotreta vittata",
+      "title_zh": "黄曲条跳甲"
+    },
+    {
+      "id": "PHYNCI",
+      "title": "Phyllocnistis citrella",
+      "title_zh": "柑橘潜叶蛾"
+    },
+    {
+      "id": "PIERRA",
+      "title": "Pieris rapae",
+      "title_zh": "菜粉蝶"
+    },
+    {
+      "id": "PIIST",
+      "title": "Pistia stratiotes",
+      "title_zh": "大薸"
+    },
+    {
+      "id": "PLAGVE",
+      "title": "Plagiodera versicolora",
+      "title_zh": "柳蓝叶甲"
+    },
+    {
+      "id": "PLASVI",
+      "title": "Plasmopara viticola",
+      "title_zh": "葡萄霜霉病"
+    },
+    {
+      "id": "PLUTXY",
+      "title": "Plutella xylostella",
+      "title_zh": "小菜蛾"
+    },
+    {
+      "id": "POCZSH",
+      "title": "Pochazia shantungensis",
+      "title_zh": "山东广翅蜡蝉"
+    },
+    {
+      "id": "PODOLE",
+      "title": "Podosphaera leucotricha",
+      "title_zh": "苹果白粉病"
+    },
+    {
+      "id": "POHFU",
+      "title": "Polypogon fugax",
+      "title_zh": "棒头草"
+    },
+    {
+      "id": "POLLA",
+      "title": "Persicaria lapathifolia",
+      "title_zh": "酸模叶蓼"
+    },
+    {
+      "id": "POLYBO",
+      "title": "Lobesia botrana",
+      "title_zh": "葡萄花翅小卷蛾"
+    },
+    {
+      "id": "POMACA",
+      "title": "Pomacea canaliculata",
+      "title_zh": "福寿螺"
+    },
+    {
+      "id": "POPIJA",
+      "title": "Popillia japonica",
+      "title_zh": "日本弧丽金龟"
+    },
+    {
+      "id": "POROL",
+      "title": "Portulaca oleracea",
+      "title_zh": "马齿苋"
+    },
+    {
+      "id": "PRTHHY",
+      "title": "Parthenium hysterophorus",
+      "title_zh": "银胶菊"
+    },
+    {
+      "id": "PSEDSE",
+      "title": "Mythimna separata",
+      "title_zh": "粘虫"
+    },
+    {
+      "id": "PSYICH",
+      "title": "Psylliodes chrysocephala"
+    },
+    {
+      "id": "PTEAQ",
+      "title": "Pteridium aquilinum",
+      "title_zh": "蕨"
+    },
+    {
+      "id": "PUCCPS",
+      "title": "Austropuccinia psidii",
+      "title_zh": "桃金娘锈病"
+    },
+    {
+      "id": "PUELO",
+      "title": "Pueraria montana var. lobata",
+      "title_zh": "葛"
+    },
+    {
+      "id": "PYRUNU",
+      "title": "Ostrinia nubilalis",
+      "title_zh": "欧洲玉米螟"
+    },
+    {
+      "id": "RAPRA",
+      "title": "Raphanus raphanistrum",
+      "title_zh": "野萝卜"
+    },
+    {
+      "id": "RATTNO",
+      "title": "Rattus norvegicus",
+      "title_zh": "褐家鼠"
+    },
+    {
+      "id": "RHOPPA",
+      "title": "Rhopalosiphum padi",
+      "title_zh": "禾谷缢管蚜"
+    },
+    {
+      "id": "RHYCFE",
+      "title": "Rhynchophorus ferrugineus",
+      "title_zh": "红棕象甲"
+    },
+    {
+      "id": "RIPTPE",
+      "title": "Riptortus pedestris",
+      "title_zh": "点蜂缘蝽"
+    },
+    {
+      "id": "ROOEX",
+      "title": "Rottboellia cochinchinensis",
+      "title_zh": "筒轴茅"
+    },
+    {
+      "id": "RUBFR",
+      "title": "Rubus fruticosus",
+      "title_zh": "欧洲黑莓"
+    },
+    {
+      "id": "SAGTR",
+      "title": "Sagittaria trifolia",
+      "title_zh": "野慈姑"
+    },
+    {
+      "id": "SALMOL",
+      "title": "Salvinia molesta",
+      "title_zh": "人厌槐叶苹"
+    },
+    {
+      "id": "SCHIGR",
+      "title": "Schistocerca gregaria",
+      "title_zh": "沙漠蝗"
+    },
+    {
+      "id": "SCIRIN",
+      "title": "Scirpophaga incertulas",
+      "title_zh": "三化螟"
+    },
+    {
+      "id": "SETVI",
+      "title": "Setaria viridis",
+      "title_zh": "狗尾草"
+    },
+    {
+      "id": "SIYAN",
+      "title": "Sicyos angulatus",
+      "title_zh": "刺果瓜"
+    },
+    {
+      "id": "SOLNI",
+      "title": "Solanum nigrum",
+      "title_zh": "龙葵"
+    },
+    {
+      "id": "SOOCA",
+      "title": "Solidago canadensis",
+      "title_zh": "加拿大一枝黄花"
+    },
+    {
+      "id": "SORHAL",
+      "title": "Sorghum halepense",
+      "title_zh": "假高粱"
+    },
+    {
+      "id": "SPHRPA",
+      "title": "Podosphaera pannosa",
+      "title_zh": "月季白粉病"
+    },
+    {
+      "id": "SPODFR",
+      "title": "Spodoptera frugiperda",
+      "title_zh": "草地贪夜蛾"
+    },
+    {
+      "id": "SPODLI",
+      "title": "Spodoptera litura",
+      "title_zh": "斜纹夜蛾"
+    },
+    {
+      "id": "STEME",
+      "title": "Stellaria media",
+      "title_zh": "繁缕"
+    },
+    {
+      "id": "STRLU",
+      "title": "Striga asiatica",
+      "title_zh": "独脚金"
+    },
+    {
+      "id": "TAPHDE",
+      "title": "Taphrina deformans",
+      "title_zh": "桃缩叶病"
+    },
+    {
+      "id": "TAROF",
+      "title": "Taraxacum officinale",
+      "title_zh": "药用蒲公英"
+    },
+    {
+      "id": "TETRUR",
+      "title": "Tetranychus urticae",
+      "title_zh": "二斑叶螨"
+    },
+    {
+      "id": "THAUPI",
+      "title": "Thaumetopoea pityocampa",
+      "title_zh": "松异带蛾"
+    },
+    {
+      "id": "TRQPR",
+      "title": "Tridax procumbens",
+      "title_zh": "羽芒菊"
+    },
+    {
+      "id": "TRTPO",
+      "title": "Trianthema portulacastrum",
+      "title_zh": "假海马齿"
+    },
+    {
+      "id": "ULEEU",
+      "title": "Ulex europaeus",
+      "title_zh": "荆豆"
+    },
+    {
+      "id": "VENTIN",
+      "title": "Venturia inaequalis",
+      "title_zh": "苹果黑星病"
+    },
+    {
+      "id": "VITEVI",
+      "title": "Daktulosphaira vitifoliae",
+      "title_zh": "葡萄根瘤蚜"
+    },
+    {
+      "id": "XANST",
+      "title": "Xanthium strumarium",
+      "title_zh": "苍耳"
+    },
+    {
+      "id": "other",
+      "title": "Other (none of these organisms)",
+      "title_zh": "其他（不属于这些生物）"
+    }
+  ],
+  "thresholds": {
+    "likely": 0.8,
+    "margin": 0.2,
+    "possible": 0.5
+  },
+  "dataset": {
+    "description": "iNaturalist research-grade observations via GBIF (CC0 and CC BY only; CREDITS.csv), one photo per observation, at most 3 per observer; split by observer (data/species/split/split.json); organisms excluded after review in labels/species_exclude.json; 'other' = background vectors and the training side of the crop photos (21 crops and not-a-plant)",
+    "classes": {
+      "ABUTH": 63,
+      "ACHAFU": 64,
+      "ACHAJA": 63,
+      "AESIN": 36,
+      "AGECON": 63,
+      "AGRLPL": 64,
+      "AGROSE": 64,
+      "AGROYP": 64,
+      "ALOMY": 63,
+      "ALRPH": 64,
+      "AMAPAL": 63,
+      "AMARE": 64,
+      "AMATU": 28,
+      "AMBART": 64,
+      "AMBTR": 62,
+      "ANOLCN": 63,
+      "APESV": 64,
+      "APHICR": 32,
+      "APHIGO": 45,
+      "APRIJA": 25,
+      "AVEFAT": 64,
+      "AVEST": 45,
+      "BACTDO": 48,
+      "BEAUBA": 63,
+      "BECSY": 62,
+      "BIDPI": 64,
+      "BOTRCI": 29,
+      "BRCHPI": 26,
+      "BROST": 64,
+      "BRVCBR": 64,
+      "CALGMA": 40,
+      "CAPBP": 64,
+      "CAPURE": 42,
+      "CARHI": 64,
+      "CERACA": 64,
+      "CERCMO": 63,
+      "CHAAFR": 27,
+      "CHEALB": 64,
+      "CHOODO": 63,
+      "CIRARV": 64,
+      "CLMEP": 64,
+      "CLOSAC": 39,
+      "CNAPME": 64,
+      "COMBE": 64,
+      "CONARV": 64,
+      "COSMSO": 31,
+      "CRIELI": 64,
+      "CUSCAM": 64,
+      "CYDIPO": 64,
+      "CYLAFO": 63,
+      "CYNDAC": 64,
+      "CYPDI": 64,
+      "CYPESC": 64,
+      "CYPIR": 64,
+      "CYPROT": 62,
+      "DATST": 64,
+      "DESSO": 64,
+      "DIAACI": 36,
+      "DIGSA": 63,
+      "DIPLRO": 64,
+      "DPHNPY": 60,
+      "DROSSU": 64,
+      "DUPOFO": 64,
+      "ECHCO": 63,
+      "ECHCRU": 64,
+      "EICCRA": 64,
+      "ELEIND": 63,
+      "EPHHL": 64,
+      "ERIBO": 64,
+      "ERICA": 64,
+      "ERYSPI": 46,
+      "GALAP": 63,
+      "GASPA": 64,
+      "HALYHA": 64,
+      "HELIAR": 64,
+      "HELIZE": 64,
+      "HETEAN": 52,
+      "HUMJA": 64,
+      "HYLLI": 64,
+      "HYLOAB": 63,
+      "HYPHCU": 64,
+      "IMPCYL": 64,
+      "IPSXTY": 26,
+      "LANCAM": 63,
+      "LAPHEG": 52,
+      "LEPTDE": 64,
+      "LEPTIV": 19,
+      "LIDDU": 62,
+      "LOLRIG": 42,
+      "LUDUR": 46,
+      "LYCMDE": 57,
+      "LYMADI": 64,
+      "MACSRO": 63,
+      "MARUTE": 62,
+      "MCRSAL": 29,
+      "MELIAE": 49,
+      "MHTPO": 63,
+      "MIKAMI": 64,
+      "MIMPI": 64,
+      "MOOVA": 64,
+      "ORACR": 52,
+      "ORYCRH": 64,
+      "OXACO": 62,
+      "PAPRH": 62,
+      "PASCO": 41,
+      "PASSMO": 64,
+      "PEROFS": 16,
+      "PHAMIN": 35,
+      "PHBPU": 64,
+      "PHERAM": 16,
+      "PHYEVI": 31,
+      "PHYNCI": 63,
+      "PIERRA": 64,
+      "PIIST": 64,
+      "PLAGVE": 62,
+      "PLASVI": 25,
+      "PLUTXY": 64,
+      "POCZSH": 62,
+      "PODOLE": 62,
+      "POHFU": 35,
+      "POLLA": 64,
+      "POLYBO": 51,
+      "POMACA": 64,
+      "POPIJA": 64,
+      "POROL": 63,
+      "PRTHHY": 64,
+      "PSEDSE": 64,
+      "PSYICH": 59,
+      "PTEAQ": 64,
+      "PUCCPS": 63,
+      "PUELO": 57,
+      "PYRUNU": 62,
+      "RAPRA": 64,
+      "RATTNO": 63,
+      "RHOPPA": 34,
+      "RHYCFE": 64,
+      "RIPTPE": 63,
+      "ROOEX": 25,
+      "RUBFR": 64,
+      "SAGTR": 33,
+      "SALMOL": 64,
+      "SCHIGR": 64,
+      "SCIRIN": 25,
+      "SETVI": 64,
+      "SIYAN": 64,
+      "SOLNI": 62,
+      "SOOCA": 64,
+      "SORHAL": 64,
+      "SPHRPA": 64,
+      "SPODFR": 63,
+      "SPODLI": 64,
+      "STEME": 64,
+      "STRLU": 52,
+      "TAPHDE": 64,
+      "TAROF": 63,
+      "TETRUR": 38,
+      "THAUPI": 62,
+      "TRQPR": 64,
+      "TRTPO": 64,
+      "ULEEU": 63,
+      "VENTIN": 21,
+      "VITEVI": 64,
+      "XANST": 64
+    },
+    "training_photos": 9217,
+    "test_photos": 2412,
+    "background_vectors": 180,
+    "sources": {
+      "inaturalist_gbif": 9217
+    },
+    "credits": "CREDITS.csv"
+  },
+  "calibration": {
+    "method": "temperature scaling on validation photos (whole observers)",
+    "temperature": 1.25
+  },
+  "training": {
+    "method": "softmax regression on frozen features (same algorithm as HeadTrainer.java)",
+    "steps": 300,
+    "lr": 0.05,
+    "l2": 0.001,
+    "mirror": true,
+    "grid": [
+      {
+        "steps": 300,
+        "l2": 0.001,
+        "val_accuracy": 0.5167,
+        "val_nll": 2.1029
+      }
+    ]
+  },
+  "metrics": {
+    "test": {
+      "photos": 2412,
+      "accuracy": 0.48507462686567165,
+      "top3": 0.6571310116086235,
+      "likely": 487,
+      "likely_right": 457,
+      "possible": 455,
+      "possible_right": 304,
+      "answered_other": 112,
+      "macro_f1": 0.492448583348723
+    },
+    "false_alarms": {
+      "photos": 211,
+      "folders": [
+        "data/crop/split_v12/test"
+      ],
+      "top_is_organism": 0.1801,
+      "organism_at_possible_or_above": 0.0427,
+      "organism_at_likely_strength": 0
+    }
+  },
+  "validation": {
+    "field": false,
+    "note": "Measured on photos of other observers from the same source (iNaturalist), not on field photos with reference identifications: capped at Possible (DEC-40)."
+  },
+  "references": [
+    "Howard A. et al. (2019) Searching for MobileNetV3. ICCV 2019. arXiv:1905.02244",
+    "Guo C., Pleiss G., Sun Y., Weinberger K. Q. (2017) On calibration of modern neural networks. ICML 2017. arXiv:1706.04599",
+    "iNaturalist research-grade observations, via GBIF (doi:10.15468/ab3s5x); photos CC0 or CC BY, credits in CREDITS.csv"
+  ],
+  "notice": "AI results are preliminary; confirm with field evidence.",
+  "created": "2026-12-14 14:54",
+  "checksum": "sha256:c9b6d06866080ef3638cfa184ce2f914b74bb373c53ff7b69e31af7308d356b0",
+  "bundled": true
+}
